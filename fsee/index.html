@@ -601,29 +601,19 @@
                 let fileArray = [];
 
                 async function traverseEntry(entry, currentPath) {
+                    const path = currentPath + entry.name;
                     if (entry.isFile) {
-                        return new Promise((resolve) => {
-                            entry.file(file => {
-                                fileArray.push({
-                                    path: currentPath + file.name,
-                                    name: file.name,
-                                    isDir: false
-                                });
-                                resolve();
-                            });
-                        });
+                        fileArray.push({path, name: entry.name, isDir: false});
                     } else if (entry.isDirectory) {
                         const reader = entry.createReader();
-                        return new Promise((resolve) => {
-                            reader.readEntries(async (entries) => {
-                                for (let subEntry of entries) {
-                                    // [수정] 불필요한 루트 폴더명 중첩 결합 방지
-                                    const nextPath = currentPath === "" ? (entry.name + "/") : (currentPath + entry.name + "/");
-                                    await traverseEntry(subEntry, nextPath);
-                                }
-                                resolve();
-                            });
-                        });
+                        let found = false;
+                        while (true) {
+                            const entries = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+                            if (!entries.length) break;
+                            found = true;
+                            for (const subEntry of entries) await traverseEntry(subEntry, path + '/');
+                        }
+                        if (!found) fileArray.push({path, name: entry.name, isDir: true});
                     }
                 }
 
@@ -638,7 +628,7 @@
                         }
                     }
 
-                    if (fileArray.length === 1 && fileArray[0].name.toLowerCase().endsWith('.zip')) {
+                    if (files.length === 1 && fileArray.length === 1 && !fileArray[0].isDir && fileArray[0].path === files[0].name && fileArray[0].name.toLowerCase().endsWith('.zip')) {
                         const fakeFile = files[0];
                         parseZipAndDownload(fakeFile);
                     } else if (fileArray.length > 0) {
@@ -670,33 +660,19 @@
                 statusDiv.innerText = "디렉토리 파싱 중...";
                 let fileArray = [];
                 async function scan(handle, currentPath = "") {
+                    let found = false;
                     for await (const entry of handle.values()) {
-                        if (entry.kind === 'file') {
-                            fileArray.push({
-                                path: currentPath + entry.name,
-                                name: entry.name,
-                                isDir: false
-                            });
-                        } else if (entry.kind === 'directory') {
-                            // [수정] File System API 루트 중첩 방지 정규화
-                            const nextPath = currentPath === "" ? (handle.name + "/") : (currentPath + handle.name + "/");
-                            await scan(entry, nextPath);
-                        }
+                        found = true;
+                        const path = currentPath + entry.name;
+                        if (entry.kind === 'file') fileArray.push({path, name: entry.name, isDir: false});
+                        else if (entry.kind === 'directory') await scan(entry, path + '/');
+                    }
+                    if (!found) {
+                        const path = currentPath.replace(/\/$/, '') || handle.name;
+                        fileArray.push({path, name: handle.name, isDir: true});
                     }
                 }
-
-                // 최상위 루트 핸들 탐색 시 중복 방지를 위해 빈 문자열 전달
-                for await (const entry of dirHandle.values()) {
-                    if (entry.kind === 'file') {
-                        fileArray.push({
-                            path: entry.name,
-                            name: entry.name,
-                            isDir: false
-                        });
-                    } else if (entry.kind === 'directory') {
-                        await scan(entry, entry.name + "/");
-                    }
-                }
+                await scan(dirHandle);
 
                 processAndDownloadExcel(fileArray, `${dirHandle.name}_구조분석.xlsx`);
             } catch (e) {
@@ -731,44 +707,31 @@
         });
 
         // ZIP 내부 경로 정규화
-        function parseZipAndDownload(file) {
+        async function parseZipAndDownload(file) {
             statusDiv.innerText = "ZIP 아카이브 구조 분석 중...";
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                JSZip.loadAsync(evt.target.result).then(function(zip) {
-                    let tempArray = [];
-                    const zipRootName = file.name.replace(/\.zip$/i, "");
-
-                    let entries = [];
-                    zip.forEach((relPath, entry) => {
-                        if (!entry.dir) entries.push(relPath);
-                    });
-
-                    let hasSingleRoot = false;
-                    if (entries.length > 0) {
-                        const firstSlash = entries[0].indexOf('/');
-                        if (firstSlash !== -1) {
-                            const candidateRoot = entries[0].substring(0, firstSlash);
-                            hasSingleRoot = entries.every(p => p.startsWith(candidateRoot + '/'));
-                        }
-                    }
-
-                    entries.forEach(relPath => {
-                        const parts = relPath.split('/');
-                        const finalPath = hasSingleRoot ? relPath : (zipRootName + "/" + relPath);
-                        tempArray.push({
-                            path: finalPath,
-                            name: parts[parts.length - 1],
-                            isDir: false
-                        });
-                    });
-
-                    processAndDownloadExcel(tempArray, `${zipRootName}_ZIP구조.xlsx`);
-                }).catch(() => {
-                    statusDiv.innerText = "ZIP 파싱 실패: 손상되었거나 암호화된 파일입니다.";
+            if (!file) { statusDiv.innerText = "ZIP 파일이 없습니다."; return; }
+            if (file.size > 256 * 1024 * 1024) { statusDiv.innerText = "브라우저 메모리 보호: ZIP 256MB 이하로 나누어 처리해 주세요."; return; }
+            try {
+                if (typeof JSZip === 'undefined') throw new Error('ZIP 라이브러리 로드 실패');
+                const zip = await JSZip.loadAsync(await file.arrayBuffer());
+                const zipRootName = file.name.replace(/\.zip$/i, "");
+                const entries = [];
+                zip.forEach((relPath, entry) => entries.push({path: relPath.replace(/\/$/, ''), isDir: entry.dir}));
+                const parentPaths = new Set();
+                entries.forEach(({path}) => {
+                    const parts = path.split('/');
+                    for (let i = 1; i < parts.length; i++) parentPaths.add(parts.slice(0, i).join('/'));
                 });
-            };
-            reader.readAsArrayBuffer(file);
+                const leaves = entries.filter(entry => !entry.isDir || !parentPaths.has(entry.path));
+                const candidateRoot = leaves[0]?.path.split('/')[0];
+                const hasSingleRoot = !!candidateRoot && leaves.every(entry => entry.path.startsWith(candidateRoot + '/') || (entry.isDir && entry.path === candidateRoot));
+                const rows = leaves.map(entry => ({
+                    path: hasSingleRoot ? entry.path : zipRootName + '/' + entry.path,
+                    name: entry.path.split('/').pop(),
+                    isDir: entry.isDir
+                }));
+                processAndDownloadExcel(rows, zipRootName + '_ZIP구조.xlsx');
+            } catch (err) { statusDiv.innerText = 'ZIP 처리 실패: ' + err.message; }
         }
 
         // 탐색기 표준 정렬 적용: 같은 폴더 내에서 폴더가 파일보다 항상 위에 오도록 정렬
@@ -778,6 +741,8 @@
                 return;
             }
 
+            if (fileArray.length > 100000) { statusDiv.innerText = '메모리 보호: 100,000개 이하로 나누어 추출해 주세요.'; return; }
+            if (typeof XLSX === 'undefined') { statusDiv.innerText = '엑셀 라이브러리 로드 실패'; return; }
             fileArray.sort((itemA, itemB) => {
                 const partsA = itemA.path.split('/');
                 const partsB = itemB.path.split('/');
@@ -790,8 +755,8 @@
                     if (nodeA === undefined) return -1;
                     if (nodeB === undefined) return 1;
 
-                    const isFileA = (i === partsA.length - 1);
-                    const isFileB = (i === partsB.length - 1);
+                    const isFileA = (i === partsA.length - 1 && !itemA.isDir);
+                    const isFileB = (i === partsB.length - 1 && !itemB.isDir);
 
                     if (!isFileA && isFileB) return -1;
                     if (isFileA && !isFileB) return 1;
@@ -808,13 +773,14 @@
             let maxDirDepth = 0;
             const parsedData = fileArray.map(item => {
                 const parts = item.path.split('/');
-                const fileName = parts.pop();
+                const fileName = item.isDir ? '(빈 폴더)' : parts.pop();
                 const dirParts = parts;
                 if (dirParts.length > maxDirDepth) maxDirDepth = dirParts.length;
                 return {
                     dirs: dirParts,
                     fileName: fileName,
-                    fullPath: item.path
+                    fullPath: item.path,
+                    isDir: item.isDir
                 };
             });
 
@@ -822,7 +788,7 @@
             for (let i = 1; i <= maxDirDepth; i++) {
                 headers.push(`${i}차 폴더명`);
             }
-            headers.push("파일명", "확장자", "전체 절대경로");
+            headers.push("파일명", "확장자", "선택 기준 경로");
 
             const wb = XLSX.utils.book_new();
             const ws = {};
@@ -876,7 +842,7 @@
                 };
 
                 const extCol = maxDirDepth + 1;
-                const ext = row.fileName.includes('.') ? row.fileName.split('.').pop() : "없음";
+                const ext = row.isDir ? '' : (row.fileName.includes('.') ? row.fileName.split('.').pop() : '없음');
                 ws[XLSX.utils.encode_cell({
                     r,
                     c: extCol

@@ -1107,7 +1107,33 @@
             return text.substring(0, 1) + '*'.repeat(text.length - 1);
         }
 
-        function handleTextProcess() {
+        let regexRequest = 0;
+        let cancelRegex = null;
+        function runRegexWorker(pattern, flags, text) {
+            return new Promise((resolve, reject) => {
+                let worker;
+                try { worker = new Worker('./regex-worker.js'); } catch (_) { reject(new Error('정규식 작업자를 실행할 수 없습니다.')); return; }
+                let timer;
+                const finish = (error, data) => {
+                    clearTimeout(timer);
+                    worker.terminate();
+                    cancelRegex = null;
+                    if (error) reject(error); else resolve(data);
+                };
+                cancelRegex = () => finish(new Error('취소됨'));
+                timer = setTimeout(() => finish(new Error('정규식 실행 제한 시간(3초)을 초과했습니다. 패턴을 단순화해 주세요.')), 3000);
+                worker.onmessage = event => {
+                    const data = event.data;
+                    finish(data.error ? new Error(data.error) : null, data.matches);
+                };
+                worker.onerror = () => finish(new Error('정규식 작업자 오류'));
+                worker.postMessage({pattern, flags, text});
+            });
+        }
+
+        async function handleTextProcess() {
+            const request = ++regexRequest;
+            if (cancelRegex) cancelRegex();
             let pattern = document.getElementById('regex-pattern').value;
             const inputTextArea = document.getElementById('test-text-input');
             const backdrop = document.getElementById('backdrop-view');
@@ -1131,22 +1157,12 @@
             }
 
             try {
-                const regex = new RegExp(pattern, flags);
-                let match;
-                while ((match = regex.exec(text)) !== null) {
-                    // Empty matches have no extractable text; advance to avoid an infinite loop.
-                    if (match[0].length === 0) {
-                        if (match.index >= text.length) break;
-                        regex.lastIndex = match.index + 1;
-                        continue;
-                    }
-                    rawAllPositions.push({
-                        start: match.index,
-                        end: match.index + match[0].length,
-                        raw: match[0]
-                    });
-                    if (!regex.global) break;
-                }
+                backdrop.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+                statusBadge.innerText = '정규식 계산 중...';
+                if (text.length > 2000000) throw new Error('입력은 200만 UTF-16 코드 단위 이하로 나누어 처리해 주세요.');
+                const matches = await runRegexWorker(pattern, flags, text);
+                if (request !== regexRequest) return;
+                rawAllPositions = matches;
 
                 if (isUnique) {
                     let seen = new Set(),
@@ -1180,15 +1196,16 @@
                 let htmlResult = "",
                     lastIndex = 0,
                     seenWords = new Set();
+                const indexByStart = new Map(matchPositions.map((p, i) => [p.start, i]));
                 rawAllPositions.forEach((pos) => {
                     htmlResult += escapeHtml(text.substring(lastIndex, pos.start));
                     const checkKey = isCaseSensitive ? pos.raw : pos.raw.toLowerCase();
                     const isDup = isUnique && seenWords.has(checkKey);
                     seenWords.add(checkKey);
-                    let uniqueIdx = matchPositions.findIndex(p => p.start === pos.start && p.end === pos.end);
+                    let uniqueIdx = indexByStart.get(pos.start) ?? -1;
                     let className = isDup ? "highlight-duplicate" : "highlight";
                     if (uniqueIdx !== -1 && uniqueIdx === currentMatchIndex) className += " highlight-active";
-                    htmlResult += `<span class="${className}" id="match-tag-${uniqueIdx}">${escapeHtml(pos.raw)}</span>`;
+                    htmlResult += `<span class="${className}" ${uniqueIdx >= 0 ? `id="match-tag-${uniqueIdx}"` : ""}>${escapeHtml(pos.raw)}</span>`;
                     lastIndex = pos.end;
                 });
                 htmlResult += escapeHtml(text.substring(lastIndex));
@@ -1200,8 +1217,10 @@
                     statusBadge.innerText = `매칭 데이터: ${currentMatchedList.length}건`;
                 }
             } catch (err) {
+                if (request !== regexRequest) return;
+                currentMatchIndex = -1;
                 backdrop.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
-                statusBadge.innerText = "매칭 데이터: 0건";
+                statusBadge.innerText = "추출 실패: " + err.message;
             }
             syncScroll();
         }
