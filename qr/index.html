@@ -614,10 +614,23 @@
 
                     const resultDisplay = document.getElementById('result-display');
                     if (code) {
-                        if (code.data.startsWith('http')) {
-                            resultDisplay.innerHTML = `<a href="${code.data}" target="_blank" style="color:#059669; text-decoration:underline;">${code.data} [새 창 열기 ↗]</a>`;
-                        } else {
-                            resultDisplay.innerText = code.data;
+                        resultDisplay.textContent = code.data;
+                        let targetUrl = null;
+                        if (/^https?:\/\//i.test(code.data)) {
+                            try {
+                                const parsed = new URL(code.data);
+                                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') targetUrl = parsed;
+                            } catch (_) { /* Invalid URL remains plain text. */ }
+                        }
+                        if (targetUrl) {
+                            const link = document.createElement('a');
+                            link.href = targetUrl.href;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.style.color = '#059669';
+                            link.style.textDecoration = 'underline';
+                            link.textContent = code.data + ' [새 창 열기 ↗]';
+                            resultDisplay.replaceChildren(link);
                         }
                         document.getElementById('status-bar').innerText = "스캔 완료: 유효한 데이터가 판독되었습니다.";
                     } else {

@@ -1134,6 +1134,12 @@
                 const regex = new RegExp(pattern, flags);
                 let match;
                 while ((match = regex.exec(text)) !== null) {
+                    // Empty matches have no extractable text; advance to avoid an infinite loop.
+                    if (match[0].length === 0) {
+                        if (match.index >= text.length) break;
+                        regex.lastIndex = match.index + 1;
+                        continue;
+                    }
                     rawAllPositions.push({
                         start: match.index,
                         end: match.index + match[0].length,

@@ -881,7 +881,7 @@
                 mermaid.initialize({
                     startOnLoad: false,
                     theme: isDark ? 'dark' : 'default',
-                    securityLevel: 'loose',
+                    securityLevel: 'strict',
                     suppressErrorRendering: true,
                     flowchart: {
                         useMaxWidth: false,
@@ -1316,7 +1316,7 @@
                     const rawCode = codeBuffer.join('\n');
 
                     if (lang === 'mermaid') {
-                        outputHtml.push(`<div class="mermaid-container" data-line-start="${startLine}" data-line-end="${endLine}"><pre class="mermaid">${rawCode.trim()}</pre></div>`);
+                        outputHtml.push(`<div class="mermaid-container" data-line-start="${startLine}" data-line-end="${endLine}"><pre class="mermaid">${rawCode.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre></div>`);
                     } else {
                         const safeCode = rawCode.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
                         outputHtml.push(`<pre data-line-start="${startLine}" data-line-end="${endLine}"><code>${safeCode}</code></pre>`);
