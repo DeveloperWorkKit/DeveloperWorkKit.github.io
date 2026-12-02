@@ -593,10 +593,11 @@
         });
 
         clickZone.addEventListener('drop', async (e) => {
-            const items = e.dataTransfer.items;
-            const files = e.dataTransfer.files;
+            const files = Array.from(e.dataTransfer.files || []);
+            // Capture entries while the drag data store is readable, before awaiting I/O.
+            const entries = Array.from(e.dataTransfer.items || []).filter(item => item.kind === 'file').map(item => item.webkitGetAsEntry?.()).filter(Boolean);
 
-            if (items && items.length > 0 && items[0].webkitGetAsEntry) {
+            if (entries.length > 0) {
                 statusDiv.innerText = "드롭된 폴더/파일 스캔 중...";
                 let fileArray = [];
 
@@ -619,8 +620,8 @@
 
                 try {
                     let rootFolderName = "드롭폴더";
-                    for (let i = 0; i < items.length; i++) {
-                        const entry = items[i].webkitGetAsEntry();
+                    for (let i = 0; i < entries.length; i++) {
+                        const entry = entries[i];
                         if (entry) {
                             if (i === 0 && entry.isDirectory) rootFolderName = entry.name;
                             // [수정] 첫 진입 시 빈 문자열 전달하여 루트 이름 중복 방지
@@ -784,6 +785,7 @@
                 };
             });
 
+            if (maxDirDepth + 3 > 16384 || (maxDirDepth + 3) * (fileArray.length + 1) > 2000000) { statusDiv.innerText = '엑셀 출력 범위가 너무 큽니다. 폴더를 나누어 처리해 주세요.'; return; }
             const headers = [];
             for (let i = 1; i <= maxDirDepth; i++) {
                 headers.push(`${i}차 폴더명`);

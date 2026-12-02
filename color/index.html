@@ -358,11 +358,12 @@
             outline: none;
             background: linear-gradient(to right,
                     hsl(0, 100%, 50%) 0%,
-                    hsl(60, 100%, 50%) 20%,
-                    hsl(120, 100%, 50%) 40%,
-                    hsl(180, 100%, 50%) 60%,
-                    hsl(240, 100%, 50%) 80%,
-                    hsl(300, 100%, 50%) 100%);
+                    hsl(60, 100%, 50%) 16.67%,
+                    hsl(120, 100%, 50%) 33.33%,
+                    hsl(180, 100%, 50%) 50%,
+                    hsl(240, 100%, 50%) 66.67%,
+                    hsl(300, 100%, 50%) 83.33%,
+                    hsl(360, 100%, 50%) 100%);
             cursor: pointer;
         }
 
@@ -847,7 +848,7 @@
                         <div class="picker-handle" id="picker-handle"></div>
                     </div>
 
-                    <input type="range" min="0" max="300" value="160" class="hue-slider" id="hue-range" oninput="onHueChange(this.value)">
+                    <input type="range" min="0" max="360" value="160" class="hue-slider" id="hue-range" oninput="onHueChange(this.value)">
 
                     <div class="picker-inputs-row">
                         <div class="mini-input-group">
@@ -1272,6 +1273,7 @@
         }
 
         function hsvToRgb(h, s, v) {
+            h = ((h % 360) + 360) % 360;
             let r, g, b;
             let i = Math.floor((h / 60) % 6);
             let f = (h / 60) - Math.floor(h / 60);
@@ -1351,7 +1353,7 @@
         function hexToRgb(hex) {
             hex = hex.replace(/^#/, '');
             if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-            if (hex.length !== 6) return null;
+            if (!/^[0-9a-f]{6}$/i.test(hex)) return null;
             const num = parseInt(hex, 16);
             return {
                 r: (num >> 16) & 255,
@@ -1391,7 +1393,7 @@
             }
 
             return {
-                h: Math.round(Math.min(300, Math.max(0, h))),
+                h: Math.round(h) % 360,
                 s: Math.round(s * 100),
                 l: Math.round(l * 100)
             };
@@ -1400,7 +1402,7 @@
         function getLuminance(r, g, b) {
             const a = [r, g, b].map(v => {
                 v /= 255;
-                return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+                return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
             });
             return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
         }
@@ -1429,7 +1431,7 @@
                 b: 105
             };
             const lumFg1 = getLuminance(rgbFg1.r, rgbFg1.g, rgbFg1.b);
-            const btnTextColor = lumFg1 > 0.45 ? '#0f172a' : '#ffffff';
+            const btnTextColor = calcContrastRatio(lumFg1, 0) >= calcContrastRatio(lumFg1, 1) ? '#000000' : '#ffffff';
 
             if (curTemplate === 'card') {
                 canvas.innerHTML = `
@@ -1505,7 +1507,7 @@
                 b2.innerText = 'AA 적합';
             } else if (ratio2 >= 3.0) {
                 b2.className = 'status-badge status-warn';
-                b2.innerText = '캡션 수준';
+                b2.innerText = '대형만 적합';
             } else {
                 b2.className = 'status-badge status-fail';
                 b2.innerText = '가독성 미달';
@@ -1796,10 +1798,8 @@
             const rgb = hexToRgb(val);
             if (rgb) {
                 const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
-                if (hsv.s > 0.1) {
-                    preservedBrandHue = Math.min(300, hsv.h);
-                }
-                curH = preservedBrandHue;
+                if (hsv.s > 0) preservedBrandHue = hsv.h;
+                curH = hsv.h;
                 curS = hsv.s;
                 curV = hsv.v;
                 syncPickerUI('hex');
@@ -1808,37 +1808,33 @@
 
         function updateFromRgb(val, isUserInput = true) {
             if (isUserInput) ensureInputHistory();
-            const m = val.match(/\d+/g);
-            if (m && m.length >= 3) {
-                const r = Math.min(255, parseInt(m[0]));
-                const g = Math.min(255, parseInt(m[1]));
-                const b = Math.min(255, parseInt(m[2]));
-                const hsv = rgbToHsv(r, g, b);
-                if (hsv.s > 0.1) {
-                    preservedBrandHue = Math.min(300, hsv.h);
-                }
-                curH = preservedBrandHue;
-                curS = hsv.s;
-                curV = hsv.v;
-                syncPickerUI('rgb');
-            }
+            const raw = val.trim().replace(/^rgb\(\s*(.*?)\s*\)$/i, '$1');
+            const m = raw.match(/^(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)$/);
+            if (!m) return;
+            const [r,g,b] = m.slice(1).map(Number);
+            if ([r,g,b].some(n => n < 0 || n > 255)) return;
+            const hsv = rgbToHsv(Math.round(r), Math.round(g), Math.round(b));
+            if (hsv.s > 0) preservedBrandHue = hsv.h;
+            curH = hsv.h;
+            curS = hsv.s;
+            curV = hsv.v;
+            syncPickerUI('rgb');
         }
 
         function updateFromHsl(val, isUserInput = true) {
             if (isUserInput) ensureInputHistory();
-            const m = val.match(/\d+/g);
-            if (m && m.length >= 3) {
-                const h = Math.min(300, parseInt(m[0]));
-                const s = Math.min(100, parseInt(m[1])) / 100;
-                const l = Math.min(100, parseInt(m[2])) / 100;
-                if (s > 0.1) {
-                    preservedBrandHue = h;
-                }
-                curH = preservedBrandHue;
-                curV = l + s * Math.min(l, 1 - l);
-                curS = curV === 0 ? 0 : 2 * (1 - l / curV);
-                syncPickerUI('hsl');
-            }
+            const raw = val.trim().replace(/^hsl\(\s*(.*?)\s*\)$/i, '$1');
+            const m = raw.match(/^([+-]?\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)%?\s*,\s*(\d+(?:\.\d+)?)%?$/);
+            if (!m) return;
+            const [hInput,sInput,lInput] = m.slice(1).map(Number);
+            if (sInput > 100 || lInput > 100) return;
+            const h = ((hInput % 360) + 360) % 360;
+            const s = sInput / 100, l = lInput / 100;
+            preservedBrandHue = h;
+            curH = h;
+            curV = l + s * Math.min(l, 1 - l);
+            curS = curV === 0 ? 0 : 2 * (1 - l / curV);
+            syncPickerUI('hsl');
         }
 
         function copyActiveHex() {

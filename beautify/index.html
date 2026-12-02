@@ -505,13 +505,11 @@
             opacity: 1;
         }
 </style>
-    <!-- js-beautify: 내 사이트(./lib)에서 먼저 불러오고, 파일이 없거나 실패하면 CDN으로 대체합니다 -->
-    <script src="./lib/beautify.min.js"></script>
-    <script>window.js_beautify || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.8/beautify.min.js"><\/script>');</script>
-    <script src="./lib/beautify-css.min.js"></script>
-    <script>window.css_beautify || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.8/beautify-css.min.js"><\/script>');</script>
-    <script src="./lib/beautify-html.min.js"></script>
-    <script>window.html_beautify || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.8/beautify-html.min.js"><\/script>');</script>
+    <!-- Version-pinned, free CDN dependencies; the previously referenced local files do not exist. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.8/beautify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.8/beautify-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.8/beautify-html.min.js"></script>
+
 </head>
 
 <body>
@@ -610,7 +608,7 @@
                             </div>
                         </div>
                         <textarea id="formatted-code" class="code-textarea" aria-label="정렬 또는 압축된 결과 코드" placeholder="정렬 또는 압축된 코드가 여기에 표시됩니다." readonly spellcheck="false"></textarea>
-                        <iframe id="preview-frame" title="HTML 실시간 미리보기" sandbox="allow-scripts"></iframe>
+                        <iframe id="preview-frame" title="HTML 실시간 미리보기" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
                     </div>
                     <div class="editor-status-bar">
                         <span id="output-status">Ln: 1, Col: 1 | 글자수: 0자</span>

@@ -509,9 +509,10 @@
         function convertTimestampToDate() {
             let val = document.getElementById('input-ts').value.trim();
             if (!val) {
-                val = Math.floor(Date.now() / 1000).toString();
+                val = (document.getElementById('ts-unit').value === 'ms' ? Date.now() : Math.floor(Date.now() / 1000)).toString();
                 document.getElementById('input-ts').value = val;
             }
+            ['res-kst', 'res-utc', 'res-iso'].forEach(id => { document.getElementById(id).textContent = '-'; });
             let num = Number(val);
             if (!/^[+-]?\d+$/.test(val) || !Number.isSafeInteger(num)) {
                 alert('올바른 정수형 숫자를 입력해주세요.');
@@ -534,6 +535,7 @@
         }
 
         function convertDateToTimestamp() {
+            ['res-sec', 'res-ms'].forEach(id => { document.getElementById(id).textContent = '-'; });
             const val = document.getElementById('input-datetime').value;
             if (!val) {
                 alert('날짜와 시간을 먼저 선택해주세요.');
