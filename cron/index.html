@@ -586,7 +586,7 @@
 
             if (/^\*\/\d+$/.test(val)) {
                 const step = parseInt(val.replace('*/', ''));
-                return step > 0 && step <= max;
+                return step > 0 && step <= max - min + 1;
             }
 
             if (/^\d+-\d+$/.test(val)) {
@@ -647,7 +647,7 @@
             const weekText = parseFieldUnit(w, '', true);
 
             if (dayText && weekText) {
-                dateParts.push(`${dayText} (${weekText})`);
+                dateParts.push(`${dayText} 또는 ${weekText}`);
             } else if (dayText) {
                 dateParts.push(dayText);
             } else if (weekText) {
@@ -683,20 +683,28 @@
             return `${fullDate}${fullTime}에 실행`.replace(/\s+/g, ' ');
         }
 
-        function matchField(pattern, currentVal) {
+        function matchField(pattern, currentVal, min = 0, isWeek = false) {
             if (!pattern || pattern === '*') return true;
-            if (pattern.startsWith('*/')) {
-                const step = parseInt(pattern.replace('*/', ''));
-                return step ? (currentVal % step === 0) : true;
-            }
-            if (pattern.includes(',')) {
-                return pattern.split(',').map(v => parseInt(v.trim())).includes(currentVal);
-            }
-            if (pattern.includes('-')) {
-                const [start, end] = pattern.split('-').map(v => parseInt(v.trim()));
-                return currentVal >= start && currentVal <= end;
-            }
-            return parseInt(pattern) === currentVal;
+            const matches = value => {
+                if (pattern.startsWith('*/')) {
+                    const step = Number(pattern.slice(2));
+                    return step > 0 && (value - min) % step === 0;
+                }
+                if (pattern.includes(',')) return pattern.split(',').map(Number).includes(value);
+                if (pattern.includes('-')) {
+                    const [start, end] = pattern.split('-').map(Number);
+                    return value >= start && value <= end;
+                }
+                return Number(pattern) === value;
+            };
+            return matches(currentVal) || (isWeek && currentVal === 0 && matches(7));
+        }
+
+        function matchCronDay(d, w, day, weekday) {
+            const dayMatches = matchField(d, day, 1);
+            const weekMatches = matchField(w, weekday, 0, true);
+            // Vixie/Cronie semantics: if either field starts with *, use AND.
+            return d.startsWith('*') || w.startsWith('*') ? dayMatches && weekMatches : dayMatches || weekMatches;
         }
 
         function calculateNextRuns(m, h, d, mo, w) {
@@ -713,7 +721,7 @@
                 safetyCount++;
 
                 const curMo = cursor.getMonth() + 1;
-                if (!matchField(mo, curMo)) {
+                if (!matchField(mo, curMo, 1)) {
                     cursor.setMonth(cursor.getMonth() + 1, 1);
                     cursor.setHours(0, 0, 0, 0);
                     continue;
@@ -721,7 +729,7 @@
 
                 const curD = cursor.getDate();
                 const curW = cursor.getDay();
-                if (!matchField(d, curD) || !matchField(w, curW)) {
+                if (!matchCronDay(d, w, curD, curW)) {
                     cursor.setDate(cursor.getDate() + 1);
                     cursor.setHours(0, 0, 0, 0);
                     continue;

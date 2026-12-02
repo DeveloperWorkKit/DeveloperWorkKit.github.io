@@ -1358,7 +1358,8 @@
 
                 if (trimmed.startsWith('> [!')) {
                     const startLine = actualLine;
-                    const alertType = trimmed.substring(4, trimmed.indexOf(']')).toLowerCase();
+                    const rawAlertType = trimmed.substring(4, trimmed.indexOf(']')).toLowerCase();
+                    const alertType = ['note', 'tip', 'important', 'warning', 'caution'].includes(rawAlertType) ? rawAlertType : 'note';
                     const alertContentLines = [];
                     i++;
                     while (i < lines.length && lines[i].trim().startsWith('>') && !lines[i].trim().startsWith('> [!')) {
