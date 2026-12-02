@@ -105,7 +105,7 @@
         if (!hasNavCss) {
             const css = document.createElement('link');
             css.rel = 'stylesheet';
-            css.href = HOST_URL + '/nav.css';
+            css.href = '/nav.css';
             document.head.appendChild(css);
         }
     }
@@ -122,65 +122,66 @@
     }
 
     // 13개 전체 도구 데이터베이스
+    const NAV_BASE = ''; // Same-origin links also work in local and staging previews.
     const TOOLS_DATA = [
-        { name: '문자열 추출기', tag: 'STRGET', url: `${HOST_URL}/strget/`, keywords: '정규식 이메일 전화번호 regex extract' },
-        { name: '글자수 & 바이트 계산기', tag: 'COUNTER', url: `${HOST_URL}/counter/`, keywords: 'byte length 한글 euckr utf8' },
-        { name: '텍스트 & 코드 비교기', tag: 'STRCMP', url: `${HOST_URL}/strcmp/`, keywords: 'diff 문자열 차이점 비교 대조 code compare' },
-        { name: '마크다운 실시간 에디터', tag: 'MARKDOWN', url: `${HOST_URL}/markdown/`, keywords: 'latex mermaid katex checklist editor' },
-        { name: '폴더 구조 엑셀 변환기', tag: 'FSEE', url: `${HOST_URL}/fsee/`, keywords: 'tree folder directory zip excel 스프레드시트' },
-        { name: 'Base64 & URL 변환기', tag: 'CODER', url: `${HOST_URL}/coder/`, keywords: '인코딩 디코딩 encoding decoding uri html entity' },
-        { name: '코드 뷰티파이어 & 뷰어', tag: 'BEAUTIFY', url: `${HOST_URL}/beautify/`, keywords: 'html css javascript js powershell ps1 파워쉘 formatter 정렬 압축' },
-        { name: 'JSON 포맷터 & 검사기', tag: 'JSON', url: `${HOST_URL}/json/`, keywords: 'formatter validator json format parse 구문오류' },
-        { name: '타임스탬프 변환기', tag: 'TIME', url: `${HOST_URL}/time/`, keywords: 'unix timestamp epoch kst utc 시간 날짜 date' },
-        { name: 'UUID & 해시 생성기', tag: 'HASH', url: `${HOST_URL}/hash/`, keywords: 'sha256 sha512 md5 암호화 식별자 unique id' },
-        { name: 'QR 코드 생성기', tag: 'QR', url: `${HOST_URL}/qr/`, keywords: 'qr code 큐알코드 생성기 generator svg png' },
-        { name: '크론탭 주기 생성기', tag: 'CRON', url: `${HOST_URL}/cron/`, keywords: 'crontab linux 스케줄러 expression 정기작업' },
-        { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${HOST_URL}/color/`, keywords: 'contrast wcag 명도대비 대비비 palette 색상표' }
+        { name: '문자열 추출기', tag: 'STRGET', url: `${NAV_BASE}/strget/`, keywords: '정규식 이메일 전화번호 regex extract' },
+        { name: '글자수 & 바이트 계산기', tag: 'COUNTER', url: `${NAV_BASE}/counter/`, keywords: 'byte length 한글 euckr utf8' },
+        { name: '텍스트 & 코드 비교기', tag: 'STRCMP', url: `${NAV_BASE}/strcmp/`, keywords: 'diff 문자열 차이점 비교 대조 code compare' },
+        { name: '마크다운 실시간 에디터', tag: 'MARKDOWN', url: `${NAV_BASE}/markdown/`, keywords: 'latex mermaid katex checklist editor' },
+        { name: '폴더 구조 엑셀 변환기', tag: 'FSEE', url: `${NAV_BASE}/fsee/`, keywords: 'tree folder directory zip excel 스프레드시트' },
+        { name: 'Base64 & URL 변환기', tag: 'CODER', url: `${NAV_BASE}/coder/`, keywords: '인코딩 디코딩 encoding decoding uri html entity' },
+        { name: '코드 뷰티파이어 & 뷰어', tag: 'BEAUTIFY', url: `${NAV_BASE}/beautify/`, keywords: 'html css javascript js powershell ps1 파워쉘 formatter 정렬 압축' },
+        { name: 'JSON 포맷터 & 검사기', tag: 'JSON', url: `${NAV_BASE}/json/`, keywords: 'formatter validator json format parse 구문오류' },
+        { name: '타임스탬프 변환기', tag: 'TIME', url: `${NAV_BASE}/time/`, keywords: 'unix timestamp epoch kst utc 시간 날짜 date' },
+        { name: 'UUID & 해시 생성기', tag: 'HASH', url: `${NAV_BASE}/hash/`, keywords: 'sha256 sha512 md5 암호화 식별자 unique id' },
+        { name: 'QR 코드 생성기', tag: 'QR', url: `${NAV_BASE}/qr/`, keywords: 'qr code 큐알코드 생성기 generator svg png' },
+        { name: '크론탭 주기 생성기', tag: 'CRON', url: `${NAV_BASE}/cron/`, keywords: 'crontab linux 스케줄러 expression 정기작업' },
+        { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${NAV_BASE}/color/`, keywords: 'contrast wcag 명도대비 대비비 palette 색상표' }
     ];
 
     const navHTML = `
     <header class="dwk-global-nav">
         <div class="nav-left">
-            <a href="${HOST_URL}/" class="nav-brand">
+            <a href="${NAV_BASE}/" class="nav-brand">
                 <span class="dwk-logo-badge">DWK</span>
                 <span class="dwk-brand-text">DevWorKit</span>
             </a>
 
             <nav class="nav-menu">
                 <div class="nav-dropdown" id="dropdown-text">
-                    <button class="nav-dropbtn" onclick="toggleMobileNav(event, 'dropdown-text')">
+                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-text-menu" onclick="toggleMobileNav(event, 'dropdown-text')">
                         <span class="desktop-label">텍스트/문서</span><span class="mobile-label">문서</span> ▾
                     </button>
-                    <div class="nav-dropdown-content">
-                        <a href="${HOST_URL}/strget/">문자열 추출기 (STRGET)</a>
-                        <a href="${HOST_URL}/counter/">글자수 & 바이트 계산기 (COUNTER)</a>
-                        <a href="${HOST_URL}/strcmp/">텍스트 & 코드 비교기 (STRCMP)</a>
-                        <a href="${HOST_URL}/markdown/">마크다운 실시간 에디터 (MARKDOWN)</a>
+                    <div class="nav-dropdown-content" id="dropdown-text-menu">
+                        <a href="${NAV_BASE}/strget/">문자열 추출기 (STRGET)</a>
+                        <a href="${NAV_BASE}/counter/">글자수 & 바이트 계산기 (COUNTER)</a>
+                        <a href="${NAV_BASE}/strcmp/">텍스트 & 코드 비교기 (STRCMP)</a>
+                        <a href="${NAV_BASE}/markdown/">마크다운 실시간 에디터 (MARKDOWN)</a>
                     </div>
                 </div>
 
                 <div class="nav-dropdown" id="dropdown-data">
-                    <button class="nav-dropbtn" onclick="toggleMobileNav(event, 'dropdown-data')">
+                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-data-menu" onclick="toggleMobileNav(event, 'dropdown-data')">
                         <span class="desktop-label">개발/데이터</span><span class="mobile-label">데이터</span> ▾
                     </button>
-                    <div class="nav-dropdown-content">
-                        <a href="${HOST_URL}/fsee/">폴더 구조 엑셀 변환기 (FSEE)</a>
-                        <a href="${HOST_URL}/coder/">Base64 & URL 변환기 (CODER)</a>
-                        <a href="${HOST_URL}/beautify/">코드 뷰티파이어 & 뷰어 (BEAUTIFY)</a>
-                        <a href="${HOST_URL}/json/">JSON 포맷터 & 검사기 (JSON)</a>
+                    <div class="nav-dropdown-content" id="dropdown-data-menu">
+                        <a href="${NAV_BASE}/fsee/">폴더 구조 엑셀 변환기 (FSEE)</a>
+                        <a href="${NAV_BASE}/coder/">Base64 & URL 변환기 (CODER)</a>
+                        <a href="${NAV_BASE}/beautify/">코드 뷰티파이어 & 뷰어 (BEAUTIFY)</a>
+                        <a href="${NAV_BASE}/json/">JSON 포맷터 & 검사기 (JSON)</a>
                     </div>
                 </div>
 
                 <div class="nav-dropdown" id="dropdown-util">
-                    <button class="nav-dropbtn" onclick="toggleMobileNav(event, 'dropdown-util')">
+                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-util-menu" onclick="toggleMobileNav(event, 'dropdown-util')">
                         <span class="desktop-label">시스템/디자인</span><span class="mobile-label">도구</span> ▾
                     </button>
-                    <div class="nav-dropdown-content">
-                        <a href="${HOST_URL}/time/">타임스탬프 변환기 (TIME)</a>
-                        <a href="${HOST_URL}/hash/">UUID & 해시 생성기 (HASH)</a>
-                        <a href="${HOST_URL}/qr/">QR 코드 생성기 (QR)</a>
-                        <a href="${HOST_URL}/cron/">크론탭 주기 생성기 (CRON)</a>
-                        <a href="${HOST_URL}/color/">웹 색상 스튜디오 (COLOR)</a>
+                    <div class="nav-dropdown-content" id="dropdown-util-menu">
+                        <a href="${NAV_BASE}/time/">타임스탬프 변환기 (TIME)</a>
+                        <a href="${NAV_BASE}/hash/">UUID & 해시 생성기 (HASH)</a>
+                        <a href="${NAV_BASE}/qr/">QR 코드 생성기 (QR)</a>
+                        <a href="${NAV_BASE}/cron/">크론탭 주기 생성기 (CRON)</a>
+                        <a href="${NAV_BASE}/color/">웹 색상 스튜디오 (COLOR)</a>
                     </div>
                 </div>
             </nav>
@@ -188,23 +189,23 @@
 
         <div class="nav-right">
             <div class="nav-search-wrapper" id="nav-search-container">
-                <input type="text" id="gnb-search-input" class="gnb-search-input" placeholder="검색..." oninput="handleGnbSearch(this.value)" onfocus="handleGnbFocus()" autocomplete="off">
+                <input type="text" id="gnb-search-input" class="gnb-search-input" placeholder="검색..." aria-label="도구 검색" oninput="handleGnbSearch(this.value)" onfocus="handleGnbFocus()" autocomplete="off">
                 <span class="gnb-search-icon">🔍</span>
                 <div class="gnb-search-results" id="gnb-search-results"></div>
             </div>
 
             <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="다크/라이트 모드 전환">🌙</button>
-            <a href="${HOST_URL}/about/" class="nav-link-sub">소개/문의</a>
-            <a href="${HOST_URL}/guide/" class="nav-link-sub">가이드</a>
-            <a href="${HOST_URL}/" class="nav-hub-btn">DWK Hub ➔</a>
+            <a href="${NAV_BASE}/about/" class="nav-link-sub">소개/문의</a>
+            <a href="${NAV_BASE}/guide/" class="nav-link-sub">가이드</a>
+            <a href="${NAV_BASE}/" class="nav-hub-btn">DWK Hub ➔</a>
         </div>
     </header>`;
 
     const footerHTML = `
     <footer class="dwk-global-footer">
         <div class="dwk-footer-links">
-            <a href="${HOST_URL}/about/">서비스 소개 및 문의</a>
-            <a href="${HOST_URL}/privacy/">개인정보처리방침</a>
+            <a href="${NAV_BASE}/about/">서비스 소개 및 문의</a>
+            <a href="${NAV_BASE}/privacy/">개인정보처리방침</a>
             <a href="https://github.com/developerworkkit/developerworkkit.github.io" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="dwk-footer-copy">
@@ -364,12 +365,26 @@
 
         document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
             dropdown.classList.remove('active');
+            dropdown.querySelector('.nav-dropbtn')?.setAttribute('aria-expanded', 'false');
         });
 
         if (!wasActive) {
             target.classList.add('active');
+            target.querySelector('.nav-dropbtn')?.setAttribute('aria-expanded', 'true');
         }
     };
+
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        document.querySelectorAll('.nav-dropdown.active').forEach(dropdown => {
+            dropdown.classList.remove('active');
+            const button = dropdown.querySelector('.nav-dropbtn');
+            button?.setAttribute('aria-expanded', 'false');
+            if (dropdown.contains(document.activeElement)) button?.focus();
+        });
+        const results = document.getElementById('gnb-search-results');
+        if (results) results.style.display = 'none';
+    });
 
     // 메뉴 및 검색 결과 외부 클릭 시 닫기
     document.addEventListener('click', function (event) {
@@ -380,6 +395,7 @@
         if (!target.closest('.nav-dropdown')) {
             document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
                 dropdown.classList.remove('active');
+            dropdown.querySelector('.nav-dropbtn')?.setAttribute('aria-expanded', 'false');
             });
         }
 

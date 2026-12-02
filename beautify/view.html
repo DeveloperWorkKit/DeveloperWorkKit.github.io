@@ -419,6 +419,8 @@
 
         function loadCode() {
             currentHtmlCode = getStoredCode();
+            const area = document.getElementById('source-view-area');
+            if (area) area.value = currentHtmlCode;
             renderToFrame(currentHtmlCode);
         }
 
