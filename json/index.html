@@ -443,6 +443,20 @@
             display: none !important;
         }
     </style>
+    <!-- Static discovery metadata (also available without JavaScript). -->
+    <link rel="canonical" href="https://developerworkkit.github.io/json/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://developerworkkit.github.io/json/">
+    <meta property="og:site_name" content="DevWorKit">
+    <meta property="og:title" content="JSON 포맷터 &amp; 유효성 검사기 (JSON Formatter) | DevWorKit">
+    <meta property="og:description" content="복잡한 JSON 데이터의 실시간 2칸/4칸 들여쓰기 정렬, 한 줄 압축(Minify), 문법 오류(Syntax Error) 검출 및 TypeScript 인터페이스 자동 변환 도구">
+    <meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JSON 포맷터 &amp; 유효성 검사기 (JSON Formatter) | DevWorKit">
+    <meta name="twitter:description" content="복잡한 JSON 데이터의 실시간 2칸/4칸 들여쓰기 정렬, 한 줄 압축(Minify), 문법 오류(Syntax Error) 검출 및 TypeScript 인터페이스 자동 변환 도구">
+    <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 </head>
 
 <body>
@@ -732,8 +746,7 @@
             }
 
             try {
-                const parsed = JSON.parse(input);
-                outputEl.value = JSON.stringify(parsed, null, space);
+                outputEl.value = formatJsonLossless(input, space);
                 setStatus('valid', '✓ 정렬 완료: 유효한 JSON 데이터입니다.');
             } catch (e) {
                 outputEl.value = '';
@@ -753,8 +766,7 @@
             }
 
             try {
-                const parsed = JSON.parse(input);
-                outputEl.value = JSON.stringify(parsed);
+                outputEl.value = formatJsonLossless(input, 0);
                 setStatus('valid', '✓ 1줄 압축 완료: 공백이 모두 제거되었습니다.');
             } catch (e) {
                 outputEl.value = '';
@@ -784,20 +796,50 @@
             updateOutputStatus();
         }
 
+        // Validate syntax with JSON.parse, but preserve original numeric and string lexemes.
+        function formatJsonLossless(input, space = 0) {
+            JSON.parse(input);
+            const tokens = input.match(/"(?:\\[\s\S]|[^"\\])*"|[-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|[{}\[\]:,]/g) || [];
+            if (!space) return tokens.join('');
+            let depth = 0;
+            const chunks = [];
+            const pad = () => '\n' + ' '.repeat(depth * space);
+            tokens.forEach((token, i) => {
+                const prev = tokens[i - 1], next = tokens[i + 1];
+                if (token === '{' || token === '[') {
+                    chunks.push(token);
+                    depth++;
+                    if (!((token === '{' && next === '}') || (token === '[' && next === ']'))) chunks.push(pad());
+                } else if (token === '}' || token === ']') {
+                    depth--;
+                    if (!((token === '}' && prev === '{') || (token === ']' && prev === '['))) chunks.push(pad());
+                    chunks.push(token);
+                } else if (token === ',') chunks.push(token, pad());
+                else if (token === ':') chunks.push(': ');
+                else chunks.push(token);
+            });
+            return chunks.join('');
+        }
+
+        function inferTsType(value, depth = 0) {
+            if (value === null) return 'null';
+            if (depth >= 30) return 'unknown';
+            if (Array.isArray(value)) {
+                const types = [...new Set(value.map(item => inferTsType(item, depth + 1)))];
+                return '(' + (types.join(' | ') || 'unknown') + ')[]';
+            }
+            if (typeof value === 'object') {
+                return '{ ' + Object.entries(value).map(([key, val]) => JSON.stringify(key) + ': ' + inferTsType(val, depth + 1) + ';').join(' ') + ' }';
+            }
+            return typeof value;
+        }
+
         function jsonToTs(obj, interfaceName) {
-            if (Array.isArray(obj)) {
-                return `export type ${interfaceName} = ${typeof obj[0] || 'any'}[];`;
+            if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) {
+                return 'export type ' + interfaceName + ' = ' + inferTsType(obj) + ';';
             }
-            let result = `export interface ${interfaceName} {\n`;
-            for (const [key, value] of Object.entries(obj)) {
-                let type = typeof value;
-                if (value === null) type = 'any';
-                else if (Array.isArray(value)) type = value.length ? `${typeof value[0]}[]` : 'any[]';
-                else if (type === 'object') type = 'Record<string, any>';
-                result += `  ${key}: ${type};\n`;
-            }
-            result += `}`;
-            return result;
+            return 'export interface ' + interfaceName + ' {\n' +
+                Object.entries(obj).map(([key, value]) => '  ' + JSON.stringify(key) + ': ' + inferTsType(value) + ';').join('\n') + '\n}';
         }
 
         function loadSample() {

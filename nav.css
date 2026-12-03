@@ -103,7 +103,9 @@ html, body {
 }
 
 @media (min-width: 861px) {
-    .nav-dropdown:hover .nav-dropdown-content {
+    .nav-dropdown:hover .nav-dropdown-content,
+    .nav-dropdown:focus-within .nav-dropdown-content,
+    .nav-dropdown.active .nav-dropdown-content {
         display: block;
     }
 }

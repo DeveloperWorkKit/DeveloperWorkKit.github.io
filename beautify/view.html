@@ -327,10 +327,11 @@
         .btn-modal-danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
         .btn-modal-danger:hover { background: #fee2e2; }
     </style>
+    <meta name="robots" content="noindex, follow">
 </head>
 <body>
 
-    <iframe id="render-frame" sandbox="allow-scripts allow-modals allow-same-origin allow-forms allow-popups"></iframe>
+    <iframe id="render-frame" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
 
     <div class="viewer-floating-bar" id="floating-toolbar">
         <div class="drag-handle" id="drag-handle" title="마우스로 끌어서 원하는 위치로 이동">⠿</div>
@@ -389,17 +390,21 @@
         }
 
         function getStoredCode() {
-            try {
-                const edited = localStorage.getItem(USER_EDIT_KEY) || sessionStorage.getItem(USER_EDIT_KEY);
-                if (edited && edited.trim().length > 0) return edited;
-            } catch (e) {}
+            for (const storageName of ['localStorage', 'sessionStorage']) {
+                try {
+                    const edited = window[storageName].getItem(USER_EDIT_KEY);
+                    if (edited !== null) return edited;
+                } catch (_) {}
+            }
             return getOriginalCode();
         }
 
         function persistCode(code) {
-            if (!code || !code.trim()) return;
-            try { localStorage.setItem(USER_EDIT_KEY, code); } catch (e) {}
-            try { sessionStorage.setItem(USER_EDIT_KEY, code); } catch (e) {}
+            let saved = false;
+            for (const storageName of ['localStorage', 'sessionStorage']) {
+                try { window[storageName].setItem(USER_EDIT_KEY, code); saved = true; } catch (_) {}
+            }
+            return saved;
         }
 
         function renderToFrame(code) {
@@ -415,6 +420,8 @@
 
         function loadCode() {
             currentHtmlCode = getStoredCode();
+            const area = document.getElementById('source-view-area');
+            if (area) area.value = currentHtmlCode;
             renderToFrame(currentHtmlCode);
         }
 
@@ -426,6 +433,7 @@
             }
 
             if (confirm('수정한 모든 작업 내용을 버리고 최초 원본 코드로 되돌리시겠습니까?')) {
+                clearTimeout(saveDebounceTimer);
                 try { localStorage.removeItem(USER_EDIT_KEY); } catch (e) {}
                 try { sessionStorage.removeItem(USER_EDIT_KEY); } catch (e) {}
 
@@ -652,14 +660,12 @@
 
             const applyChanges = () => {
                 const val = area.value;
-                if (!val || !val.trim()) return;
-
                 currentHtmlCode = val;
-                persistCode(currentHtmlCode);
+                const saved = persistCode(currentHtmlCode);
                 renderToFrame(currentHtmlCode);
 
                 if (badge) {
-                    badge.innerText = '자동 저장됨 (F5 유지)';
+                    badge.innerText = saved ? '자동 저장됨 (F5 유지)' : '저장 공간 또는 권한 부족';
                     badge.className = 'save-status-badge saved';
                 }
             };
@@ -696,11 +702,7 @@
             area.addEventListener('change', applyChanges);
 
             window.addEventListener('beforeunload', () => {
-                if (area && area.value && area.value.trim().length > 0) {
-                    persistCode(area.value);
-                } else if (currentHtmlCode && currentHtmlCode.trim().length > 0) {
-                    persistCode(currentHtmlCode);
-                }
+                if (area) persistCode(area.value);
             });
         }
 

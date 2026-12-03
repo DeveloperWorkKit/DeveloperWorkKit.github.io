@@ -394,6 +394,20 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <!-- Static discovery metadata (also available without JavaScript). -->
+    <link rel="canonical" href="https://developerworkkit.github.io/qr/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://developerworkkit.github.io/qr/">
+    <meta property="og:site_name" content="DevWorKit">
+    <meta property="og:title" content="QR 코드 생성기 &amp; 스캐너 (QR Code Generator) | DevWorKit">
+    <meta property="og:description" content="URL 및 텍스트를 고화질 벡터 QR 코드로 실시간 생성하고, 중앙 로고 삽입 및 이미지 업로드 기반 QR 코드 역판독 스캔을 지원합니다.">
+    <meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="QR 코드 생성기 &amp; 스캐너 (QR Code Generator) | DevWorKit">
+    <meta name="twitter:description" content="URL 및 텍스트를 고화질 벡터 QR 코드로 실시간 생성하고, 중앙 로고 삽입 및 이미지 업로드 기반 QR 코드 역판독 스캔을 지원합니다.">
+    <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 </head>
 
 <body>
@@ -522,62 +536,44 @@
         function generateQRCodeRealtime() {
             const text = document.getElementById('qr-input-text').value;
             const logo = document.getElementById('qr-logo-text').value.trim();
-            const outputDiv = document.getElementById('qrcode-output');
-            const dlBtn = document.getElementById('btn-download-qr');
-
-            if (!text.trim()) {
-                outputDiv.innerHTML = "<div style='padding:40px; color:#aaa; font-size:13px;'>내용을 입력하세요</div>";
-                dlBtn.style.display = "none";
-                currentQrCanvas = null;
-                return;
-            }
-
-            outputDiv.innerHTML = "";
-            dlBtn.style.display = "block";
-
-            const qrcode = new QRCode(outputDiv, {
-                text: text,
-                width: 200,
-                height: 200,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-
-            const checkInterval = setInterval(() => {
-                const qrImg = outputDiv.querySelector('img');
-                if (qrImg && qrImg.src && qrImg.src.startsWith('data:image')) {
-                    clearInterval(checkInterval);
-                    qrImg.onload = function() {
-                        const canvas = document.createElement('canvas');
-                        canvas.width = 200;
-                        canvas.height = 200;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(qrImg, 0, 0);
-
-                        if (logo) {
-                            ctx.fillStyle = "#ffffff";
-                            ctx.fillRect(75, 75, 50, 50);
-                            ctx.strokeStyle = "#059669";
-                            ctx.lineWidth = 2;
-                            ctx.strokeRect(75, 75, 50, 50);
-
-                            ctx.fillStyle = "#0f172a";
-                            ctx.font = "bold 11px -apple-system, sans-serif";
-                            ctx.textAlign = "center";
-                            ctx.textBaseline = "middle";
-                            ctx.fillText(logo, 100, 100);
-
-                            qrImg.src = canvas.toDataURL("image/png");
-                        }
-                        currentQrCanvas = canvas;
-                        document.getElementById('status-bar').innerText = "실시간 QR 패턴 무결성 동기화 완료";
-                    };
-                    if (qrImg.complete) {
-                        qrImg.onload();
-                    }
+            const output = document.getElementById('qrcode-output');
+            const button = document.getElementById('btn-download-qr');
+            const status = document.getElementById('status-bar');
+            currentQrCanvas = null;
+            button.style.display = 'none';
+            output.replaceChildren();
+            if (!text.trim()) { output.textContent = '내용을 입력하세요'; return; }
+            try {
+                if (typeof QRCode === 'undefined') throw new Error('QR 라이브러리를 불러오지 못했습니다.');
+                new QRCode(output, {text, width: 200, height: 200, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H});
+                const source = output.querySelector('canvas');
+                if (!source) throw new Error('Canvas를 지원하는 브라우저가 필요합니다.');
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = 240;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, 240, 240);
+                ctx.drawImage(source, 20, 20);
+                if (logo) {
+                    ctx.fillStyle = '#fff';
+                    ctx.fillRect(95, 95, 50, 50);
+                    ctx.strokeStyle = '#059669';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(95, 95, 50, 50);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 11px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(logo, 120, 120);
                 }
-            }, 30);
+                output.replaceChildren(canvas);
+                currentQrCanvas = canvas;
+                button.style.display = 'block';
+                status.textContent = 'QR 생성 완료' + (logo ? ' — 로고 추가 시 실제 스캔 여부를 확인하세요.' : '');
+            } catch (error) {
+                output.textContent = 'QR 생성 실패: ' + error.message;
+                status.textContent = '입력 길이 또는 라이브러리 상태를 확인하세요.';
+            }
         }
 
         function downloadQRImage() {
@@ -591,39 +587,67 @@
             link.click();
         }
 
+        let scanRequest = 0;
         function scanQRFile(input) {
             const file = input.files[0];
+            const request = ++scanRequest;
             if (!file) return;
+            const status = document.getElementById('status-bar');
+            const result = document.getElementById('result-display');
+            result.textContent = '';
+            if (file.size > 32 * 1024 * 1024) { status.textContent = '32MB 이하 이미지로 나누어 주세요.'; return; }
+            const fail = () => { if (request === scanRequest) status.textContent = '이미지 읽기 또는 QR 스캔 실패'; };
+            status.textContent = '이미지 분석 중...';
 
             const reader = new FileReader();
+            reader.onerror = fail;
             reader.onload = function(e) {
+                if (request !== scanRequest) return;
                 const img = new Image();
+                img.onerror = fail;
                 img.onload = function() {
+                    if (request !== scanRequest) return;
+                    try {
                     const canvas = document.getElementById('scan-canvas');
                     const ctx = canvas.getContext('2d');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    ctx.drawImage(img, 0, 0);
+                    const scale = Math.min(1, 2048 / Math.max(img.width, img.height));
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                     canvas.style.display = "block";
                     document.getElementById('preview-text').style.display = "none";
 
                     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                     const code = jsQR(imageData.data, imageData.width, imageData.height, {
-                        inversionAttempts: "dontInvert",
+                        inversionAttempts: "attemptBoth",
                     });
 
                     const resultDisplay = document.getElementById('result-display');
                     if (code) {
-                        if (code.data.startsWith('http')) {
-                            resultDisplay.innerHTML = `<a href="${code.data}" target="_blank" style="color:#059669; text-decoration:underline;">${code.data} [새 창 열기 ↗]</a>`;
-                        } else {
-                            resultDisplay.innerText = code.data;
+                        resultDisplay.textContent = code.data;
+                        let targetUrl = null;
+                        if (/^https?:\/\//i.test(code.data)) {
+                            try {
+                                const parsed = new URL(code.data);
+                                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') targetUrl = parsed;
+                            } catch (_) { /* Invalid URL remains plain text. */ }
+                        }
+                        if (targetUrl) {
+                            const link = document.createElement('a');
+                            link.href = targetUrl.href;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.style.color = '#059669';
+                            link.style.textDecoration = 'underline';
+                            link.textContent = code.data + ' [새 창 열기 ↗]';
+                            resultDisplay.replaceChildren(link);
                         }
                         document.getElementById('status-bar').innerText = "스캔 완료: 유효한 데이터가 판독되었습니다.";
                     } else {
                         resultDisplay.innerText = "인식 실패: 유효한 QR 코드 패턴을 찾을 수 없습니다.";
                         document.getElementById('status-bar').innerText = "스캔 실패";
                     }
+                    } catch (_) { fail(); }
                 };
                 img.src = e.target.result;
             };

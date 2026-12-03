@@ -1,4 +1,4 @@
-name: Deploy with Automatic Cache-Busting
+name: Deploy with validation and cache-busting
 
 on:
   push:
@@ -20,23 +20,20 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Auto Add Cache Version to Local JS/CSS Links
-        run: |
-          TIMESTAMP=$(date +%s)
-          # src="..." 또는 href="..." 내부의 .js / .css 파일만 정확히 찾아서 ?v=타임스탬프 주입
-          find . -name "*.html" -exec sed -i -E "s/(src|href)=[\"']([^\"']+\.(js|css))(\?[^\"']*)?[\"']/\1=\"\2?v=$TIMESTAMP\"/g" {} +
-
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate before deployment
+        run: node scripts/check-site.cjs
+      - name: Prepare static Pages artifact
+        run: node scripts/prepare-pages.cjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
-
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -730,7 +730,21 @@
             }
         }
     </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/diff_match_patch/20121119/diff_match_patch.js"></script>
+    <!-- The diff engine is loaded in a background worker. -->
+    <!-- Static discovery metadata (also available without JavaScript). -->
+    <link rel="canonical" href="https://developerworkkit.github.io/strcmp/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://developerworkkit.github.io/strcmp/">
+    <meta property="og:site_name" content="DevWorKit">
+    <meta property="og:title" content="텍스트 &amp; 코드 비교기 (Diff Checker) | DevWorKit">
+    <meta property="og:description" content="두 텍스트나 소스코드 간의 차이점(Diff)을 라인 및 단어 단위로 실시간 비교하고 일치율을 계산합니다.">
+    <meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="텍스트 &amp; 코드 비교기 (Diff Checker) | DevWorKit">
+    <meta name="twitter:description" content="두 텍스트나 소스코드 간의 차이점(Diff)을 라인 및 단어 단위로 실시간 비교하고 일치율을 계산합니다.">
+    <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 </head>
 
 <body>
@@ -908,6 +922,9 @@
 
         // 순수 토큰 기반 복사를 위한 모델 보관소
         let parsedDiffLines = [];
+        let lastDiffParts = [];
+        let diffRequest = 0;
+        let cancelDiff = null;
 
         function recordHistory(side) {
             const el = document.getElementById(`text-${side}`);
@@ -1050,31 +1067,37 @@
 
         window.addEventListener('click', () => closeCopyMenu());
 
-        function getSafeDiffEngine() {
-            if (typeof window.diff_match_patch === 'function') {
-                return window.diff_match_patch;
-            }
-            try {
-                if (typeof diff_match_patch === 'function') {
-                    return diff_match_patch;
-                }
-            } catch (e) {}
-            return null;
+        function runDiffWorker(left, right) {
+            return new Promise((resolve, reject) => {
+                let worker;
+                try { worker = new Worker('./diff-worker.js'); } catch (_) { reject(new Error('비교 작업자를 실행할 수 없습니다.')); return; }
+                let timer;
+                let settled = false;
+                const finish = (error, data) => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    worker.terminate();
+                    cancelDiff = null;
+                    if (error) reject(error); else resolve(data);
+                };
+                cancelDiff = () => finish(new Error('취소됨'));
+                timer = setTimeout(() => finish(new Error('비교 작업 제한 시간(8초)을 초과했습니다.')), 8000);
+                worker.onmessage = event => finish(event.data.error ? new Error(event.data.error) : null, event.data.diffs);
+                worker.onerror = () => finish(new Error('비교 엔진을 불러오지 못했습니다.'));
+                worker.postMessage({left, right});
+            });
         }
 
-        function executeDiffCheckerEngine() {
-            const EngineClass = getSafeDiffEngine();
+        async function executeDiffCheckerEngine() {
+            const request = ++diffRequest;
+            if (cancelDiff) cancelDiff();
             const tableBody = document.getElementById('diff-table-body');
             const dashboard = document.getElementById('similarity-dashboard');
             const splitBtn = document.getElementById('split-btn-box');
-
-            if (!EngineClass) {
-                alert("Diff 엔진 라이브러리(CDN)를 불러오지 못했습니다.\n네트워크 연결 상태를 확인해주세요.");
-                tableBody.innerHTML = '<div class="diff-row"><div class="diff-num">!</div><div class="diff-text row-empty" style="color:#ef4444;">엔진 로드 실패: diff_match_patch 라이브러리를 찾을 수 없습니다.</div></div>';
-                dashboard.style.display = 'none';
-                if (splitBtn) splitBtn.style.display = 'none';
-                return;
-            }
+            parsedDiffLines = [];
+            lastDiffParts = [];
+            if (splitBtn) splitBtn.style.display = 'none';
 
             let sourceLeft = document.getElementById('text-left').value;
             let sourceRight = document.getElementById('text-right').value;
@@ -1102,10 +1125,12 @@
             }
 
             try {
-                const dmp = new EngineClass();
-                const diffs = dmp.diff_main(cleanLeft, cleanRight);
-                dmp.diff_cleanupSemantic(diffs);
-                dmp.diff_cleanupEfficiency(diffs);
+                if (cleanLeft.length + cleanRight.length > 1000000) throw new Error('입력 합계 100만 UTF-16 코드 단위 이하로 나누어 비교해 주세요.');
+                tableBody.textContent = '비교 연산 중...';
+                const diffs = await runDiffWorker(cleanLeft, cleanRight);
+                if (request !== diffRequest) return;
+                if (diffs.length > 100000 || diffs.reduce((count, part) => count + (part[1].match(/\n/g) || []).length, 0) > 30000) throw new Error('비교 결과가 너무 큽니다. 입력을 나누어 처리해 주세요.');
+                lastDiffParts = diffs;
 
                 let common = 0,
                     del = 0,
@@ -1134,9 +1159,10 @@
 
                     segs.forEach((seg, sIdx) => {
                         if (sIdx > 0) {
+                            if (type !== 0) curLine.hasChange = true;
                             parsedDiffLines.push({
                                 lineNum: parsedDiffLines.length + 1,
-                                hasChange: false,
+                                hasChange: type !== 0,
                                 tokens: []
                             });
                             curLine = parsedDiffLines[parsedDiffLines.length - 1];
@@ -1172,7 +1198,10 @@
                 toggleChangesFilter();
 
             } catch (err) {
-                tableBody.innerHTML = '<div class="diff-row"><div class="diff-num">!</div><div class="diff-text row-empty">연산 오류 발생: ' + err.message + '</div></div>';
+                if (request !== diffRequest) return;
+                parsedDiffLines = [];
+                lastDiffParts = [];
+                tableBody.textContent = '연산 오류 발생: ' + err.message;
                 dashboard.style.display = 'none';
                 if (splitBtn) splitBtn.style.display = 'none';
             }
@@ -1199,6 +1228,11 @@
             }
 
             const showOnly = document.getElementById('chk-only-changes').checked;
+            if (!showOnly && (mode === 'ins' || mode === 'del')) {
+                const exact = lastDiffParts.filter(part => mode === 'ins' ? part[0] !== -1 : part[0] !== 1).map(part => part[1]).join('');
+                navigator.clipboard.writeText(exact).then(() => alert('비교 결과를 복사했습니다.')).catch(() => alert('클립보드 복사 권한을 확인해주세요.'));
+                return;
+            }
             let acc = [];
 
             parsedDiffLines.forEach(item => {

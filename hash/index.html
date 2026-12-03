@@ -425,6 +425,20 @@
             display: none !important;
         }
     </style>
+    <!-- Static discovery metadata (also available without JavaScript). -->
+    <link rel="canonical" href="https://developerworkkit.github.io/hash/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://developerworkkit.github.io/hash/">
+    <meta property="og:site_name" content="DevWorKit">
+    <meta property="og:title" content="UUID &amp; 해시 생성기 (Hash Generator) | DevWorKit">
+    <meta property="og:description" content="표준 UUID v4 고유 식별자 일괄 생성 및 Web Crypto API 기반의 실시간 SHA-256, SHA-512, SHA-1 단방향 암호화 해시 변환기">
+    <meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UUID &amp; 해시 생성기 (Hash Generator) | DevWorKit">
+    <meta name="twitter:description" content="표준 UUID v4 고유 식별자 일괄 생성 및 Web Crypto API 기반의 실시간 SHA-256, SHA-512, SHA-1 단방향 암호화 해시 변환기">
+    <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 </head>
 
 <body>
@@ -541,26 +555,35 @@
     </div>
 
     <script>
+        function secureUuid() {
+            if (typeof crypto === 'undefined' || !crypto.getRandomValues) throw new Error('보안 난수 API를 사용할 수 없습니다.');
+            if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+            const bytes = crypto.getRandomValues(new Uint8Array(16));
+            bytes[6] = (bytes[6] & 15) | 64;
+            bytes[8] = (bytes[8] & 63) | 128;
+            const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+        }
+
         function generateUUIDs() {
-            const count = parseInt(document.getElementById('uuid-count').value, 10);
+            const count = Number(document.getElementById('uuid-count').value);
             const isUpper = document.getElementById('uuid-upper').checked;
             const noHyphen = document.getElementById('uuid-nohyphen').checked;
-            const results = [];
-
-            for (let i = 0; i < count; i++) {
-                let u = (typeof crypto !== 'undefined' && crypto.randomUUID) ?
-                    crypto.randomUUID() :
-                    'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-                        const r = Math.random() * 16 | 0,
-                            v = c === 'x' ? r : (r & 0x3 | 0x8);
-                        return v.toString(16);
-                    });
-
-                if (noHyphen) u = u.replace(/-/g, '');
-                if (isUpper) u = u.toUpperCase();
-                results.push(u);
+            const output = document.getElementById('uuid-output');
+            try {
+                if (!Number.isInteger(count) || count < 1 || count > 10000) throw new Error('생성 개수가 유효하지 않습니다.');
+                const results = [];
+                for (let i = 0; i < count; i++) {
+                    let u = secureUuid();
+                    if (noHyphen) u = u.replace(/-/g, '');
+                    if (isUpper) u = u.toUpperCase();
+                    results.push(u);
+                }
+                output.value = results.join('\n');
+            } catch (err) {
+                output.value = '';
+                alert(err.message);
             }
-            document.getElementById('uuid-output').value = results.join('\n');
         }
 
         async function hashString(algorithm, text) {
@@ -570,21 +593,20 @@
             return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
+        let hashRequestId = 0;
         async function calculateHashes() {
+            const requestId = ++hashRequestId;
             const text = document.getElementById('hash-input').value;
-            if (!text) {
-                document.getElementById('res-sha256').innerText = '-';
-                document.getElementById('res-sha512').innerText = '-';
-                document.getElementById('res-sha1').innerText = '-';
-                return;
-            }
-
+            const ids = ['res-sha256', 'res-sha512', 'res-sha1'];
+            ids.forEach(id => { document.getElementById(id).textContent = '-'; });
+            if (!text) return;
             try {
-                document.getElementById('res-sha256').innerText = await hashString('SHA-256', text);
-                document.getElementById('res-sha512').innerText = await hashString('SHA-512', text);
-                document.getElementById('res-sha1').innerText = await hashString('SHA-1', text);
+                const hashes = await Promise.all(['SHA-256', 'SHA-512', 'SHA-1'].map(algorithm => hashString(algorithm, text)));
+                if (requestId !== hashRequestId) return;
+                ids.forEach((id, i) => { document.getElementById(id).textContent = hashes[i]; });
             } catch (err) {
-                document.getElementById('res-sha256').innerText = '해시 연산 오류';
+                if (requestId !== hashRequestId) return;
+                ids.forEach(id => { document.getElementById(id).textContent = '해시 연산 오류'; });
             }
         }
 

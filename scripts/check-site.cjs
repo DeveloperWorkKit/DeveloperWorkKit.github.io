@@ -1,0 +1,131 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
+const {TextEncoder, TextDecoder} = require('node:util');
+const {webcrypto} = require('node:crypto');
+
+const files = execFileSync('git', ['ls-files', '-z'], {encoding:'utf8'}).split('\0').filter(Boolean);
+const known = new Set(files);
+const host = 'https://developerworkkit.github.io';
+const tools = ['strget','counter','strcmp','markdown','fsee','coder','beautify','json','time','hash','qr','cron','color'];
+const read = p => fs.readFileSync(p, 'utf8').replace(/\r\n/g,'\n');
+const errors = [];
+let count = 0;
+function test(name, run) {
+    try { run(); count++; console.log('PASS', name); }
+    catch (err) { errors.push(name + ': ' + err.message); console.error('FAIL', name, err.message); }
+}
+function segment(c, start, end) {
+    const a = c.indexOf(start), b = c.indexOf(end, a + 1);
+    assert(a >= 0 && b > a, 'Tested functions not found');
+    return c.slice(a,b);
+}
+function api(p,start,end,expression,globals={}) {
+    return vm.runInNewContext(segment(read(p),start,end)+'\n;('+expression+')', globals, {timeout:1000});
+}
+for (const p of files.filter(p => p.endsWith('.html'))) {
+    test(p + ' JavaScript syntax', () => {
+        const c = read(p);
+        for (const m of c.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+            if (/\bsrc\s*=/.test(m[1])) continue;
+            if (/type=["']application\/ld\+json/i.test(m[1])) JSON.parse(m[2]);
+            else new vm.Script(m[2], {filename:p});
+        }
+    });
+    test(p + ' local references', () => {
+        const c = read(p);
+        for (const m of c.matchAll(/<(?:a|link|script|img)\b[^>]*?\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {
+            const v=m[1];
+            if (v.startsWith('#') || /^(?:data|mailto|tel|javascript):/i.test(v) || v.includes('$'+'{')) continue;
+            const u = new URL(v, host + '/' + p);
+            if (u.origin !== host) continue;
+            const rel = decodeURIComponent(u.pathname).replace(/^\/+/,'');
+            assert(known.has(rel) || known.has((rel ? rel.replace(/\/?$/, '/') : '') + 'index.html'), 'Missing local reference '+v);
+        }
+    });
+    if (p !== 'beautify/view.html' && !/^google[a-z0-9]+\.html$/i.test(p)) test(p + ' SEO metadata', () => {
+        const c = read(p), expected = host + '/' + p.replace(/index\.html$/,'');
+        const canonical = [...c.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/gi)];
+        assert.equal(canonical.length,1);
+        assert.equal(canonical[0][1],expected);
+        assert(/<meta\s+name=["']description["']\s+content=["'][^"']+/i.test(c));
+        assert(/<meta property="og:title"/i.test(c));
+    });
+}
+for (const p of files.filter(p => p.endsWith('.js') || p.endsWith('.cjs'))) {
+    test(p + ' syntax', () => new vm.Script(read(p), {filename:p}));
+}
+test('all 13 tools, guides and Google/AdSense files', () => {
+    for (const tool of tools) {
+        assert(known.has(tool+'/index.html'));
+        assert(known.has('guide/'+tool+'-guide.html'));
+    }
+    assert(known.has('google77741834833228bc.html'));
+    assert(read('ads.txt').includes('pub-3823705730142714'));
+    assert(read('index.html').includes('ca-pub-3823705730142714'));
+    assert(read('index.html').includes('naver-site-verification'));
+});
+test('sitemap local targets', () => {
+    for (const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const u = new URL(m[1]); assert.equal(u.origin,host);
+        const p = u.pathname.slice(1);
+        assert(known.has(p) || known.has(p+'index.html'), 'Missing sitemap URL '+u.href);
+    }
+});
+test('JSON lossless formatting and TypeScript', () => {
+    const f=api('json/index.html','        function formatJsonLossless','        function loadSample()','({formatJsonLossless,jsonToTs})');
+    const input='{"n":9007199254740993,"overflow":1e400,"zero":-0,"str":"a b\\\\n\\\"","a":[{},[]]}';
+    assert.equal(f.formatJsonLossless(input,0),input);
+    assert.equal(f.formatJsonLossless(f.formatJsonLossless(input,2),0),input);
+    assert(f.jsonToTs({'user-name':[1,'s',null,{n:true}]},'Root').includes('"user-name": (number | string | null | { "n": boolean; })[]'));
+    assert.equal(f.jsonToTs(null,'Root'),'export type Root = null;');
+    assert.equal(f.jsonToTs([],'Root'),'export type Root = (unknown)[];');
+    assert.throws(()=>f.formatJsonLossless('{bad}',2));
+});
+test('Cron day, Sunday and step semantics', () => {
+    const f=api('cron/index.html','        function matchField(','        function calculateNextRuns','({matchField,matchCronDay})');
+    assert(f.matchCronDay('1','1',1,2)); assert(f.matchCronDay('1','1',2,1)); assert(!f.matchCronDay('1','1',2,2));
+    assert(f.matchCronDay('*','1',3,1)); assert(!f.matchCronDay('*','1',3,0));
+    assert(f.matchField('7',0,0,true)); assert(f.matchField('*/2',1,1)); assert(!f.matchField('*/2',2,1));
+});
+test('KST timestamp independent of device timezone', () => {
+    const els={}; const el=id=>els[id]??={value:'',innerText:'',textContent:''};
+    const f=api('time/index.html','        function convertTimestampToDate','        function copyVal','({convertTimestampToDate,convertDateToTimestamp})',{document:{getElementById:el},alert:()=>{}});
+    el('input-datetime').value='1970-01-01T09:00'; f.convertDateToTimestamp(); assert.equal(el('res-ms').innerText,0);
+    el('input-ts').value='1000'; el('ts-unit').value='ms'; f.convertTimestampToDate(); assert.equal(el('res-iso').innerText,'1970-01-01T00:00:01.000Z');
+});
+test('Base64 Korean, emoji, BOM and invalid UTF-8', () => {
+    const f=api('coder/index.html','        function utf8ToBase64','        function processConversion()','({utf8ToBase64,base64ToUtf8})',{TextEncoder,TextDecoder,atob,btoa});
+    const s='\ufeff한글😀'; assert.equal(f.base64ToUtf8(f.utf8ToBase64(s)),s); assert.throws(()=>f.base64ToUtf8('/w=='));
+});
+test('Counter code points and UTF-8', () => {
+    const f=api('counter/index.html','        function getEucKrBytes','        function updateStats','({getEucKrBytes,getUtf8Bytes})',{TextEncoder});
+    assert.equal(f.getEucKrBytes('A가😀'),5); assert.equal(f.getUtf8Bytes('A가😀'),8);
+});
+test('UUID v4 cryptographic fallback', () => {
+    const f=api('hash/index.html','        function secureUuid','        function generateUUIDs','secureUuid',{crypto:{getRandomValues:webcrypto.getRandomValues.bind(webcrypto)}});
+    for(let i=0;i<20;i++) assert(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(f()));
+});
+test('Color full hue and contrast', () => {
+    const f=api('color/index.html','        function hsvToRgb','        function refreshDashboard','({hsvToRgb,rgbToHsv,hexToRgb,rgbToHex,getLuminance,calcContrastRatio})',{preservedBrandHue:160});
+    const h=f.rgbToHsv(255,0,128); const p=f.hsvToRgb(h.h,h.s,h.v);
+    assert.equal(f.rgbToHex(p.r,p.g,p.b),'#ff0080'); assert.equal(f.hexToRgb('#xyzxyz'),null);
+    assert(Math.abs(f.calcContrastRatio(f.getLuminance(0,0,0),f.getLuminance(255,255,255))-21)<1e-9);
+});
+test('Regex worker empty match and malformed pattern', () => {
+    let result; const self={postMessage:x=>result=x};
+    vm.runInNewContext(read('strget/regex-worker.js'),{self},{timeout:1000});
+    self.onmessage({data:{pattern:'(?=a)|b',flags:'g',text:'ab'}});
+    assert.equal(result.matches.length,1); assert.equal(result.matches[0].raw,'b');
+    self.onmessage({data:{pattern:'[',flags:'g',text:'a'}}); assert.equal(typeof result.error,'string');
+});
+test('Both preview iframes isolated', () => {
+    for (const p of ['beautify/index.html','beautify/view.html']) {
+        const c=read(p); assert(c.includes('sandbox="allow-scripts"')); assert(!c.includes('allow-same-origin'));
+    }
+});
+console.log(count+' passed; '+errors.length+' failed');
+if (errors.length) process.exitCode=1;
