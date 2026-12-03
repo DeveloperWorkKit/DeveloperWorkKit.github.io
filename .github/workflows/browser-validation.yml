@@ -1,0 +1,40 @@
+name: Workspace browser validation
+on:
+  push:
+    branches: ["develop/v2.1"]
+  pull_request:
+    branches: ["main"]
+    paths:
+      - 'workspace.css'
+      - 'workspace.js'
+      - 'index.html'
+      - 'tools/**'
+      - 'programs/**'
+      - 'automation/**'
+      - 'changelog/**'
+      - 'nav.js'
+      - 'nav.css'
+      - 'scripts/check-browser.cjs'
+      - '.github/workflows/browser-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare static site
+        run: node scripts/prepare-pages.cjs
+      - name: Install test-only browser tooling
+        run: |
+          npm install --prefix /tmp/dwk-browser --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+          /tmp/dwk-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test desktop and mobile workspace
+        env:
+          NODE_PATH: /tmp/dwk-browser/node_modules
+        run: node scripts/check-browser.cjs

@@ -1,0 +1,76 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const http=require('node:http');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const root=path.resolve('_site');
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png'};
+const server=http.createServer(async(req,res)=>{
+ try{
+  const u=new URL(req.url,'http://localhost');
+  const file=path.resolve(root,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
+  if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+  const data=await fs.readFile(file);
+  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}).end(data);
+ }catch{res.writeHead(404).end();}
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  for(const width of [1280,360]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   const errors=[],outside=[];
+   await context.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push(e.message));
+   const go=async p=>{const response=await page.goto(origin+p);assert.equal(response.status(),200);};
+   await go('/');
+   assert.equal(await page.locator('.tool-link:visible').count(),13);
+   await page.locator('#tool-search').fill('json');
+   assert.equal(await page.locator('.tool-link:visible').count(),1);
+   await page.locator('#tool-search').fill('unlikely-no-match');
+   assert.equal(await page.locator('#no-result-msg').isVisible(),true);
+   await page.locator('#tool-search').fill('');
+   for(const [category,count] of [['text',4],['data',4],['util',5],['all',13]]){
+    await page.locator('[data-filter="'+category+'"]').click();
+    assert.equal(await page.locator('.tool-link:visible').count(),count);
+   }
+   await page.locator('#dropdown-tools button').click();
+   assert.equal(await page.locator('#dropdown-tools-menu').isVisible(),true);
+   assert.equal(await page.locator('#dropdown-tools button').getAttribute('aria-expanded'),'true');
+   await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#dropdown-tools-menu').isVisible(),false);
+   await page.locator('#dropdown-workspace button').click();
+   await page.locator('#dropdown-workspace-menu a[href="/programs/"]').click();
+   assert.equal(new URL(page.url()).pathname,'/programs/');
+   assert.equal(await page.locator('.product-card').count(),4);
+   await page.locator('#theme-toggle-btn').click();
+   assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('dark-theme')),true);
+   await go('/tools/');
+   assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('dark-theme')),true);
+   assert.equal(await page.locator('.tool-link').count(),13);
+   const hrefs=await page.locator('.tool-link').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+   assert.equal(new Set(hrefs).size,13);
+   for(const href of hrefs){const r=await context.request.get(origin+href);assert.equal(r.status(),200,href);}
+   await page.locator('#gnb-search-input').fill('JSON');
+   assert.equal(await page.locator('#gnb-search-results a[href="/json/"]').isVisible(),true);
+   await page.keyboard.press('Escape');
+   await page.locator('#theme-toggle-btn').click();
+   for(const p of ['/','/tools/','/programs/','/automation/','/changelog/','/programs/pc-diagnostics/','/programs/pc-migration/','/programs/image-builder/','/programs/windows-toolkit/']){
+    await go(p);
+    assert.equal(await page.locator('main h1').count(),1);
+    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'main overflow '+p);
+    assert(await page.locator('.nav-right').evaluate(e=>e.getBoundingClientRect().right<=window.innerWidth+1),'nav overflow '+p);
+    if(p.startsWith('/programs/')&&p!='/programs/')assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+   }
+   assert.deepEqual(errors,[],'Page errors');
+   assert.deepEqual(outside,[],'New pages should not load remote resources in local preview');
+   console.log('PASS integrated workspace, filters, navigation, theme, routes, preview isolation at '+width+'px');
+   await context.close();
+  }
+ }finally{if(browser)await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
