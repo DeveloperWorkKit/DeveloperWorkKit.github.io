@@ -1,7 +1,7 @@
 name: Workspace browser validation
 on:
   push:
-    branches: ["develop/v2.1"]
+    branches: ["main", "develop/v2.1"]
   pull_request:
     branches: ["main"]
     paths:
