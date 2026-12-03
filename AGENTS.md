@@ -1,0 +1,38 @@
+# AGENTS.md — DevWorKit Web
+
+## 목표와 시작 절차
+DevWorKit의 무료 IT 실무 생산성 웹사이트. GitHub Pages 정적 HTML/CSS/JS 유지. 유료 서버, API, 불필요한 프레임워크, 사용자 계정 의존성을 새로 도입하지 않는다.
+- 작업 전 git status, 브랜치, HEAD, remote, 실제 소스와 docs/v2-audit.md 및 docs/v2.1-audit.md를 확인한다. 완료된 작업을 반복하지 않는다.
+- 현재 개발 기준 develop/v2.1. 운영 main은 v2.0 (기준 854b570). v2.1 코드 기준 e532fd5에서 정적 검사 및 Chromium 1280/360px 성공 (Actions 47021785883 / 47021785884); PR #2 draft. 사용자의 로컬 렌더링 확인은 있었으나 실제 모바일 기기 및 모든 도구 기능 검증 완료를 의미하지 않는다.
+- Desktop 소스는 별도 private 저장소 DeveloperWorkKit/DWK-Desktop-Source. 검증된 제품 상태는 해당 저장소 docs/PROGRESS.md 및 docs/CODEX_HANDOFF.md를 확인한다. public DWK-Releases의 실제 릴리스 및 자산이 없으면 다운로드 버튼을 활성화하지 않는다.
+
+## 호환성과 디자인
+- 기존 도구 13개 URL 및 기능 유지: /strget/, /counter/, /strcmp/, /markdown/, /fsee/, /coder/, /beautify/, /json/, /time/, /hash/, /qr/, /cron/, /color/. 기존 13개 guide 경로 유지.
+- 통합 구조: /tools/, /programs/, /programs/pc-diagnostics/, /programs/pc-migration/, /programs/image-builder/, /programs/windows-toolkit/, /automation/, /changelog/, /guide/, /about/, /privacy/. 새 /guide/pc-memory-guide.html 유지.
+- 웹 도구 접근을 우선한다. 메뉴, 검색·분류, 키보드/포커스, 모바일 레이아웃, 다크모드의 동작을 보존한다. 신규 페이지 workspace.css/js와 공통 nav.css/js를 확인하고 기존 도구 CSS에 영향을 최소화한다.
+- 기능에 맞는 실제 화면과 유용한 기술 문서를 제공한다. 예시 데이터·화면은 실제 결과와 구분하며 출시되지 않은 제품의 허위 다운로드·후기·검증을 만들지 않는다.
+- Google 검증 HTML, Naver 확인 메타, ads.txt, AdSense 설정을 보존한다. 미출시 상세 페이지 noindex와 로컬 개발 환경에서 광고 로딩 제한 유지. canonical/description/OG/sitemap 및 내부 경로를 일관되게 관리한다. 검색 색인/광고 승인 보장 금지.
+
+## 보안과 데이터
+- 도구 입력은 가능한 로컬 처리. 회사 자료·사용자 원본 로그·비밀정보를 저장소에 올리지 않는다. 외부 전송 및 브라우저 저장 범위를 정확히 안내한다.
+- HTML/Markdown/Mermaid 미리보기 및 QR URL의 격리·검증을 약화하지 않는다. XSS, 외부 요청, 스토리지 예외, 큰 입력, worker 타임아웃 및 취소를 검토한다. CDN 의존성은 실제 보안/호환성 검토 없이 일괄 교체하지 않는다.
+- JSON 큰 수 손실 방지, 정규식 빈 매칭, 문자열 Unicode, CRON OR/step/Sunday, KST 변환 등 기존 회귀 테스트를 보존한다. 신규 변경은 실제 테스트를 추가한다.
+- 민감한 PC 정보나 업무 소스/설치 파일은 공개 웹에 포함하지 않는다. 제품 배포 자산은 승인된 DWK-Releases 링크로 제공하며 버전, 지원 환경, SHA-256, 알려진 문제, 권한 및 라이선스를 실제 상태에 맞게 표시한다.
+
+## 검증 명령
+Node 22 권장. 저장소 루트에서 실행.
+```powershell
+node scripts/check-site.cjs
+node scripts/prepare-pages.cjs
+npx.cmd --yes http-server . -a 127.0.0.1 -p 8081 -c-1
+```
+- check-site.cjs와 prepare-pages.cjs는 git ls-files 기반이므로 신규 파일을 테스트하려면 승인된 작업 파일을 먼저 스테이징한다. 사용자 미커밋 변경은 건드리지 않는다. _site는 생성물이며 소스/커밋 대상이 아니다.
+- 브라우저 테스트 scripts/check-browser.cjs는 _site와 Playwright/Chromium 필요. CI의 .github/workflows/browser-validation.yml (Ubuntu 24.04, Playwright 고정 버전)을 기준으로 실행한다. 회사 PC에서는 설치·네트워크 정책 준수. 개발 브랜치 push 또는 PR에서 자동 검사 결과 확인.
+- 기존 13개 도구의 기능 및 URL, 신규 경로, PC/모바일 레이아웃, 검색, 다크모드, 메뉴, 미리보기 외부 요청 및 신규 가이드 동작을 확인. 변경된 부분의 회귀 테스트를 추가하고 미검증 사항은 기록한다.
+- scripts/prepare-pages.cjs는 docs, scripts, tests 및 .md 파일을 배포에서 제외한다. 문서만 추가할 때도 운영 main에 push하면 배포 workflow가 실행되므로 개발 브랜치에서 작업한다.
+
+## Git / 작업 종료
+- main 직접 push/병합 및 운영 배포는 별도 명시적 승인 전 금지. 승인 없는 공개 릴리스 금지. force push, reset --hard, clean -fd, 사용자 파일 삭제 금지. 충돌 시 로컬 변경을 보존.
+- 가능한 작업은 직접 수정·검증·오류 해결 후 보고하며 사소한 단계마다 사용자가 테스트하게 하지 않는다. 실제 검증하지 않은 기능은 성공으로 표시하지 않는다.
+- 변경 내용을 docs/v2.1-audit.md 또는 후속 버전 문서에 기록한다. 버전, 커밋, 실행 명령/결과, 미해결 문제와 다음 작업을 명시한다. 필요시 private Desktop 저장소의 통합 진행 문서와 동기화한다.
+- 사용자에게 한국어로 결과 및 필수 조치를 전달한다. 회사 PC와 집 PC에서 GitHub Fetch/Pull로 이어서 개발할 수 있도록 정상 커밋을 남긴다.
