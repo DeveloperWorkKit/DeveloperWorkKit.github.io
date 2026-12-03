@@ -7,12 +7,20 @@
  const empty=document.getElementById('no-result-msg');
  if(!input || !count || !empty)return;
  let category='all';
+ const normalize=value=>value.normalize('NFKC').toLowerCase();
+ const compact=value=>value.replace(/[^\p{L}\p{N}]/gu,'');
+ const index=cards.map(card=>{
+  const text=normalize(card.textContent+' '+(card.dataset.keywords||''));
+  return {card,text,compactText:compact(text)};
+ });
  function filter(){
-  const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const terms=normalize(input.value).trim().split(/\s+/).filter(Boolean);
   let n=0;
-  for(const card of cards){
-   const hay=(card.textContent+' '+(card.dataset.keywords||'')).toLowerCase();
-   const visible=(category==='all'||card.dataset.category===category)&&terms.every(t=>hay.includes(t));
+  for(const {card,text,compactText} of index){
+   const visible=(category==='all'||card.dataset.category===category)&&terms.every(term=>{
+    const folded=compact(term);
+    return text.includes(term)||(folded.length>1&&compactText.includes(folded));
+   });
    card.hidden=!visible;
    if(visible)n++;
   }

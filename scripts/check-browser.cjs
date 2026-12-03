@@ -20,8 +20,8 @@ const server=http.createServer(async(req,res)=>{
  const origin='http://127.0.0.1:'+server.address().port;
  let browser;
  try{
-  browser=await chromium.launch({headless:true});
-  for(const width of [1280,360]){
+  browser=await chromium.launch({headless:true,executablePath:process.env.DWK_CHROMIUM_PATH||undefined});
+  for(const width of [1280,768,360]){
    const context=await browser.newContext({viewport:{width,height:900}});
    const errors=[],outside=[];
    await context.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();outside.push(r.request().url());return r.abort();});
@@ -33,6 +33,8 @@ const server=http.createServer(async(req,res)=>{
    assert(await page.locator('#web-tools').evaluate(e=>e.getBoundingClientRect().top)<650,'Web tools should be near top');
    await page.locator('#tool-search').fill('json');
    assert.equal(await page.locator('.tool-link:visible').count(),1);
+   await page.locator('#tool-search').fill('ＳＨＡ－２５６');
+   assert.equal(await page.locator('.tool-link:visible').getAttribute('href'),'/hash/');
    await page.locator('#tool-search').fill('unlikely-no-match');
    assert.equal(await page.locator('#no-result-msg').isVisible(),true);
    await page.locator('#tool-search').fill('');
@@ -59,6 +61,8 @@ const server=http.createServer(async(req,res)=>{
    for(const href of hrefs){const r=await context.request.get(origin+href);assert.equal(r.status(),200,href);}
    await page.locator('#gnb-search-input').fill('JSON');
    assert.equal(await page.locator('#gnb-search-results a[href="/json/"]').isVisible(),true);
+   await page.locator('#gnb-search-input').fill('PC 교체');
+   assert.equal(await page.locator('#gnb-search-results a[href="/programs/pc-migration/"]').isVisible(),true);
    await page.keyboard.press('Escape');
    await page.locator('#theme-toggle-btn').click();
    for(const p of ['/','/tools/','/programs/','/automation/','/changelog/','/programs/pc-diagnostics/','/programs/pc-migration/','/programs/image-builder/','/programs/windows-toolkit/','/guide/pc-memory-guide.html']){
@@ -66,7 +70,16 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(await page.locator('main h1').count(),1);
     assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'main overflow '+p);
     assert(await page.locator('.nav-right').evaluate(e=>e.getBoundingClientRect().right<=window.innerWidth+1),'nav overflow '+p);
-    if(p.startsWith('/programs/')&&p!='/programs/')assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+    if(p.startsWith('/programs/')&&p!='/programs/'){
+     assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+     assert.match(await page.locator('.ws-preview figcaption').innerText(),/합성 데이터/);
+     assert.equal(await page.locator('main a[download],main a[href*="/releases/download/"]').count(),0);
+     for(const section of ['usage','validation','changes']){
+      await page.locator('main a[href="#'+section+'"]').click();
+      assert.equal(new URL(page.url()).hash,'#'+section);
+      assert.equal(await page.locator('#'+section).isVisible(),true);
+     }
+    }
    }
    assert.deepEqual(errors,[],'Page errors');
    assert.deepEqual(outside,[],'New pages should not load remote resources in local preview');

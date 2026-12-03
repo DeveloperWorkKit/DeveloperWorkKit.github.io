@@ -4,26 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PC Diagnostics — Windows 성능 및 장애 진단 | DevWorKit</title>
-<meta name="description" content="CPU·메모리·디스크 용량 등 시스템 상태를 확인하고 진단 보고서를 작성하는 Windows 프로그램.">
+<meta name="description" content="빠른 검사로 PC 상태를 살피고, 정밀 검사에서 더 많은 성능 표본과 저장장치 지표를 확인합니다.">
 
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://developerworkkit.github.io/programs/pc-diagnostics/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PC Diagnostics — Windows 성능 및 장애 진단 | DevWorKit">
-<meta property="og:description" content="CPU·메모리·디스크 용량 등 시스템 상태를 확인하고 진단 보고서를 작성하는 Windows 프로그램.">
+<meta property="og:description" content="빠른 검사로 PC 상태를 살피고, 정밀 검사에서 더 많은 성능 표본과 저장장치 지표를 확인합니다.">
 <meta property="og:url" content="https://developerworkkit.github.io/programs/pc-diagnostics/">
 <meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PC Diagnostics — Windows 성능 및 장애 진단 | DevWorKit">
-<meta name="twitter:description" content="CPU·메모리·디스크 용량 등 시스템 상태를 확인하고 진단 보고서를 작성하는 Windows 프로그램.">
+<meta name="twitter:description" content="빠른 검사로 PC 상태를 살피고, 정밀 검사에서 더 많은 성능 표본과 저장장치 지표를 확인합니다.">
 <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 <link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/workspace.css">
 </head>
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
-<main id="main-content" class="ws-main"><a href="/programs/">← Windows 프로그램</a><div class="ws-intro"><p class="ws-kicker">DESKTOP / 개발·검증 중</p><h1>PC Diagnostics</h1><p>PC가 느려지는 원인을 확인할 때 필요한 지표를 한곳에서.</p></div><section class="ws-grid two product-overview"><article class="ws-card"><h2>설정 변경 없는 시스템 진단</h2><p>빠른 검사는 CPU와 메모리 표본을 짧게 수집하고 시스템 및 장치 정보를 조회합니다. 정밀 검사는 더 많은 성능 표본과 추가 저장장치 정보를 확인합니다.</p><dl class="ws-spec"><dt>실행 확인 버전</dt><dd>0.2.0 개발 시제품</dd><dt>개발 버전</dt><dd>0.3.0-dev (검증 전)</dd><dt>대상 환경</dt><dd>Windows 11 x64</dd><dt>권한</dt><dd>기본 검사에 관리자 권한 요청 없음. 일부 조회 제한 가능</dd><dt>다운로드</dt><dd>아직 제공하지 않음</dd></dl><a href="/guide/pc-memory-guide.html">메모리·페이지 파일 진단 가이드 →</a></article><figure class="ws-card diag-demo"><figcaption>검사 화면 개념 예시 · 가상 데이터</figcaption><div class="diag-demo-header"><strong>PC Diagnostics</strong><small>진단 요약</small></div><div class="diag-demo-stats"><div><span>CPU 평균</span><strong>18%</strong></div><div><span>가용 RAM</span><strong>220 MiB</strong></div><div><span>커밋 사용률</span><strong>92%</strong></div></div><div class="diag-demo-warning"><strong>메모리 및 커밋 압박 가능성</strong><p>실행 중인 앱의 메모리 사용량을 확인하고 재측정하세요.</p></div><p class="ws-muted">실제 화면이나 특정 PC의 측정값이 아닙니다.</p></figure></section><section class="ws-section"><div class="ws-heading"><h2>검사 범위</h2><p>실행 확인된 기능과 개발 기능을 구분합니다.</p></div><div class="ws-grid two"><article class="ws-card"><h3>실행 확인된 기능</h3><ul><li>CPU·가용 메모리, 프로세스별 사용량</li><li>고정 디스크 용량, 장치 공급자 상태</li><li>페이지 파일, 서비스, 재부팅 참고 지표</li><li>최근 이벤트 및 WHEA 기록</li><li>빠른·정밀 검사, TXT 보고서</li></ul></article><article class="ws-card"><h3>개발 중인 기능</h3><ul><li>진단 요약 및 상태별 필터</li><li>CPU·RAM 개별 표본</li><li>정밀 디스크 평균 응답 지연</li><li>페이지 파일 볼륨, JSON 저장 검증</li><li>자체 포함형 EXE 빌드 검증</li></ul></article></div></section><section class="ws-note"><h2>배포 전 검증</h2><p>현재 공개 다운로드는 없습니다. 저장장치 공급자 지원, 일반 사용자 권한, 검사 취소, 보고서 저장과 독립 실행 파일의 호환성을 확인한 뒤 공개합니다. 시스템 정리 및 복구 기능은 읽기 전용 검사와 분리합니다.</p><a href="/changelog/">변경 이력</a> · <a href="/about/">문의</a></section></main>
+<main id="main-content" class="ws-main ws-product">
+<a class="ws-breadcrumb" href="/programs/">← Windows 프로그램</a>
+<header class="ws-product-hero">
+  <div>
+    <p class="ws-release">0.4.0-dev · 개발 및 검증 중</p>
+    <h1>PC Diagnostics</h1>
+    <p class="ws-product-purpose">PC 상태와 성능 지표 확인</p>
+    <p>빠른 검사로 PC 상태를 살피고, 정밀 검사에서 더 많은 성능 표본과 저장장치 지표를 확인합니다.</p>
+    <nav aria-label="PC Diagnostics 페이지" class="ws-product-links"><a href="#usage">사용 방법</a><a href="#validation">검증 상태</a><a href="#changes">변경 이력</a></nav>
+  </div>
+  <figure class="ws-preview">
+    <figcaption><strong>PC Diagnostics</strong><span>합성 데이터 미리보기</span></figcaption>
+    <ul><li><span>가용 RAM</span><strong>220 MiB</strong><span class="ws-preview-state" data-state="주의">주의</span></li>
+<li><span>CPU 평균</span><strong>18%</strong><span class="ws-preview-state" data-state="확인">확인</span></li>
+<li><span>저장장치 신뢰성</span><strong>데이터 없음</strong><span class="ws-preview-state" data-state="미확인">미확인</span></li></ul>
+  </figure>
+</header>
+<section class="ws-section" aria-labelledby="features">
+  <h2 id="features">구현된 기능</h2>
+  <ul class="ws-feature-list"><li><strong>읽기 전용 검사</strong><p>CPU·RAM 표본, 프로세스, 디스크, 최근 이벤트를 수집합니다.</p></li>
+<li><strong>우선 확인 사항</strong><p>주의와 미확인을 구분하고 근거·권장 조치 및 TXT·JSON 보고서를 제공합니다.</p></li>
+<li><strong>별도 유지보수 창</strong><p>실행 대상과 관리자 권한, 시스템 변경 여부를 확인한 후 개별 작업을 선택합니다.</p></li></ul>
+</section>
+<div class="ws-product-info">
+  <section class="ws-card" aria-labelledby="usage">
+    <h2 id="usage">사용 방법</h2>
+    <ol><li>빠른 검사 또는 정밀 검사를 선택합니다.</li>
+<li>진단 요약에서 주의·미확인 항목을 확인하고 결과 표와 성능 표본을 살핍니다.</li>
+<li>필요한 경우 보고서를 저장합니다. 유지보수는 작업 권한과 영향을 별도로 확인합니다.</li></ol>
+    <p><a href="/guide/pc-memory-guide.html">메모리·페이지 파일 진단 가이드</a></p>
+  </section>
+  <section class="ws-card" aria-labelledby="validation">
+    <h2 id="validation">개발 및 검증 상태</h2>
+    <p>0.3.1의 빠른·정밀 검사 및 보고서 저장은 실기기에서 확인했습니다. 0.4.0-dev는 자동 회귀와 Windows x64 교차 빌드를 통과했으며 최신 화면과 권한 동작은 Windows에서 검증을 기다리고 있습니다.</p>
+    <dl class="ws-spec"><dt>대상 환경</dt><dd>Windows 11 x64</dd><dt>공개 다운로드</dt><dd>제공 전</dd></dl>
+  </section>
+</div>
+<section class="ws-note" aria-labelledby="changes">
+  <h2 id="changes">제품 변경 이력</h2>
+  <p>0.4.0-dev에서 CPU·RAM 표본 그래프, 상태별 바로가기, 별도 유지보수와 공통 테마를 추가했습니다.</p>
+  <a href="/changelog/">사이트 전체 변경 이력</a>
+</section>
+</main>
 <script src="/nav.js"></script>
-
 </body>
 </html>

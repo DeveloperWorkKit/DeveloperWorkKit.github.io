@@ -183,7 +183,7 @@
 
         <div class="nav-right">
             <div class="nav-search-wrapper" id="nav-search-container">
-                <input type="text" id="gnb-search-input" class="gnb-search-input" placeholder="검색..." aria-label="도구 검색" oninput="handleGnbSearch(this.value)" onfocus="handleGnbFocus()" autocomplete="off">
+                <input type="text" id="gnb-search-input" class="gnb-search-input" placeholder="검색..." aria-label="도구와 프로그램 검색" oninput="handleGnbSearch(this.value)" onfocus="handleGnbFocus()" autocomplete="off">
                 <span class="gnb-search-icon">🔍</span>
                 <div class="gnb-search-results" id="gnb-search-results"></div>
             </div>
@@ -330,6 +330,10 @@
 
         const filtered = [...TOOLS_DATA,
             {name:"Windows 프로그램",tag:"DESKTOP",url:"/programs/",keywords:"PC 진단 백업 복원 Windows ISO"},
+            {name:"PC Diagnostics",tag:"WINDOWS",url:"/programs/pc-diagnostics/",keywords:"시스템 진단 성능 점검 메모리 디스크 유지보수"},
+            {name:"PC Migration",tag:"WINDOWS",url:"/programs/pc-migration/",keywords:"PC 교체 이전 파일 백업 복원"},
+            {name:"Windows Toolkit",tag:"WINDOWS",url:"/programs/windows-toolkit/",keywords:"윈도우 전원 설정 개인 설정 원복"},
+            {name:"Image Builder",tag:"WINDOWS",url:"/programs/image-builder/",keywords:"Windows ISO WIM 이미지 디스크 DISM"},
             {name:"업무 자동화",tag:"WORKFLOW",url:"/automation/",keywords:"자동화 실무 작업"},
             {name:"기술 문서",tag:"GUIDE",url:"/guide/",keywords:"사용법 가이드"}
         ].filter(tool =>

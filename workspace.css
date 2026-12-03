@@ -69,3 +69,41 @@ a.ws-card:hover,.tool-link:hover{border-color:var(--ws-accent);box-shadow:0 4px 
 .ws-data th,.ws-data td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--ws-border)}.ws-data th{background:var(--ws-soft)}
 .ws-article pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ws-soft);padding:14px;border-radius:8px}
 @media(max-width:720px){.ws-hero-compact{grid-template-columns:1fr;gap:12px}.ws-hero-compact .ws-hero-aside{display:none}.ws-quicklinks a{padding:8px 10px}.product-overview{grid-template-columns:1fr!important}}
+
+/* Home discovery and product documentation */
+.ws-home-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:clamp(20px,4vw,42px);background:#152a44;color:#fff;border-radius:16px}
+.ws-home-intro h1,.ws-product-hero h1{margin:0;font-size:clamp(30px,5vw,52px);line-height:1.12;letter-spacing:-.045em}
+.ws-home-intro p{margin:12px 0 0;color:#cad8e9}
+.ws-home-links,.ws-product-links,.ws-resources{display:flex;flex-wrap:wrap;gap:8px 16px}
+.ws-home-links{flex:none}
+.ws-home-links a{padding:9px 12px;border:1px solid #8fa7c3;border-radius:8px;color:#f2f7ff;text-decoration:none;font-weight:700}
+.ws-home-links a:first-child{background:#edf4fb;color:#152a44;border-color:#edf4fb}
+.ws-home-links span{margin-left:6px}
+.ws-home #web-tools .ws-controls,.ws-catalog .ws-controls{padding:16px;background:var(--ws-surface);border:1px solid var(--ws-border);border-radius:12px}
+.ws-main .ws-controls input{max-width:560px}
+.ws-resources{padding:20px 0;border-top:1px solid var(--ws-border)}
+.ws-product-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,42px);padding:clamp(20px,4vw,40px);margin-top:16px;background:var(--ws-surface);border:1px solid var(--ws-border);border-radius:16px}
+.ws-release,.ws-breadcrumb{font-size:14px;font-weight:700}
+.ws-release{color:var(--ws-accent);margin:0 0 9px}
+.ws-product-purpose{margin:14px 0 0;font-size:19px;font-weight:700}
+.ws-product-hero p:last-of-type{color:var(--ws-muted)}
+.ws-product-links{padding-top:8px}
+.ws-preview{min-width:0;margin:0;background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:12px;overflow:hidden}
+.ws-preview figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;background:#152a44;color:white;padding:12px 16px}
+.ws-preview figcaption span{font-size:12px;color:#cad8e9}
+.ws-preview ul{list-style:none;margin:0;padding:6px 12px}
+.ws-preview li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 2px;font-size:14px;overflow-wrap:anywhere}
+.ws-preview li+li{border-top:1px solid var(--ws-border)}
+.ws-preview li>span:first-child{color:var(--ws-muted)}
+.ws-preview-state{background:var(--ws-soft);color:var(--ws-accent);padding:3px 7px;border-radius:6px;font-size:12px;font-weight:700;text-align:center}
+.ws-preview-state[data-state="확인"]{background:#e8f5ee;color:#15583e}
+.ws-preview-state[data-state="주의"]{background:#fff5e0;color:#704500}
+.ws-preview-state[data-state="미확인"]{background:#f1eef8;color:#4b4465}
+.ws-feature-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0}
+.ws-feature-list li{padding:10px 12px;border-left:3px solid var(--ws-border)}
+.ws-feature-list p{margin:5px 0;color:var(--ws-muted)}
+.ws-product-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ws-product-info h2{margin:0}.ws-product-info ol{padding-left:20px}
+.ws-product .ws-note p{margin:8px 0}
+@media(max-width:850px){.ws-home-intro{align-items:start;flex-direction:column;gap:16px}.ws-product-hero{grid-template-columns:1fr}}
+@media(max-width:620px){.ws-feature-list,.ws-product-info{grid-template-columns:1fr}.ws-home-links{gap:6px}.ws-home-links a{font-size:14px}}
