@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dwk-offline-input" content="true">
+<title>Windows 오류 코드 읽기 | DevWorKit</title>
+<meta name="description" content="Win32와 HRESULT 오류 코드를 변환하고 대표 코드의 확인 항목을 찾습니다.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/windows-error/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Windows 오류 코드 읽기 | DevWorKit">
+<meta property="og:description" content="Win32와 HRESULT 오류 코드를 변환하고 대표 코드의 확인 항목을 찾습니다.">
+<meta property="og:url" content="https://developerworkkit.github.io/windows-error/">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Windows 오류 코드 읽기 | DevWorKit">
+<meta name="twitter:description" content="Win32와 HRESULT 오류 코드를 변환하고 대표 코드의 확인 항목을 찾습니다.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main ws-article">
+<header class="ws-intro"><h1>Windows 오류 코드 읽기</h1><p>Win32와 HRESULT 오류 코드를 변환하고 대표 코드의 확인 항목을 찾습니다.</p></header>
+<form class="ws-card calculator" id="text-utility" data-tool="windows">
+<label for="source">Windows 오류 코드</label><input id="source" maxlength="16" placeholder="0x80070005" spellcheck="false" required>
+<label for="kind">코드 형식</label><select id="kind"><option value="win32">Win32</option><option value="hresult">HRESULT</option></select>
+<div class="ws-filters"><button type="submit">코드 확인</button></div>
+<pre id="answer" class="checksum-status" role="status"></pre>
+<p>오류를 기록한 프로그램에서 코드 형식을 확인하세요. 동일한 숫자도 Win32와 HRESULT에서 해석이 다를 수 있습니다.</p>
+<p><a href="https://learn.microsoft.com/windows/win32/debug/system-error-codes">Microsoft Win32 오류 코드</a> · <a href="https://learn.microsoft.com/windows/win32/seccrypto/common-hresult-values">Microsoft HRESULT 값</a></p>
+</form>
+<p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
+</main>
+<script src="/nav.js"></script>
+<script src="/work-text-tools.js"></script>
+</body>
+</html>

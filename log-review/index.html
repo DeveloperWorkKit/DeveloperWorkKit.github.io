@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dwk-offline-input" content="true">
+<title>로그 수준 요약 | DevWorKit</title>
+<meta name="description" content="일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/log-review/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="로그 수준 요약 | DevWorKit">
+<meta property="og:description" content="일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.">
+<meta property="og:url" content="https://developerworkkit.github.io/log-review/">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로그 수준 요약 | DevWorKit">
+<meta name="twitter:description" content="일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main ws-article">
+<header class="ws-intro"><h1>로그 수준 요약</h1><p>일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.</p></header>
+<form class="ws-card calculator" id="text-utility" data-tool="logs">
+<label for="source">텍스트 로그</label><textarea id="source" rows="8" maxlength="250000" spellcheck="false" placeholder="2026-12-01T09:10:00Z [WARN] Demo warning"></textarea>
+<label for="level">결과에 표시할 수준</label><select id="level"><option value="all">전체</option><option>ERROR</option><option>WARN</option><option>FATAL</option><option>INFO</option><option>DEBUG</option><option>TRACE</option><option value="UNKNOWN">미분류</option></select>
+<div class="ws-filters"><button type="submit">로그 분석</button></div>
+<pre id="answer" class="checksum-status" role="status"></pre>
+<ul id="results" class="utility-log" aria-label="일치한 로그 줄" hidden></ul>
+<p>줄 앞이나 ISO 시각 뒤에 있는 수준만 분류합니다. 스택 추적과 다른 로그 형식은 미분류로 남습니다. 선택 결과는 처음 200줄까지 표시합니다.</p>
+</form>
+<p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
+</main>
+<script src="/nav.js"></script>
+<script src="/work-text-tools.js"></script>
+</body>
+</html>

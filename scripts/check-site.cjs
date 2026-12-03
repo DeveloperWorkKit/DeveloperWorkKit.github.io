@@ -97,6 +97,55 @@ test('work utility arithmetic and spreadsheet conversion', () => {
     assert.strictEqual(estimateBackup(1,'GiB',1,'MiB/s',25).gib,1.25);
     assert.throws(() => estimateBackup(1,'GB',0,'MB/s',0), /양수/);
 });
+test('cleanup preserves first occurrence and optionally sorts', () => {
+    const {cleanList} = require('../work-text-tools.js');
+    const source = ' beta\r\nAlpha\r\nbeta\r\n \r\nalpha\r\n';
+    assert.deepEqual(cleanList(source, {trim:true, removeBlanks:true, unique:true}),
+        {text:'beta\nAlpha\nalpha', input:5, output:3, blanks:1, duplicates:1});
+    assert.equal(cleanList('나\r가', {sort:true}).text, '가\n나');
+    assert.throws(() => cleanList('x'.repeat(250001), {}), /25만/);
+});
+test('MAC accepts common forms and distinguishes address bits', () => {
+    const {formatMac} = require('../work-text-tools.js');
+    for (const input of ['0200.0000.0001', '02-00-00-00-00-01', '02:00:00:00:00:01', '020000000001']) {
+        assert.deepEqual(formatMac(input), {compact:'020000000001', colon:'02:00:00:00:00:01',
+            hyphen:'02-00-00-00-00-01', dotted:'0200.0000.0001', group:false, local:true, broadcast:false});
+    }
+    assert.equal(formatMac('ff:ff:ff:ff:ff:ff').broadcast, true);
+    assert.throws(() => formatMac('02-00:00:00:00:01'), /12자리/);
+});
+test('rename detects collisions, reserved names, case changes and keeps extension', () => {
+    const {previewRename} = require('../work-text-tools.js');
+    const options = {prefix:'', suffix:'', find:'BOOK', replacement:'book'};
+    const rows = previewRename('BOOK.txt\nLPT².bin\n../escape.md\na.tar.gz\nplain ', options);
+    assert.deepEqual(rows.map(row => row.state), ['대소문자만 변경','원본 이름 오류','원본 이름 오류','변경 없음','원본 이름 오류']);
+    assert.deepEqual(previewRename('BOOK.txt\nbook.txt', options).map(row => row.state), ['이름 충돌','이름 충돌']);
+    assert.equal(previewRename('a.tar.gz', {...options, suffix:'-new'})[0].target, 'a.tar-new.gz');
+    assert.equal(previewRename('aa.ext', {...options, find:'a', replacement:'$&'})[0].target, '$&$&.ext');
+    assert.equal(previewRename('single.txt', {...options, find:'single', replacement:'NUL'})[0].state, '결과 이름 오류');
+    assert.equal(previewRename('X.txt\nYX.txt', {...options, find:'X', replacement:'YX'})[0].state, '이름 충돌');
+});
+test('log summary treats unknown entries independently and caps output', () => {
+    const {summarizeLog} = require('../work-text-tools.js');
+    const text = '2026-12-01T10:00:00Z [WARNING] first\r\n\r\nERR: <img src=x>\nstack at ERROR\nDEBUG done';
+    const result = summarizeLog(text, 'ERROR');
+    assert.deepEqual(result.counts, {TRACE:0,DEBUG:1,INFO:0,WARN:1,ERROR:1,FATAL:0,UNKNOWN:1});
+    assert.deepEqual(result.entries, [{number:3,level:'ERROR',text:'ERR: <img src=x>'}]);
+    assert.equal(summarizeLog('TRACE x\n'.repeat(250)).entries.length, 200);
+});
+test('Windows codes parse signed HRESULT and only use exact Win32 facility', () => {
+    const {decodeWindowsCode} = require('../work-text-tools.js');
+    assert.equal(decodeWindowsCode('5', 'win32').known[0], 'ERROR_ACCESS_DENIED');
+    for (const input of ['0x80070005','2147942405','-2147024891']) {
+        const code = decodeWindowsCode(input, 'hresult');
+        assert.equal(code.hex, '0x80070005');
+        assert.deepEqual([code.failure, code.facility, code.mappedWin32], [true,7,5]);
+    }
+    assert.equal(decodeWindowsCode('0x80004005', 'hresult').mappedWin32, null);
+    assert.equal(decodeWindowsCode('0x8007FFFF', 'hresult').known, null);
+    assert.throws(() => decodeWindowsCode('4294967296', 'hresult'), /32비트/);
+    assert.throws(() => decodeWindowsCode('80070005x', 'win32'), /10진수/);
+});
 test('sitemap local targets', () => {
     for (const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
         const u = new URL(m[1]); assert.equal(u.origin,host);

@@ -29,7 +29,7 @@ const server=http.createServer(async(req,res)=>{
    page.on('pageerror',e=>errors.push(e.message));
    const go=async p=>{const response=await page.goto(origin+p);assert.equal(response.status(),200);};
    await go('/');
-   assert.equal(await page.locator('.tool-link:visible').count(),17);
+   assert.equal(await page.locator('.tool-link:visible').count(),22);
    assert(await page.locator('#web-tools').evaluate(e=>e.getBoundingClientRect().top)<650,'Web tools should be near top');
    await page.locator('#tool-search').fill('json');
    assert.equal(await page.locator('.tool-link:visible').count(),1);
@@ -39,7 +39,7 @@ const server=http.createServer(async(req,res)=>{
    await page.locator('#tool-search').fill('unlikely-no-match');
    assert.equal(await page.locator('#no-result-msg').isVisible(),true);
    await page.locator('#tool-search').fill('');
-   for(const [category,count] of [['text',4],['data',5],['util',8],['all',17]]){
+   for(const [category,count] of [['text',5],['data',6],['util',11],['all',22]]){
     await page.locator('[data-filter="'+category+'"]').click();
     assert.equal(await page.locator('.tool-link:visible').count(),count);
    }
@@ -56,9 +56,9 @@ const server=http.createServer(async(req,res)=>{
    assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('dark-theme')),true);
    await go('/tools/');
    assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('dark-theme')),true);
-   assert.equal(await page.locator('.tool-link').count(),17);
+   assert.equal(await page.locator('.tool-link').count(),22);
    const hrefs=await page.locator('.tool-link').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-   assert.equal(new Set(hrefs).size,17);
+   assert.equal(new Set(hrefs).size,22);
    for(const href of hrefs){const r=await context.request.get(origin+href);assert.equal(r.status(),200,href);}
    await page.locator('#gnb-search-input').fill('JSON');
    assert.equal(await page.locator('#gnb-search-results a[href="/json/"]').isVisible(),true);
@@ -105,6 +105,34 @@ const server=http.createServer(async(req,res)=>{
    await page.getByRole('button',{name:'계산',exact:true}).click();
    assert.match(await page.locator('#answer').innerText(),/여유 공간 포함/);
    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'calculator overflow');
+   await go('/list-cleanup/');
+   await page.locator('#source').fill(' A \nA\n\nB');
+   await page.getByRole('button',{name:'목록 정리',exact:true}).click();
+   assert.equal(await page.locator('#output').inputValue(),'A\nB');
+   await go('/mac-address/');
+   await page.locator('#source').fill('0200.0000.0001');
+   await page.getByRole('button',{name:'주소 변환',exact:true}).click();
+   assert.match(await page.locator('#output').inputValue(),/02:00:00:00:00:01/);
+   await go('/rename-preview/');
+   await page.locator('#source').fill('REPORT.txt\nreport.txt');
+   await page.getByRole('button',{name:'변경 미리보기',exact:true}).click();
+   assert.match(await page.locator('#answer').innerText(),/충돌 또는 오류 2개/);
+   await go('/log-review/');
+   await page.locator('#source').fill('2026-12-01T10:00:00Z [WARN] sample\nERROR <img src="https://invalid.example/private">');
+   await page.locator('#level').selectOption('ERROR');
+   await page.getByRole('button',{name:'로그 분석',exact:true}).click();
+   assert.match(await page.locator('#answer').innerText(),/WARN 1개 · ERROR 1개/);
+   assert.equal(await page.locator('#results li').count(),1);
+   assert.equal(await page.locator('#results img').count(),0);
+   assert.match(await page.locator('#results').innerText(),/<img src=/);
+   await go('/windows-error/');
+   await page.locator('#source').fill('0x80070005');
+   await page.locator('#kind').selectOption('hresult');
+   await page.getByRole('button',{name:'코드 확인',exact:true}).click();
+   assert.match(await page.locator('#answer').innerText(),/ERROR_ACCESS_DENIED/);
+   await go('/guide/windows-work-preflight.html');
+   assert.equal(await page.locator('main h1').count(),1);
+   assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'guide overflow');
    assert.deepEqual(errors,[],'Page errors');
    assert.deepEqual(outside,[],'New pages should not load remote resources in local preview');
    console.log('PASS integrated workspace, filters, navigation, theme, routes, preview isolation at '+width+'px');

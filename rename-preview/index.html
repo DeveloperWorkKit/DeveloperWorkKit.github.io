@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dwk-offline-input" content="true">
+<title>Windows 파일명 변경 미리보기 | DevWorKit</title>
+<meta name="description" content="파일 이름에 글자를 추가하거나 바꾼 뒤 Windows 예약 이름과 목록 내 충돌을 확인합니다.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/rename-preview/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Windows 파일명 변경 미리보기 | DevWorKit">
+<meta property="og:description" content="파일 이름에 글자를 추가하거나 바꾼 뒤 Windows 예약 이름과 목록 내 충돌을 확인합니다.">
+<meta property="og:url" content="https://developerworkkit.github.io/rename-preview/">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Windows 파일명 변경 미리보기 | DevWorKit">
+<meta name="twitter:description" content="파일 이름에 글자를 추가하거나 바꾼 뒤 Windows 예약 이름과 목록 내 충돌을 확인합니다.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main ws-article">
+<header class="ws-intro"><h1>Windows 파일명 변경 미리보기</h1><p>파일 이름에 글자를 추가하거나 바꾼 뒤 Windows 예약 이름과 목록 내 충돌을 확인합니다.</p></header>
+<form class="ws-card calculator" id="text-utility" data-tool="rename">
+<label for="source">한 줄에 파일 이름 하나</label><textarea id="source" rows="6" maxlength="250000" spellcheck="false" placeholder="현황.txt"></textarea>
+<fieldset><legend>확장자 앞에 적용할 규칙</legend>
+<label for="prefix">이름 앞에 추가</label><input id="prefix" maxlength="255">
+<label for="suffix">이름 끝에 추가</label><input id="suffix" maxlength="255">
+<label for="find">찾을 문자열</label><input id="find" maxlength="255">
+<label for="replacement">바꿀 문자열</label><input id="replacement" maxlength="255">
+</fieldset>
+<div class="ws-filters"><button type="submit">변경 미리보기</button></div>
+<pre id="answer" class="checksum-status" role="status"></pre>
+<label for="output">이름별 검토 결과</label><textarea id="output" rows="8" readonly spellcheck="false"></textarea>
+<p>실제 파일에는 접근하지 않습니다. 작업 전에 대상 폴더 전체 이름을 넣어 목록 밖의 충돌도 확인하세요. 대소문자만 바뀌는 이름은 따로 표시됩니다.</p>
+</form>
+<p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
+</main>
+<script src="/nav.js"></script>
+<script src="/work-text-tools.js"></script>
+</body>
+</html>

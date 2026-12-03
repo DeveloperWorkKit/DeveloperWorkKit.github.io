@@ -141,6 +141,11 @@
         {name:"CSV·TSV 변환",tag:"TABLE-CONVERT",url:"/table-convert/",keywords:"CSV TSV 표 변환 스프레드시트 탭 comma delimited"},
         {name:"IPv4 서브넷 계산기",tag:"SUBNET",url:"/subnet/",keywords:"IPv4 CIDR subnet 네트워크 IP 서브넷 마스크 호스트"},
         {name:"백업 시간·여유 공간 계산기",tag:"BACKUP-ESTIMATE",url:"/backup-estimate/",keywords:"백업 시간 저장 공간 전송 용량 GB GiB Mbps"},
+        {name:"목록 정리",tag:"LIST-CLEANUP",url:"/list-cleanup/",keywords:"목록 정리 중복 제거 빈 줄 정렬 trim deduplicate"},
+        {name:"MAC 주소 변환",tag:"MAC-ADDRESS",url:"/mac-address/",keywords:"MAC 주소 하드웨어 주소 변환 이더넷 network address"},
+        {name:"Windows 파일명 변경 미리보기",tag:"RENAME-PREVIEW",url:"/rename-preview/",keywords:"파일명 변경 미리보기 중복 예약어 rename windows collision"},
+        {name:"로그 수준 요약",tag:"LOG-REVIEW",url:"/log-review/",keywords:"로그 분석 log error warn debug trace fatal 정보 오류 장애"},
+        {name:"Windows 오류 코드 읽기",tag:"WINDOWS-ERROR",url:"/windows-error/",keywords:"Windows 오류 코드 Win32 HRESULT hex 0x80070005 access denied"},
     ];
 
     const navHTML = `

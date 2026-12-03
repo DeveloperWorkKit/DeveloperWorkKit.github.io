@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC 교체 전 파일명·장비 목록·오류 점검 | DevWorKit</title>
+<meta name="description" content="PC 교체 전 장비 목록과 이름 충돌을 점검하고 Windows 작업 로그와 오류 코드를 대조하는 방법입니다.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/guide/windows-work-preflight.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PC 교체 전 파일명·장비 목록·오류 점검 | DevWorKit">
+<meta property="og:description" content="PC 교체 전 장비 목록과 이름 충돌을 점검하고 Windows 작업 로그와 오류 코드를 대조하는 방법입니다.">
+<meta property="og:url" content="https://developerworkkit.github.io/guide/windows-work-preflight.html">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PC 교체 전 파일명·장비 목록·오류 점검 | DevWorKit">
+<meta name="twitter:description" content="PC 교체 전 장비 목록과 이름 충돌을 점검하고 Windows 작업 로그와 오류 코드를 대조하는 방법입니다.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main ws-article">
+<header class="ws-intro"><h1>PC 교체 전 파일명·장비 목록·오류 점검</h1><p>목록을 정리하고 이름 충돌을 확인한 뒤, 문제가 생긴 작업을 로그와 코드에서 찾습니다.</p></header>
+<section class="ws-card"><h2>1. 장비 목록 맞추기</h2>
+<p>서로 다른 목록에서 가져온 장비를 비교하기 전에 <a href="/list-cleanup/">목록 정리</a>에서 공백과 중복을 점검합니다. 순서가 의미 있는 목록은 정렬을 끄고, 결과 건수를 원본과 대조합니다.</p>
+<p>장비 식별에 MAC 주소를 쓰는 경우 <a href="/mac-address/">MAC 주소 변환</a>에서 가상 예시 <code>02-00-00-00-00-01</code>을 두 목록이 사용하는 동일 형식으로 맞춥니다. 무선 네트워크에서는 기기가 연결별로 다른 주소를 사용할 수 있으므로 업무 목록의 장비 ID도 확인합니다.</p>
+</section>
+<section class="ws-card"><h2>2. 복사 전에 파일 이름 점검</h2>
+<p><a href="/rename-preview/">파일명 변경 미리보기</a>에 대상 폴더의 이름까지 한 줄씩 입력해 중복과 금지 문자를 확인합니다. 예를 들어 <code>Book.txt</code>를 <code>book.txt</code>로 바꾸면 대소문자만 바뀐다는 표시가 나오며, 두 이름을 함께 입력하면 충돌이 표시됩니다.</p>
+<p>폴더 전체 경로 길이와 실제 디스크의 대소문자 설정은 대상 Windows에서 확인합니다. 이름과 구조를 정리한 뒤 <a href="/guide/backup-checksums.html">파일 복사 전후의 SHA-256</a>도 대조합니다.</p>
+</section>
+<section class="ws-card"><h2>3. 실패한 작업 줄 찾기</h2>
+<p><a href="/log-review/">로그 수준 요약</a>에서 먼저 ERROR와 WARN을 찾아 앞뒤 문맥을 원본에서 확인합니다. 예시 줄 <code>2026-12-01T09:10:00Z [ERROR] Copy failed: 0x80070005</code>에서 코드를 찾았다면, 프로그램 문서에서 HRESULT인지 확인하고 <a href="/windows-error/">Windows 오류 코드 읽기</a>에 입력합니다. 예시 코드는 Win32 5에 해당하므로 대상 접근 권한과 조직 정책을 점검합니다.</p>
+<p>원본 로그를 공유할 때는 계정, 내부 경로, 장비 주소나 토큰이 포함됐는지 확인하세요.</p>
+</section>
+<p><a href="/automation/">다른 업무 흐름</a> · <a href="/guide/">가이드 목록</a></p>
+</main><script src="/nav.js"></script></body></html>
