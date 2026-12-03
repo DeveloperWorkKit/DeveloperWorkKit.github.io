@@ -30,6 +30,7 @@ const server=http.createServer(async(req,res)=>{
    const go=async p=>{const response=await page.goto(origin+p);assert.equal(response.status(),200);};
    await go('/');
    assert.equal(await page.locator('.tool-link:visible').count(),13);
+   assert(await page.locator('#web-tools').evaluate(e=>e.getBoundingClientRect().top)<650,'Web tools should be near top');
    await page.locator('#tool-search').fill('json');
    assert.equal(await page.locator('.tool-link:visible').count(),1);
    await page.locator('#tool-search').fill('unlikely-no-match');
@@ -60,7 +61,7 @@ const server=http.createServer(async(req,res)=>{
    assert.equal(await page.locator('#gnb-search-results a[href="/json/"]').isVisible(),true);
    await page.keyboard.press('Escape');
    await page.locator('#theme-toggle-btn').click();
-   for(const p of ['/','/tools/','/programs/','/automation/','/changelog/','/programs/pc-diagnostics/','/programs/pc-migration/','/programs/image-builder/','/programs/windows-toolkit/']){
+   for(const p of ['/','/tools/','/programs/','/automation/','/changelog/','/programs/pc-diagnostics/','/programs/pc-migration/','/programs/image-builder/','/programs/windows-toolkit/','/guide/pc-memory-guide.html']){
     await go(p);
     assert.equal(await page.locator('main h1').count(),1);
     assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'main overflow '+p);
