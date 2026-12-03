@@ -383,3 +383,15 @@ html.dark-theme ::-webkit-scrollbar-thumb {
         font-size: 11px; 
     }
 }
+
+/* v2.1 shared menu: one explicit open state, keyboard/click support. */
+@media (min-width:861px){
+ .nav-dropdown:hover .nav-dropdown-content,.nav-dropdown:focus-within .nav-dropdown-content{display:none}
+ .nav-dropdown.active .nav-dropdown-content{display:block}
+}
+.nav-dropdown-content{max-height:min(70vh,540px);overflow-y:auto;overscroll-behavior:contain}
+.nav-dropdown-content a{white-space:normal}
+.nav-group-title{padding:8px 18px 3px;color:#9fbbd5;font-size:11px;font-weight:700}
+.nav-dropbtn:focus-visible,.nav-dropdown-content a:focus-visible,.nav-brand:focus-visible,.theme-toggle-btn:focus-visible,.nav-hub-btn:focus-visible{outline:2px solid #7dd3fc;outline-offset:-2px}
+.dwk-footer-links{flex-wrap:wrap;justify-content:center}
+@media(max-width:480px){.nav-left{gap:2px}.nav-menu{gap:1px}.nav-dropbtn{font-size:11px;padding:10px 4px}.nav-hub-btn{display:none}.gnb-search-input{width:58px;box-sizing:border-box}.gnb-search-input:focus{width:86px}.nav-right{gap:4px}.nav-dropdown-content{max-height:65vh}}

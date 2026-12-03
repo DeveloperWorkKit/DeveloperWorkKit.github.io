@@ -2,7 +2,7 @@ name: Validate static site
 
 on:
   push:
-    branches: ["develop/v2.0"]
+    branches: ["develop/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:

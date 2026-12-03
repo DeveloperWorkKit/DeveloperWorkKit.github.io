@@ -113,7 +113,7 @@
     addCommonHeadElements();
 
     // AdSense 로더: 각 페이지에 이미 있으면 중복으로 삽입하지 않습니다.
-    if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    if (window.location.hostname === 'developerworkkit.github.io' && !document.querySelector('meta[name="robots"][content*="noindex"]') && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
         const adScript = document.createElement('script');
         adScript.async = true;
         adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
@@ -147,41 +147,35 @@
                 <span class="dwk-brand-text">DevWorKit</span>
             </a>
 
-            <nav class="nav-menu">
-                <div class="nav-dropdown" id="dropdown-text">
-                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-text-menu" onclick="toggleMobileNav(event, 'dropdown-text')">
-                        <span class="desktop-label">텍스트/문서</span><span class="mobile-label">문서</span> ▾
-                    </button>
-                    <div class="nav-dropdown-content" id="dropdown-text-menu">
-                        <a href="${NAV_BASE}/strget/">문자열 추출기 (STRGET)</a>
+            <nav class="nav-menu" aria-label="주 메뉴">
+                <div class="nav-dropdown" id="dropdown-tools">
+                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-tools-menu" onclick="toggleMobileNav(event, 'dropdown-tools')">웹 도구 ▾</button>
+                    <div class="nav-dropdown-content nav-tools-menu" id="dropdown-tools-menu">
+                        <a href="/tools/">웹 도구 전체 보기 (13개)</a>
+                        <div class="nav-group-title">텍스트 / 문서</div><a href="${NAV_BASE}/strget/">문자열 추출기 (STRGET)</a>
                         <a href="${NAV_BASE}/counter/">글자수 & 바이트 계산기 (COUNTER)</a>
                         <a href="${NAV_BASE}/strcmp/">텍스트 & 코드 비교기 (STRCMP)</a>
                         <a href="${NAV_BASE}/markdown/">마크다운 실시간 에디터 (MARKDOWN)</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown" id="dropdown-data">
-                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-data-menu" onclick="toggleMobileNav(event, 'dropdown-data')">
-                        <span class="desktop-label">개발/데이터</span><span class="mobile-label">데이터</span> ▾
-                    </button>
-                    <div class="nav-dropdown-content" id="dropdown-data-menu">
-                        <a href="${NAV_BASE}/fsee/">폴더 구조 엑셀 변환기 (FSEE)</a>
+                        <div class="nav-group-title">개발 / 데이터</div><a href="${NAV_BASE}/fsee/">폴더 구조 엑셀 변환기 (FSEE)</a>
                         <a href="${NAV_BASE}/coder/">Base64 & URL 변환기 (CODER)</a>
                         <a href="${NAV_BASE}/beautify/">코드 뷰티파이어 & 뷰어 (BEAUTIFY)</a>
                         <a href="${NAV_BASE}/json/">JSON 포맷터 & 검사기 (JSON)</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown" id="dropdown-util">
-                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-util-menu" onclick="toggleMobileNav(event, 'dropdown-util')">
-                        <span class="desktop-label">시스템/디자인</span><span class="mobile-label">도구</span> ▾
-                    </button>
-                    <div class="nav-dropdown-content" id="dropdown-util-menu">
-                        <a href="${NAV_BASE}/time/">타임스탬프 변환기 (TIME)</a>
+                        <div class="nav-group-title">시스템 / 디자인</div><a href="${NAV_BASE}/time/">타임스탬프 변환기 (TIME)</a>
                         <a href="${NAV_BASE}/hash/">UUID & 해시 생성기 (HASH)</a>
                         <a href="${NAV_BASE}/qr/">QR 코드 생성기 (QR)</a>
                         <a href="${NAV_BASE}/cron/">크론탭 주기 생성기 (CRON)</a>
                         <a href="${NAV_BASE}/color/">웹 색상 스튜디오 (COLOR)</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown" id="dropdown-workspace">
+                    <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-workspace-menu" onclick="toggleMobileNav(event, 'dropdown-workspace')">작업 공간 ▾</button>
+                    <div class="nav-dropdown-content" id="dropdown-workspace-menu">
+                        <a href="/programs/">Windows 프로그램</a>
+                        <a href="/automation/">업무 자동화</a>
+                        <a href="/guide/">기술 문서</a>
+                        <a href="/changelog/">변경 이력</a>
+                        <a href="/about/">소개 및 문의</a>
+                        <a href="/privacy/">개인정보처리방침</a>
                     </div>
                 </div>
             </nav>
@@ -194,10 +188,10 @@
                 <div class="gnb-search-results" id="gnb-search-results"></div>
             </div>
 
-            <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="다크/라이트 모드 전환">🌙</button>
-            <a href="${NAV_BASE}/about/" class="nav-link-sub">소개/문의</a>
+            <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="다크/라이트 모드 전환" aria-label="다크/라이트 모드 전환">🌙</button>
+            <a href="/programs/" class="nav-link-sub">프로그램</a>
             <a href="${NAV_BASE}/guide/" class="nav-link-sub">가이드</a>
-            <a href="${NAV_BASE}/" class="nav-hub-btn">DWK Hub ➔</a>
+            <a href="${NAV_BASE}/" class="nav-hub-btn">홈</a>
         </div>
     </header>`;
 
@@ -205,11 +199,13 @@
     <footer class="dwk-global-footer">
         <div class="dwk-footer-links">
             <a href="${NAV_BASE}/about/">서비스 소개 및 문의</a>
+            <a href="/programs/">프로그램</a>
+            <a href="/changelog/">변경 이력</a>
             <a href="${NAV_BASE}/privacy/">개인정보처리방침</a>
             <a href="https://github.com/developerworkkit/developerworkkit.github.io" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="dwk-footer-copy">
-            © DevWorKit (DWK) - All Tools Built for Productivity
+            © DevWorKit — IT Workbench
         </div>
     </footer>`;
 
@@ -332,7 +328,11 @@
             return;
         }
 
-        const filtered = TOOLS_DATA.filter(tool =>
+        const filtered = [...TOOLS_DATA,
+            {name:"Windows 프로그램",tag:"DESKTOP",url:"/programs/",keywords:"PC 진단 백업 복원 Windows ISO"},
+            {name:"업무 자동화",tag:"WORKFLOW",url:"/automation/",keywords:"자동화 실무 작업"},
+            {name:"기술 문서",tag:"GUIDE",url:"/guide/",keywords:"사용법 가이드"}
+        ].filter(tool =>
             tool.name.toLowerCase().includes(searchTerm) ||
             tool.tag.toLowerCase().includes(searchTerm) ||
             tool.keywords.toLowerCase().includes(searchTerm)
@@ -353,7 +353,6 @@
 
     // 모바일 메뉴 토글
     window.toggleMobileNav = function (event, dropdownId) {
-        if (window.innerWidth > 860) return;
 
         event.preventDefault();
         event.stopPropagation();

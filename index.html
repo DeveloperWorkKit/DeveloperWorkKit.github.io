@@ -1,317 +1,35 @@
-<!DOCTYPE html>
-<html lang="ko">
-
+<!doctype html>
+<html lang="ko" class="workspace-site">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT 실무 생산성 플랫폼 | DevWorKit</title>
+<meta name="description" content="직장인과 IT 실무자를 위한 무료 웹 도구 13종, 업무 자동화 가이드 및 Windows 프로그램 개발 공간.">
+<meta name="naver-site-verification" content="fd3112aef37ff006d2bdeb46052b030ecfe14395">
+<!-- AdSense client ca-pub-3823705730142714 is loaded by nav.js on the production host. -->
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3823705730142714"
-        crossorigin="anonymous"></script>
-
-    <meta name="description" content="직장인·개발자를 위한 무료 웹 도구 13종. 문자열 추출, 글자수·바이트 계산, 텍스트 비교, JSON·Base64 변환, 크론탭, QR 등을 브라우저에서 바로 처리하며 입력한 데이터는 서버로 전송되지 않습니다.">
-    <meta name="naver-site-verification" content="fd3112aef37ff006d2bdeb46052b030ecfe14395">
-
-    <title>DevWorKit | 직장인 & 개발자 생산성 툴킷</title>
-
-    <!-- 오픈그래프 (카카오톡, 슬랙, 페이스북 등) -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://developerworkkit.github.io/">
-    <meta property="og:site_name" content="DevWorKit">
-    <meta property="og:title" content="DevWorKit | 직장인 &amp; 개발자 생산성 툴킷">
-    <meta property="og:description" content="직장인·개발자를 위한 무료 웹 도구 13종. 문자열 추출, 글자수·바이트 계산, 텍스트 비교, JSON·Base64 변환, 크론탭, QR 등을 브라우저에서 바로 처리하며 입력한 데이터는 서버로 전송되지 않습니다.">
-    <meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-
-    <!-- 트위터(X) 카드 -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DevWorKit | 직장인 &amp; 개발자 생산성 툴킷">
-    <meta name="twitter:description" content="직장인·개발자를 위한 무료 웹 도구 13종. 문자열 추출, 글자수·바이트 계산, 텍스트 비교, JSON·Base64 변환, 크론탭, QR 등을 브라우저에서 바로 처리하며 입력한 데이터는 서버로 전송되지 않습니다.">
-    <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
-
-    <!-- Canonical은 공통 nav.js에서 페이지 URL을 기준으로 관리합니다. -->
-
-    <style>
-        :root {
-            --primary-blue: #0284c7;
-            --bg-light: #f8f9fa;
-            --border-color: #e5e7eb;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: var(--text-main);
-            background-color: #fdfdfd;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        .hero-section {
-            text-align: center;
-            padding: 80px 20px 32px 20px;
-        }
-
-        .hub-badge {
-            background-color: #0f172a;
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 20px;
-            letter-spacing: 0.5px;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
-
-        .hero-title {
-            font-size: 40px;
-            font-weight: 900;
-            letter-spacing: -1px;
-            color: #111827;
-            margin: 0 0 12px 0;
-        }
-
-        .hero-desc {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin: 0 auto;
-            max-width: 600px;
-        }
-
-        .control-section {
-            max-width: 680px;
-            width: 100%;
-            margin: 32px auto 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .search-box-wrapper {
-            position: relative;
-            width: 100%;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #9ca3af;
-            font-size: 16px;
-            pointer-events: none;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 14px 18px 14px 44px;
-            font-size: 14.5px;
-            border: 1px solid #d1d5db;
-            border-radius: 30px;
-            outline: none;
-            box-sizing: border-box;
-            background-color: #ffffff;
-            color: #111827;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-            transition: all 0.2s ease;
-        }
-
-        .search-input:focus {
-            border-color: #0284c7;
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
-        }
-
-        .filter-chip-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .filter-chip {
-            border: 1px solid #e5e7eb;
-            background-color: #ffffff;
-            color: #4b5563;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            user-select: none;
-        }
-
-        .filter-chip:hover {
-            background-color: #f3f4f6;
-            color: #111827;
-        }
-
-        .filter-chip.active {
-            background-color: #0f172a;
-            color: #ffffff;
-            border-color: #0f172a;
-        }
-
-        .hub-container {
-            max-width: 1160px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 24px 20px 80px 20px;
-            box-sizing: border-box;
-            flex: 1;
-        }
-
-        .card-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 24px;
-            width: 100%;
-        }
-
-        .tool-link {
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex: 0 0 calc((100% - 48px) / 3);
-            max-width: calc((100% - 48px) / 3);
-            box-sizing: border-box;
-            transition: all 0.2s ease;
-        }
-
-        @media (max-width: 960px) {
-            .hero-title {
-                font-size: 32px;
-            }
-
-            .tool-link {
-                flex: 0 0 calc((100% - 24px) / 2);
-                max-width: calc((100% - 24px) / 2);
-            }
-        }
-
-        @media (max-width: 640px) {
-            .tool-link {
-                flex: 0 0 100%;
-                max-width: 100%;
-            }
-
-            .hero-section {
-                padding: 60px 16px 24px 16px;
-            }
-        }
-
-        .tool-card {
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 28px 24px;
-            width: 100%;
-            box-sizing: border-box;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tool-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
-            border-color: #cbd5e1;
-        }
-
-        .card-badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 4px 9px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            align-self: flex-start;
-            letter-spacing: 0.5px;
-            border: 1px solid transparent;
-        }
-
-        .badge-cat-text {
-            background-color: #e0f2fe;
-            color: #0369a1;
-            border-color: #bae6fd;
-        }
-
-        .badge-cat-data {
-            background-color: #ede9fe;
-            color: #6d28d9;
-            border-color: #ddd6fe;
-        }
-
-        .badge-cat-util {
-            background-color: #ccfbf1;
-            color: #0f766e;
-            border-color: #99f6e4;
-        }
-
-        .tool-card h3 {
-            font-size: 19px;
-            font-weight: 700;
-            color: #111827;
-            margin: 0 0 10px 0;
-            letter-spacing: -0.4px;
-        }
-
-        .tool-card p {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        #no-result-msg {
-            display: none;
-            text-align: center;
-            padding: 50px 20px;
-            color: #9ca3af;
-            font-size: 15px;
-            width: 100%;
-        }
-    </style>
-    <!-- Static discovery metadata (also available without JavaScript). -->
-    <link rel="canonical" href="https://developerworkkit.github.io/">
-    <link rel="stylesheet" href="/nav.css">
+<link rel="canonical" href="https://developerworkkit.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IT 실무 생산성 플랫폼 | DevWorKit">
+<meta property="og:description" content="직장인과 IT 실무자를 위한 무료 웹 도구 13종, 업무 자동화 가이드 및 Windows 프로그램 개발 공간.">
+<meta property="og:url" content="https://developerworkkit.github.io/">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IT 실무 생산성 플랫폼 | DevWorKit">
+<meta name="twitter:description" content="직장인과 IT 실무자를 위한 무료 웹 도구 13종, 업무 자동화 가이드 및 Windows 프로그램 개발 공간.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
 </head>
-
 <body>
-
-    <section class="hero-section">
-        <span class="hub-badge">DWK HUB</span>
-        <h1 class="hero-title">DevWorKit</h1>
-        <p class="hero-desc">직장인과 개발자의 야근을 줄여주는 무료 IT 생산성 툴킷 세트</p>
-
-        <div class="control-section">
-            <div class="search-box-wrapper">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="tool-search" class="search-input" placeholder="필요한 도구를 검색하세요 (예: JSON, Base64, 정규식, 글자수...)" oninput="filterTools()">
-            </div>
-
-            <div class="filter-chip-group">
-                <button class="filter-chip active" onclick="setCategory('all', this)">전체보기</button>
-                <button class="filter-chip" onclick="setCategory('text', this)">텍스트 / 문서</button>
-                <button class="filter-chip" onclick="setCategory('data', this)">개발 / 데이터</button>
-                <button class="filter-chip" onclick="setCategory('util', this)">시스템 / 디자인</button>
-            </div>
-        </div>
-    </section>
-
-    <main class="hub-container">
-        <div class="card-grid" id="card-grid">
-
-            <a href="./strget/" class="tool-link" data-category="text" data-keywords="문자열 추출기 strget 정규식 이메일 전화번호 regex extract">
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main"><section class="ws-hero"><div><p class="ws-kicker">DEVWORKKIT / IT WORKBENCH</p><h1>반복되는 업무를<br>더 효율적으로.</h1><p>실제 업무에서 출발한 웹 도구와 Windows 프로그램. 필요한 작업을 한곳에서 찾고, 결과를 검증하세요.</p><div class="ws-actions"><a class="ws-primary" href="/tools/">웹 도구 전체 보기</a><a class="ws-secondary" href="/programs/">Windows 프로그램</a></div></div><aside class="ws-hero-aside"><span class="ws-kicker">WORKSPACE</span><strong>13개</strong><span>지금 사용 가능한 무료 웹 도구</span><hr><strong>4개</strong><span>개발 중인 Windows 제품군</span><hr><small>회원가입 없이 웹 도구 사용 · 프로그램은 검증 후 배포</small></aside></section>
+<section class="ws-section"><div class="ws-heading"><h2>작업 환경</h2><p>작업 목적에 맞는 영역을 선택하세요.</p></div><div class="ws-grid four"><a class="ws-card" href="/tools/"><span class="ws-kicker">01 / WEB</span><h3>웹 도구</h3><p>문자열, 문서, 개발 데이터, 시스템 도구 13종.</p></a><a class="ws-card" href="/programs/"><span class="ws-kicker">02 / DESKTOP</span><h3>Windows 프로그램</h3><p>PC 진단, 백업·복원, 이미지 제작, 설정 관리.</p></a><a class="ws-card" href="/automation/"><span class="ws-kicker">03 / WORKFLOW</span><h3>업무 자동화</h3><p>반복 작업을 줄이는 도구 조합과 검증 절차.</p></a><a class="ws-card" href="/guide/"><span class="ws-kicker">04 / GUIDE</span><h3>기술 문서</h3><p>도구별 원리, 사용법, 주의사항.</p></a></div></section>
+<section class="ws-section"><div class="ws-heading"><h2>Windows 프로그램</h2><p>개발 상태와 지원 범위를 공개합니다. 아직 정식 다운로드는 제공하지 않습니다.</p><a href="/programs/">제품 목록 →</a></div><div class="ws-grid four"><a class="ws-card product-card" href="/programs/pc-diagnostics/"><span class="ws-product-icon">DI</span><span class="ws-status">개발·검증 중</span><h3>PC Diagnostics</h3><p class="ws-subtitle">Windows 성능 및 장애 진단</p><p>CPU·메모리·디스크 용량 등 시스템 상태를 확인하고 진단 보고서를 작성하는 Windows 프로그램.</p><span class="ws-link">개발 범위 및 상태 →</span></a>
+<a class="ws-card product-card" href="/programs/pc-migration/"><span class="ws-product-icon">MI</span><span class="ws-status">설계 중</span><h3>PC Migration</h3><p class="ws-subtitle">PC 교체 및 데이터 이전</p><p>사용자별 설정과 데이터를 선택하여 백업·복원하고, 누락 및 오류를 검증하는 도구.</p><span class="ws-link">개발 범위 및 상태 →</span></a>
+<a class="ws-card product-card" href="/programs/image-builder/"><span class="ws-product-icon">IM</span><span class="ws-status">설계 중</span><h3>Image Builder</h3><p class="ws-subtitle">Windows ISO 및 WIM 관리</p><p>Windows 설치 이미지의 구성과 작업 단계를 확인하고, 이미지 무결성을 검증하는 도구.</p><span class="ws-link">개발 범위 및 상태 →</span></a>
+<a class="ws-card product-card" href="/programs/windows-toolkit/"><span class="ws-product-icon">WT</span><span class="ws-status">설계 중</span><h3>Windows Toolkit</h3><p class="ws-subtitle">Windows 설정 및 관리</p><p>전원 관리, 기본 앱, Windows 설정과 유지보수를 선택적으로 적용하는 도구.</p><span class="ws-link">개발 범위 및 상태 →</span></a></div></section>
+<section class="ws-section" id="web-tools"><div class="ws-heading"><h2>바로 사용하는 웹 도구</h2><p>기존 13개 도구를 모두 유지합니다.</p></div><div class="ws-controls"><label for="tool-search">웹 도구 검색</label><input type="search" id="tool-search" placeholder="예: 정규식, JSON, QR, PowerShell" autocomplete="off"><div class="ws-filters" role="group" aria-label="도구 분류"><button type="button" data-filter="all" aria-pressed="true">전체 13개</button><button type="button" data-filter="text" aria-pressed="false">텍스트 / 문서</button><button type="button" data-filter="data" aria-pressed="false">개발 / 데이터</button><button type="button" data-filter="util" aria-pressed="false">시스템 / 디자인</button></div><p id="tool-count" role="status" class="ws-muted">13개 도구</p></div><div class="ws-grid" id="card-grid"><a href="/strget/" class="tool-link" data-category="text" data-keywords="문자열 추출기 strget 정규식 이메일 전화번호 regex extract">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">STRGET</span>
                     <h3>문자열 추출기</h3>
@@ -319,15 +37,15 @@
                 </div>
             </a>
 
-            <a href="./counter/" class="tool-link" data-category="text" data-keywords="글자수 바이트 계산기 counter byte length 한글 euckr utf8">
+            <a href="/counter/" class="tool-link" data-category="text" data-keywords="글자수 바이트 계산기 counter byte length 한글 euckr utf8">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">COUNTER</span>
                     <h3>글자수 & 바이트 계산기</h3>
-                    <p>공백 포함·제외 글자 수와 한글 인코딩 규격(EUC-KR, UTF-8)별 바이트 용량을 실시간으로 측정합니다.</p>
+                    <p>공백 포함·제외 글자 수와 UTF-8 바이트와 EUC-KR 방식의 추정값을 확인합니다.</p>
                 </div>
             </a>
 
-            <a href="./strcmp/" class="tool-link" data-category="text" data-keywords="텍스트 코드 비교기 strcmp diff 문자열 차이점 비교 대조 code compare">
+            <a href="/strcmp/" class="tool-link" data-category="text" data-keywords="텍스트 코드 비교기 strcmp diff 문자열 차이점 비교 대조 code compare">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">STRCMP</span>
                     <h3>텍스트 & 코드 비교기</h3>
@@ -335,7 +53,7 @@
                 </div>
             </a>
 
-            <a href="./markdown/" class="tool-link" data-category="text" data-keywords="마크다운 실시간 에디터 markdown editor latex mermaid katex checklist">
+            <a href="/markdown/" class="tool-link" data-category="text" data-keywords="마크다운 실시간 에디터 markdown editor latex mermaid katex checklist">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">MARKDOWN</span>
                     <h3>마크다운 실시간 에디터</h3>
@@ -343,7 +61,7 @@
                 </div>
             </a>
 
-            <a href="./fsee/" class="tool-link" data-category="data" data-keywords="폴더 구조 엑셀 변환기 fsee tree folder directory zip excel 스프레드시트">
+            <a href="/fsee/" class="tool-link" data-category="data" data-keywords="폴더 구조 엑셀 변환기 fsee tree folder directory zip excel 스프레드시트">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-data">FSEE</span>
                     <h3>폴더 구조 엑셀 변환기</h3>
@@ -351,7 +69,7 @@
                 </div>
             </a>
 
-            <a href="./coder/" class="tool-link" data-category="data" data-keywords="base64 url 변환기 coder 인코딩 디코딩 encoding decoding uri html entity">
+            <a href="/coder/" class="tool-link" data-category="data" data-keywords="base64 url 변환기 coder 인코딩 디코딩 encoding decoding uri html entity">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-data">CODER</span>
                     <h3>Base64 & URL 변환기</h3>
@@ -359,7 +77,7 @@
                 </div>
             </a>
 
-            <a href="./beautify/" class="tool-link" data-category="data" data-keywords="코드 뷰티파이어 뷰어 beautify html css javascript js powershell ps1 파워쉘 formatter 정렬 압축 minify">
+            <a href="/beautify/" class="tool-link" data-category="data" data-keywords="코드 뷰티파이어 뷰어 beautify html css javascript js powershell ps1 파워쉘 formatter 정렬 압축 minify">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-data">BEAUTIFY</span>
                     <h3>코드 뷰티파이어 & 뷰어</h3>
@@ -367,7 +85,7 @@
                 </div>
             </a>
 
-            <a href="./json/" class="tool-link" data-category="data" data-keywords="json 포맷터 검사기 json formatter validator json format parse">
+            <a href="/json/" class="tool-link" data-category="data" data-keywords="json 포맷터 검사기 json formatter validator json format parse">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-data">JSON</span>
                     <h3>JSON 포맷터 & 검사기</h3>
@@ -375,7 +93,7 @@
                 </div>
             </a>
 
-            <a href="./time/" class="tool-link" data-category="util" data-keywords="타임스탬프 변환기 time unix timestamp epoch kst utc 시간 날짜 date">
+            <a href="/time/" class="tool-link" data-category="util" data-keywords="타임스탬프 변환기 time unix timestamp epoch kst utc 시간 날짜 date">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-util">TIME</span>
                     <h3>타임스탬프 변환기</h3>
@@ -383,23 +101,23 @@
                 </div>
             </a>
 
-            <a href="./hash/" class="tool-link" data-category="util" data-keywords="uuid 해시 생성기 hash sha256 sha512 md5 암호화 식별자 unique id">
+            <a href="/hash/" class="tool-link" data-category="util" data-keywords="uuid 해시 생성기 hash sha256 sha512 md5 암호화 식별자 unique id">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-util">HASH</span>
                     <h3>UUID & 해시 생성기</h3>
-                    <p>UUID v4 식별자를 생성하고 SHA-256, SHA-512 등 단방향 암호화 해시값을 계산합니다.</p>
+                    <p>UUID v4 식별자를 생성하고 SHA-256, SHA-512 등 단방향 해시값을 계산합니다.</p>
                 </div>
             </a>
 
-            <a href="./qr/" class="tool-link" data-category="util" data-keywords="qr 코드 생성기 qr qrcode 큐알코드 생성기 generator vector svg png">
+            <a href="/qr/" class="tool-link" data-category="util" data-keywords="qr 코드 생성기 qr qrcode 큐알코드 생성기 generator vector svg png">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-util">QR</span>
                     <h3>QR 코드 생성기</h3>
-                    <p>URL 및 텍스트 데이터를 벡터 기반 QR 코드로 생성하고 이미지 파일로 내보냅니다.</p>
+                    <p>URL 및 텍스트 데이터를 QR 코드로 생성하고 이미지 파일로 내보냅니다.</p>
                 </div>
             </a>
 
-            <a href="./cron/" class="tool-link" data-category="util" data-keywords="크론탭 주기 생성기 cron crontab linux 스케줄러 스케줄링 정기작업 expression">
+            <a href="/cron/" class="tool-link" data-category="util" data-keywords="크론탭 주기 생성기 cron crontab linux 스케줄러 스케줄링 정기작업 expression">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-util">CRON</span>
                     <h3>크론탭 주기 생성기</h3>
@@ -407,75 +125,15 @@
                 </div>
             </a>
 
-            <a href="./color/" class="tool-link" data-category="util" data-keywords="웹 색상 스튜디오 ui 가독성 color contrast wcag 명도대비 대비비 palette 색상표">
+            <a href="/color/" class="tool-link" data-category="util" data-keywords="웹 색상 스튜디오 ui 가독성 color contrast wcag 명도대비 대비비 palette 색상표">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-util">COLOR</span>
                     <h3>웹 색상 스튜디오</h3>
                     <p>주 텍스트, 본문, 배경색 3채널의 W3C WCAG 2.1 명도 대비비를 실시간 검증하고 토큰 코드를 생성합니다.</p>
                 </div>
-            </a>
-
-            <div id="no-result-msg">검색된 도구가 없습니다. 다른 키워드로 검색해 보세요.</div>
-        </div>
-    </main>
-
-    <script>
-        let currentCategory = 'all';
-
-        function setCategory(category, button) {
-            currentCategory = category;
-
-            document.querySelectorAll('.filter-chip').forEach(chip => {
-                chip.classList.remove('active');
-            });
-
-            if (button) {
-                button.classList.add('active');
-            }
-
-            filterTools();
-        }
-
-        function filterTools() {
-            const searchInput = document.getElementById('tool-search');
-            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-            const cards = document.querySelectorAll('.tool-link');
-            let visibleCount = 0;
-
-            cards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category') || '';
-                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
-                const titleElement = card.querySelector('h3');
-                const descriptionElement = card.querySelector('p');
-
-                const cardTitle = titleElement ? titleElement.innerText.toLowerCase() : '';
-                const cardDescription = descriptionElement ? descriptionElement.innerText.toLowerCase() : '';
-
-                const matchesCategory = (currentCategory === 'all' || cardCategory === currentCategory);
-                const matchesSearch = (
-                    query === '' ||
-                    keywords.includes(query) ||
-                    cardTitle.includes(query) ||
-                    cardDescription.includes(query)
-                );
-
-                if (matchesCategory && matchesSearch) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            const noResultMessage = document.getElementById('no-result-msg');
-
-            if (noResultMessage) {
-                noResultMessage.style.display = visibleCount === 0 ? 'block' : 'none';
-            }
-        }
-    </script>
-
-    <script src="./nav.js"></script>
+            </a></div><p id="no-result-msg" hidden>검색 결과가 없습니다. 다른 키워드로 검색하세요.</p></section>
+<section class="ws-section ws-note"><h2>업무 경험에서 출발한 도구</h2><p>반복되는 자료 정리와 PC 관리 작업의 불편함을 해결하는 것이 DevWorKit의 목표입니다. 웹 도구의 입력 처리는 브라우저 중심으로 구성하며, 공개용 PC 프로그램은 시스템 변경과 진단을 분리합니다.</p><a href="/about/">개발 배경 및 문의</a> · <a href="/changelog/">업데이트 내역</a> · <a href="/privacy/">개인정보 처리 안내</a></section></main>
+<script src="/nav.js"></script>
+<script src="/workspace.js"></script>
 </body>
-
 </html>

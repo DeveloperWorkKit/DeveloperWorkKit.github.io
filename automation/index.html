@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 자동화 가이드 | DevWorKit</title>
+<meta name="description" content="기존 DevWorKit 웹 도구를 연결하여 목록 비교, 텍스트 추출, 데이터 검증을 수행하는 실무 절차.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/automation/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="업무 자동화 가이드 | DevWorKit">
+<meta property="og:description" content="기존 DevWorKit 웹 도구를 연결하여 목록 비교, 텍스트 추출, 데이터 검증을 수행하는 실무 절차.">
+<meta property="og:url" content="https://developerworkkit.github.io/automation/">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="업무 자동화 가이드 | DevWorKit">
+<meta name="twitter:description" content="기존 DevWorKit 웹 도구를 연결하여 목록 비교, 텍스트 추출, 데이터 검증을 수행하는 실무 절차.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main"><div class="ws-intro"><p class="ws-kicker">WORKFLOW / PRACTICE</p><h1>업무 자동화</h1><p>도구 하나의 사용법보다 실제 작업의 순서와 검증 방법을 중심으로 정리합니다.</p></div><div class="ws-grid two"><article class="ws-card"><p class="ws-kicker">WORKFLOW 01</p><h2>장비 목록 정리 및 대조</h2><p>예시 자료: <code>PC-001 PC-002 PC-001 PC-003</code>. 실제 회사 자료 대신 이 가상 데이터를 사용해도 절차를 확인할 수 있습니다.</p><ol><li><a href="/strget/">문자열 추출기</a>에서 사용자 정규식 <code>PC-\d{3}</code>을 사용합니다.</li><li>4건의 추출 결과를 확인하고 중복 제거 후 3개인지 확인합니다.</li><li>결과를 복사하여 <a href="/strcmp/">텍스트 비교기</a>의 한쪽에 입력하고 기존 목록과 대조합니다.</li><li>누락·추가 항목을 확인한 뒤 필요한 내용만 업무 문서에 반영합니다.</li></ol><p class="ws-muted">주의: 중복 제거 전후의 개수가 서로 다른 것은 정상입니다. 실제 장비명 규칙은 환경마다 다릅니다.</p></article><article class="ws-card"><p class="ws-kicker">WORKFLOW 02</p><h2>JSON 데이터 변환 전 검증</h2><p>예시: <code>{"id":9007199254740993,"enabled":true}</code></p><ol><li><a href="/json/">JSON 포맷터</a>에서 원본 구문을 검사하고 정렬합니다.</li><li>큰 정수가 다른 값으로 바뀌지 않았는지 확인합니다.</li><li>필요 시 <a href="/coder/">Base64 변환기</a>에서 인코딩하고 다시 디코딩하여 원본과 비교합니다.</li><li><a href="/hash/">해시 생성기</a>의 SHA-256으로 같은 텍스트가 동일한 결과를 내는지 확인합니다.</li></ol><p class="ws-muted">주의: Base64는 암호화가 아니며 해시는 비밀번호 보호 기능 자체가 아닙니다. 공백·줄바꿈이 다르면 해시도 달라집니다.</p></article></div><section class="ws-note"><h2>PC 관리 자동화</h2><p>Windows 프로그램은 개발 중입니다. 공개용 제품은 변경 전 확인, 실행 로그, 실패 시 대응 및 권한 범위 표시를 기본으로 설계합니다. 현재 작업 흐름은 수동 복사·붙여넣기를 사용합니다. 자동 도구 연동은 후속 개발 대상입니다.</p><a href="/programs/">프로그램 개발 현황</a></section></main>
+<script src="/nav.js"></script>
+
+</body>
+</html>

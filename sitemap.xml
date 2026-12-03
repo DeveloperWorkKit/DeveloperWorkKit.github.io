@@ -3,7 +3,7 @@
   <!-- 1. 메인 허브 -->
   <url>
     <loc>https://developerworkkit.github.io/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -190,4 +190,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url><loc>https://developerworkkit.github.io/tools/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://developerworkkit.github.io/programs/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://developerworkkit.github.io/automation/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://developerworkkit.github.io/changelog/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
