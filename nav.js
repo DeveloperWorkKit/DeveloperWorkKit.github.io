@@ -121,7 +121,7 @@
         document.head.appendChild(adScript);
     }
 
-    // 13개 전체 도구 데이터베이스
+    // 14개 전체 도구 데이터베이스
     const NAV_BASE = ''; // Same-origin links also work in local and staging previews.
     const TOOLS_DATA = [
         { name: '문자열 추출기', tag: 'STRGET', url: `${NAV_BASE}/strget/`, keywords: '정규식 이메일 전화번호 regex extract' },
@@ -136,7 +136,8 @@
         { name: 'UUID & 해시 생성기', tag: 'HASH', url: `${NAV_BASE}/hash/`, keywords: 'sha256 sha512 md5 암호화 식별자 unique id' },
         { name: 'QR 코드 생성기', tag: 'QR', url: `${NAV_BASE}/qr/`, keywords: 'qr code 큐알코드 생성기 generator svg png' },
         { name: '크론탭 주기 생성기', tag: 'CRON', url: `${NAV_BASE}/cron/`, keywords: 'crontab linux 스케줄러 expression 정기작업' },
-        { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${NAV_BASE}/color/`, keywords: 'contrast wcag 명도대비 대비비 palette 색상표' }
+        { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${NAV_BASE}/color/`, keywords: 'contrast wcag 명도대비 대비비 palette 색상표' },
+        {name:"SHA-256 목록 비교",tag:"SHA-256",url:"/checksum-compare/",keywords:"체크섬 무결성 목록 비교 sha256sum 백업 복사"}
     ];
 
     const navHTML = `
@@ -151,7 +152,7 @@
                 <div class="nav-dropdown" id="dropdown-tools">
                     <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-tools-menu" onclick="toggleMobileNav(event, 'dropdown-tools')">웹 도구 ▾</button>
                     <div class="nav-dropdown-content nav-tools-menu" id="dropdown-tools-menu">
-                        <a href="/tools/">웹 도구 전체 보기 (13개)</a>
+                        <a href="/tools/">웹 도구 전체 보기 (14개)</a>
                         <div class="nav-group-title">텍스트 / 문서</div><a href="${NAV_BASE}/strget/">문자열 추출기 (STRGET)</a>
                         <a href="${NAV_BASE}/counter/">글자수 & 바이트 계산기 (COUNTER)</a>
                         <a href="${NAV_BASE}/strcmp/">텍스트 & 코드 비교기 (STRCMP)</a>

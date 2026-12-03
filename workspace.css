@@ -107,3 +107,10 @@ a.ws-card:hover,.tool-link:hover{border-color:var(--ws-accent);box-shadow:0 4px 
 .ws-product .ws-note p{margin:8px 0}
 @media(max-width:850px){.ws-home-intro{align-items:start;flex-direction:column;gap:16px}.ws-product-hero{grid-template-columns:1fr}}
 @media(max-width:620px){.ws-feature-list,.ws-product-info{grid-template-columns:1fr}.ws-home-links{gap:6px}.ws-home-links a{font-size:14px}}
+
+.checksum-inputs{margin:14px 0}
+.checksum-inputs label{display:grid;gap:5px;min-width:0;font-weight:650}
+.checksum-inputs textarea{width:100%;padding:10px;resize:vertical;color:var(--ws-ink);background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:7px;font:14px/1.5 monospace}
+.checksum-inputs textarea:focus-visible{outline:3px solid #1684cf;outline-offset:2px}
+.ws-card .checksum-status{font-size:15px;font-weight:650;margin:8px 0 0}
+#comparison{margin-top:14px}

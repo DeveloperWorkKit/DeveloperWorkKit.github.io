@@ -68,6 +68,18 @@ test('all 13 tools, guides and Google/AdSense files', () => {
     assert(read('index.html').includes('ca-pub-3823705730142714'));
     assert(read('index.html').includes('naver-site-verification'));
 });
+test('SHA-256 lists distinguish changed, missing, added and reject duplicate or malformed paths', () => {
+    const { compareChecksums } = require('../checksum-compare/compare.js');
+    const a = 'a'.repeat(64), b = 'b'.repeat(64);
+    const original = `\uFEFF${a}  한글 문서.txt\r\n${b} *old.txt\r\n${a}\tsame.txt`;
+    const copy = `${b}\t한글 문서.txt\n${a.toUpperCase()}\tsame.txt\n${b}\tnew.txt`;
+    assert.deepStrictEqual(compareChecksums(original, copy), {
+        same: 1, changed: ['한글 문서.txt'], missing: ['old.txt'], added: ['new.txt']
+    });
+    assert.throws(() => compareChecksums(`${a}  a\n${b}  a`, copy), /중복/);
+    assert.throws(() => compareChecksums('invalid', copy), /1행/);
+    assert.throws(() => compareChecksums(original, ''), /비어/);
+});
 test('sitemap local targets', () => {
     for (const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
         const u = new URL(m[1]); assert.equal(u.origin,host);

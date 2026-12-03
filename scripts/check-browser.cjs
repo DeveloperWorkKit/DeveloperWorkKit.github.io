@@ -29,16 +29,17 @@ const server=http.createServer(async(req,res)=>{
    page.on('pageerror',e=>errors.push(e.message));
    const go=async p=>{const response=await page.goto(origin+p);assert.equal(response.status(),200);};
    await go('/');
-   assert.equal(await page.locator('.tool-link:visible').count(),13);
+   assert.equal(await page.locator('.tool-link:visible').count(),14);
    assert(await page.locator('#web-tools').evaluate(e=>e.getBoundingClientRect().top)<650,'Web tools should be near top');
    await page.locator('#tool-search').fill('json');
    assert.equal(await page.locator('.tool-link:visible').count(),1);
    await page.locator('#tool-search').fill('ＳＨＡ－２５６');
-   assert.equal(await page.locator('.tool-link:visible').getAttribute('href'),'/hash/');
+   assert.equal(await page.locator('.tool-link[href="/hash/"]').isVisible(),true);
+   assert.equal(await page.locator('.tool-link[href="/checksum-compare/"]').isVisible(),true);
    await page.locator('#tool-search').fill('unlikely-no-match');
    assert.equal(await page.locator('#no-result-msg').isVisible(),true);
    await page.locator('#tool-search').fill('');
-   for(const [category,count] of [['text',4],['data',4],['util',5],['all',13]]){
+   for(const [category,count] of [['text',4],['data',4],['util',6],['all',14]]){
     await page.locator('[data-filter="'+category+'"]').click();
     assert.equal(await page.locator('.tool-link:visible').count(),count);
    }
@@ -55,9 +56,9 @@ const server=http.createServer(async(req,res)=>{
    assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('dark-theme')),true);
    await go('/tools/');
    assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('dark-theme')),true);
-   assert.equal(await page.locator('.tool-link').count(),13);
+   assert.equal(await page.locator('.tool-link').count(),14);
    const hrefs=await page.locator('.tool-link').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-   assert.equal(new Set(hrefs).size,13);
+   assert.equal(new Set(hrefs).size,14);
    for(const href of hrefs){const r=await context.request.get(origin+href);assert.equal(r.status(),200,href);}
    await page.locator('#gnb-search-input').fill('JSON');
    assert.equal(await page.locator('#gnb-search-results a[href="/json/"]').isVisible(),true);
@@ -81,6 +82,17 @@ const server=http.createServer(async(req,res)=>{
      }
     }
    }
+   await go('/checksum-compare/');
+   await page.locator('#comparison-example').click();
+   await page.getByRole('button',{name:'목록 비교',exact:true}).click();
+   assert.match(await page.locator('#comparison-status').innerText(),/일치 1개 · 변경 0개 · 누락 1개 · 추가 1개/);
+   assert.equal(await page.locator('#missing').innerText(),'문서/보관.txt');
+   await page.locator('#observed').fill('invalid');
+   await page.getByRole('button',{name:'목록 비교',exact:true}).click();
+   assert.equal(await page.locator('#comparison').isVisible(),false);
+   assert.match(await page.locator('#comparison-status').innerText(),/1행/);
+   assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'checksum page overflow');
+   await go('/guide/backup-checksums.html');
    assert.deepEqual(errors,[],'Page errors');
    assert.deepEqual(outside,[],'New pages should not load remote resources in local preview');
    console.log('PASS integrated workspace, filters, navigation, theme, routes, preview isolation at '+width+'px');
