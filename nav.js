@@ -113,7 +113,7 @@
     addCommonHeadElements();
 
     // AdSense 로더: 각 페이지에 이미 있으면 중복으로 삽입하지 않습니다.
-    if (window.location.hostname === 'developerworkkit.github.io' && !document.querySelector('meta[name="robots"][content*="noindex"]') && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    if (window.location.hostname === 'developerworkkit.github.io' && !document.querySelector('meta[name="dwk-offline-input"]') && !document.querySelector('meta[name="robots"][content*="noindex"]') && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
         const adScript = document.createElement('script');
         adScript.async = true;
         adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
@@ -121,7 +121,7 @@
         document.head.appendChild(adScript);
     }
 
-    // 14개 전체 도구 데이터베이스
+    // 17개 전체 도구 데이터베이스
     const NAV_BASE = ''; // Same-origin links also work in local and staging previews.
     const TOOLS_DATA = [
         { name: '문자열 추출기', tag: 'STRGET', url: `${NAV_BASE}/strget/`, keywords: '정규식 이메일 전화번호 regex extract' },
@@ -137,7 +137,10 @@
         { name: 'QR 코드 생성기', tag: 'QR', url: `${NAV_BASE}/qr/`, keywords: 'qr code 큐알코드 생성기 generator svg png' },
         { name: '크론탭 주기 생성기', tag: 'CRON', url: `${NAV_BASE}/cron/`, keywords: 'crontab linux 스케줄러 expression 정기작업' },
         { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${NAV_BASE}/color/`, keywords: 'contrast wcag 명도대비 대비비 palette 색상표' },
-        {name:"SHA-256 목록 비교",tag:"SHA-256",url:"/checksum-compare/",keywords:"체크섬 무결성 목록 비교 sha256sum 백업 복사"}
+        {name:"SHA-256 목록 비교",tag:"SHA-256",url:"/checksum-compare/",keywords:"체크섬 무결성 목록 비교 sha256sum 백업 복사"},
+        {name:"CSV·TSV 변환",tag:"TABLE-CONVERT",url:"/table-convert/",keywords:"CSV TSV 표 변환 스프레드시트 탭 comma delimited"},
+        {name:"IPv4 서브넷 계산기",tag:"SUBNET",url:"/subnet/",keywords:"IPv4 CIDR subnet 네트워크 IP 서브넷 마스크 호스트"},
+        {name:"백업 시간·여유 공간 계산기",tag:"BACKUP-ESTIMATE",url:"/backup-estimate/",keywords:"백업 시간 저장 공간 전송 용량 GB GiB Mbps"},
     ];
 
     const navHTML = `
@@ -152,7 +155,7 @@
                 <div class="nav-dropdown" id="dropdown-tools">
                     <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-tools-menu" onclick="toggleMobileNav(event, 'dropdown-tools')">웹 도구 ▾</button>
                     <div class="nav-dropdown-content nav-tools-menu" id="dropdown-tools-menu">
-                        <a href="/tools/">웹 도구 전체 보기 (14개)</a>
+                        <a href="/tools/">웹 도구 전체 보기 (17개)</a>
                         <div class="nav-group-title">텍스트 / 문서</div><a href="${NAV_BASE}/strget/">문자열 추출기 (STRGET)</a>
                         <a href="${NAV_BASE}/counter/">글자수 & 바이트 계산기 (COUNTER)</a>
                         <a href="${NAV_BASE}/strcmp/">텍스트 & 코드 비교기 (STRCMP)</a>

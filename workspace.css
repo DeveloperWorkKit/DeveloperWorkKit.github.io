@@ -114,3 +114,11 @@ a.ws-card:hover,.tool-link:hover{border-color:var(--ws-accent);box-shadow:0 4px 
 .checksum-inputs textarea:focus-visible{outline:3px solid #1684cf;outline-offset:2px}
 .ws-card .checksum-status{font-size:15px;font-weight:650;margin:8px 0 0}
 #comparison{margin-top:14px}
+
+.calculator{display:grid;gap:10px}
+.calculator label{font-weight:650}
+.calculator textarea,.calculator input:not([type="checkbox"]),.calculator select{width:100%;min-width:0;padding:9px;font:inherit;color:var(--ws-ink);background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:7px}
+.calculator textarea{font-family:monospace;resize:vertical}
+.calculator textarea:focus-visible,.calculator select:focus-visible{outline:3px solid #1684cf;outline-offset:2px}
+.calculator pre:empty{display:none}
+.calc-units{display:grid;grid-template-columns:minmax(0,2fr) minmax(80px,1fr);gap:8px}

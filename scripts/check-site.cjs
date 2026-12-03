@@ -80,6 +80,23 @@ test('SHA-256 lists distinguish changed, missing, added and reject duplicate or 
     assert.throws(() => compareChecksums('invalid', copy), /1행/);
     assert.throws(() => compareChecksums(original, ''), /비어/);
 });
+test('work utility arithmetic and spreadsheet conversion', () => {
+    const { convertTable, subnet, estimateBackup } = require('../work-calculators.js');
+    const csv = 'id,item\r\n1,"alpha,beta"\r\n2,"quoted ""line""\ncontinue"';
+    const result = convertTable(csv, ',', '\t', false);
+    assert.strictEqual(result.result, 'id\titem\r\n1\talpha,beta\r\n2\t"quoted ""line""\ncontinue"');
+    assert.strictEqual(convertTable(result.result, '\t', ',', false).result, csv);
+    assert.strictEqual(convertTable('  =1+2', ',', '\t', true).protectedFields, 1);
+    assert.throws(() => convertTable('id,value\n1', ',', '\t', false), /열 수/);
+    assert.throws(() => convertTable('"unchecked', ',', '\t', false), /따옴표/);
+    assert.strictEqual(subnet('192.0.2.9/31').firstHost, '192.0.2.8');
+    assert.strictEqual(subnet('255.255.255.255/0').usable, 4294967294);
+    assert.strictEqual(subnet('192.0.2.9/32').lastHost, '192.0.2.9');
+    assert.throws(() => subnet('127.1/8'), /IPv4/);
+    assert.strictEqual(estimateBackup(1,'GB',80,'Mbit/s',0).seconds,100);
+    assert.strictEqual(estimateBackup(1,'GiB',1,'MiB/s',25).gib,1.25);
+    assert.throws(() => estimateBackup(1,'GB',0,'MB/s',0), /양수/);
+});
 test('sitemap local targets', () => {
     for (const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
         const u = new URL(m[1]); assert.equal(u.origin,host);

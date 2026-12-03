@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dwk-offline-input" content="true">
+<title>IPv4 서브넷 계산기 | DevWorKit</title>
+<meta name="description" content="CIDR로 서브넷 마스크, 네트워크 범위와 사용 가능한 주소를 계산합니다.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/subnet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IPv4 서브넷 계산기 | DevWorKit">
+<meta property="og:description" content="CIDR로 서브넷 마스크, 네트워크 범위와 사용 가능한 주소를 계산합니다.">
+<meta property="og:url" content="https://developerworkkit.github.io/subnet/">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IPv4 서브넷 계산기 | DevWorKit">
+<meta name="twitter:description" content="CIDR로 서브넷 마스크, 네트워크 범위와 사용 가능한 주소를 계산합니다.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main ws-article">
+<header class="ws-intro"><h1>IPv4 서브넷 계산기</h1><p>CIDR로 서브넷 마스크, 네트워크 범위와 사용 가능한 주소를 계산합니다.</p></header>
+<form class="ws-card calculator" id="calculator" data-tool="subnet">
+<label for="address">IPv4 주소와 접두사</label><input id="address" type="text" value="192.0.2.10/24" maxlength="18" required autocomplete="off">
+<div class="ws-filters"><button type="submit">계산</button></div>
+<pre id="answer" role="status" class="checksum-status"></pre>
+<p>주소 계산 결과는 실제 네트워크에서 해당 주소를 사용할 수 있는지와 별개입니다. 장비 설정 전에 관리자가 유지하는 할당 범위를 확인하세요.</p>
+</form>
+<p><a href="/automation/#prepare-copy">복사 작업 준비 방법</a> · <a href="/tools/">전체 웹 도구</a></p>
+</main>
+<script src="/nav.js"></script>
+<script src="/work-calculators.js"></script>
+</body>
+</html>
