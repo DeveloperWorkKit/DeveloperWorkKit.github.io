@@ -112,6 +112,13 @@ const server=http.createServer(async(req,res)=>{
    assert.equal(await page.locator('#observed').inputValue(),observed.replace('\r\n','\n'));
    assert.equal(await page.locator('#comparison').isVisible(),false);
    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'checksum import overflow');
+   assert(await page.locator('.checksum-source').evaluateAll(rows =>
+    rows.every(row=>row.scrollWidth<=row.clientWidth+2)), 'file control overflow');
+   if(width===360){
+    await page.setViewportSize({width:320,height:900});
+    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'checksum import narrow overflow');
+    await page.setViewportSize({width,height:900});
+   }
    await go('/guide/backup-checksums.html');
    await go('/table-convert/');
    await page.locator('#source').fill('file,size\n"test,1",20');
