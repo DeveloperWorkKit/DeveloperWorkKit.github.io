@@ -109,6 +109,9 @@ a.ws-card:hover,.tool-link:hover{border-color:var(--ws-accent);box-shadow:0 4px 
 @media(max-width:620px){.ws-feature-list,.ws-product-info{grid-template-columns:1fr}.ws-home-links{gap:6px}.ws-home-links a{font-size:14px}}
 
 .checksum-inputs{margin:14px 0}
+.checksum-source{display:grid;gap:7px;min-width:0}
+.checksum-source input{max-width:100%;font:inherit}
+.checksum-source .checksum-status:empty{display:none}
 .checksum-inputs label{display:grid;gap:5px;min-width:0;font-weight:650}
 .checksum-inputs textarea{width:100%;padding:10px;resize:vertical;color:var(--ws-ink);background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:7px;font:14px/1.5 monospace}
 .checksum-inputs textarea:focus-visible{outline:3px solid #1684cf;outline-offset:2px}

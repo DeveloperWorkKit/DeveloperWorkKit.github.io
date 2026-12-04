@@ -92,6 +92,26 @@ const server=http.createServer(async(req,res)=>{
    assert.equal(await page.locator('#comparison').isVisible(),false);
    assert.match(await page.locator('#comparison-status').innerText(),/1행/);
    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'checksum page overflow');
+   const reference = 'a'.repeat(64) + '\t문서.txt\r\n';
+   const observed = 'b'.repeat(64) + '\t문서.txt\r\n';
+   await page.locator('#reference-file').setInputFiles({
+    name:'reference.txt', mimeType:'text/plain', buffer:Buffer.from('\ufeff'+reference)
+   });
+   await page.locator('#observed-file').setInputFiles({
+    name:'observed.txt', mimeType:'text/plain', buffer:Buffer.from(observed)
+   });
+   await page.waitForFunction(()=>['reference','observed'].every(id =>
+    document.getElementById(id+'-file-status').textContent.includes('불러왔습니다')));
+   await page.getByRole('button',{name:'목록 비교',exact:true}).click();
+   assert.match(await page.locator('#comparison-status').innerText(),/변경 1개/);
+   assert.equal(await page.locator('#changed').innerText(),'문서.txt');
+   await page.locator('#observed-file').setInputFiles({
+    name:'invalid.txt', mimeType:'text/plain', buffer:Buffer.from([0xff,0xfe])
+   });
+   await page.waitForFunction(()=>document.querySelector('#observed-file-status').textContent.includes('UTF-8'));
+   assert.equal(await page.locator('#observed').inputValue(),observed.replace('\r\n','\n'));
+   assert.equal(await page.locator('#comparison').isVisible(),false);
+   assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'checksum import overflow');
    await go('/guide/backup-checksums.html');
    await go('/table-convert/');
    await page.locator('#source').fill('file,size\n"test,1",20');

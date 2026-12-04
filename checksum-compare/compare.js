@@ -28,26 +28,88 @@ function compareChecksums(before, after) {
   return result;
 }
 
-if (typeof module !== 'undefined') module.exports = { compareChecksums };
+async function readChecksumFile(file) {
+  if (file.size === 0 || file.size > 6_000_000) throw new Error('0바이트보다 크고 6 MB 이하인 목록 파일을 선택하세요.');
+  const bytes = await file.arrayBuffer();
+  let text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch { throw new Error('UTF-8로 저장한 목록 파일을 선택하세요.'); }
+  parseChecksums(text);
+  return text;
+}
+
+if (typeof module !== 'undefined') module.exports = { compareChecksums, readChecksumFile };
 if (typeof document !== 'undefined') {
   const get = id => document.getElementById(id);
   const form = get('checksum-form');
   const output = get('comparison');
   const status = get('comparison-status');
   const example = ['a', 'b'].map(hex => hex.repeat(64));
+  const inputs = ['reference', 'observed'];
+  const generations = new Map(inputs.map(id => [id, 0]));
+  const advance = id => {
+    const next = generations.get(id) + 1;
+    generations.set(id, next);
+    return next;
+  };
+  const submit = form.querySelector('button[type="submit"]');
+  const loading = new Set();
+  function clearResult() {
+    output.hidden = true;
+    status.textContent = '';
+  }
+  function clearLoading(id) {
+    loading.delete(id);
+    submit.disabled = loading.size > 0;
+  }
   get('comparison-example').addEventListener('click', () => {
+    for (const id of inputs) {
+      advance(id);
+      clearLoading(id);
+      get(id + '-file').value = '';
+      get(id + '-file-status').textContent = '';
+    }
     get('reference').value = example[0] + '\t문서/안내.txt\n' + example[1] + '\t문서/보관.txt';
     get('observed').value = example[0] + '\t문서/안내.txt\n' + example[1] + '\t문서/추가.txt';
     output.hidden = true;
     status.textContent = '합성 예시를 입력했습니다. 목록 비교를 선택하세요.';
   });
-  for (const id of ['reference', 'observed']) get(id).addEventListener('input', () => {
-    if (output.hidden && !status.textContent) return;
-    output.hidden = true;
-    status.textContent = '';
-  });
+  for (const id of inputs) {
+    get(id).addEventListener('input', () => {
+      advance(id);
+      clearLoading(id);
+      get(id + '-file').value = '';
+      get(id + '-file-status').textContent = '';
+      clearResult();
+    });
+    get(id + '-file').addEventListener('change', async event => {
+      const picker = event.currentTarget;
+      const file = picker.files[0];
+      if (!file) return;
+      const generation = advance(id);
+      loading.add(id);
+      submit.disabled = true;
+      clearResult();
+      const fileStatus = get(id + '-file-status');
+      fileStatus.textContent = '목록 파일을 읽는 중입니다.';
+      try {
+        const text = await readChecksumFile(file);
+        if (generation !== generations.get(id)) return;
+        get(id).value = text;
+        fileStatus.textContent = '목록을 불러왔습니다.';
+      } catch (error) {
+        if (generation === generations.get(id)) fileStatus.textContent = error.message + ' 이전 입력값을 유지했습니다.';
+      } finally {
+        if (generation === generations.get(id)) {
+          picker.value = '';
+          clearLoading(id);
+        }
+      }
+    });
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
+    if (loading.size > 0) return;
     output.hidden = true;
     try {
       const result = compareChecksums(get('reference').value, get('observed').value);
