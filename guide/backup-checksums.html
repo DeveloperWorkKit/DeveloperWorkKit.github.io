@@ -38,7 +38,7 @@
     "{0}`t{1}" -f $hash.Hash, $_.Name
   }</pre>
 <h2>목록 파일 열기</h2>
-<p>PowerShell의 출력을 UTF-8 텍스트로 저장하면 SHA-256 비교기의 기준·비교 파일 선택으로 열 수 있습니다. Windows PowerShell 5.1에서 파일로 저장할 때는 <code>Set-Content -Encoding UTF8 -LiteralPath .\checksums.txt</code>를 파이프 끝에 붙입니다. 목록 파일은 원본과 복사본 밖에 저장해야 다음 검증에 섞이지 않습니다.</p>
+<p>PowerShell의 출력을 UTF-8 텍스트로 저장하면 SHA-256 비교기의 기준·비교 파일 선택으로 열 수 있습니다. Windows PowerShell 5.1에서 원본 목록을 저장할 때는 <code>| Out-File -Encoding utf8 -Width 32768 -NoClobber -LiteralPath '..\checksums-original.txt'</code>를 예제 끝에 붙입니다. 복사본에서는 다른 이름을 사용하세요. 두 목록을 검사 대상 폴더 밖에 저장하면 기존 목록이 다음 비교에 포함되는 일을 피할 수 있습니다.</p>
 <h2>차이 해석</h2>
 <p><a href="/checksum-compare/">SHA-256 목록 비교</a>에서 기준과 복사본을 비교합니다. 변경은 같은 경로의 해시 차이, 누락은 기준에만 있는 경로, 추가는 복사본에만 있는 경로입니다. 파일을 이동하거나 이름을 바꾸면 누락과 추가로 표시됩니다.</p>
 <p>SHA-256 비교는 목록에 포함된 파일 내용을 다룹니다. 빈 폴더, ACL, 대체 데이터 스트림, 백업 출처와 복원 가능 여부는 별도로 검증하세요.</p>
