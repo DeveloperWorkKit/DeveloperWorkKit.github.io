@@ -168,6 +168,13 @@ const server=http.createServer(async(req,res)=>{
    assert.equal(await page.locator('#results li').count(),1);
    assert.equal(await page.locator('#results img').count(),0);
    assert.match(await page.locator('#results').innerText(),/<img src=/);
+   await page.locator('#keyword').fill('INVALID.EXAMPLE');
+   await page.getByRole('button',{name:'로그 분석',exact:true}).click();
+   assert.match(await page.locator('#answer').innerText(),/선택 1줄/);
+   await page.locator('#keyword').fill('not in the log');
+   await page.getByRole('button',{name:'로그 분석',exact:true}).click();
+   assert.match(await page.locator('#answer').innerText(),/조건에 맞는 줄이 없습니다/);
+   assert.equal(await page.locator('#results li').count(),0);
    await go('/windows-error/');
    await page.locator('#source').fill('0x80070005');
    await page.locator('#kind').selectOption('hresult');

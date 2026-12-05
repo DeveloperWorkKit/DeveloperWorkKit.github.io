@@ -163,6 +163,17 @@ test('log summary treats unknown entries independently and caps output', () => {
     assert.deepEqual(result.entries, [{number:3,level:'ERROR',text:'ERR: <img src=x>'}]);
     assert.equal(summarizeLog('TRACE x\n'.repeat(250)).entries.length, 200);
 });
+test('log keyword and severity filters keep totals and match literal characters', () => {
+    const {summarizeLog} = require('../work-text-tools.js');
+    const text = 'WARN Copy cancelled\nERROR Copy cancelled\nERROR Check 1.2';
+    const result = summarizeLog(text,'ERROR','copy CANCELLED');
+    assert.equal(result.matches,1);
+    assert.equal(result.entries[0].number,2);
+    assert.equal(result.counts.ERROR,2);
+    assert.equal(summarizeLog(text,'all','.*').matches,0);
+    assert.equal(summarizeLog(text,'all','1.2').entries[0].number,3);
+    assert.throws(()=>summarizeLog(text,'all','x'.repeat(201)),/200자/);
+});
 test('Windows codes parse signed HRESULT and only use exact Win32 facility', () => {
     const {decodeWindowsCode} = require('../work-text-tools.js');
     assert.equal(decodeWindowsCode('5', 'win32').known[0], 'ERROR_ACCESS_DENIED');

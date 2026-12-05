@@ -79,9 +79,12 @@ const logLevels = new Map([
 ]);
 const logPrefix = /^\s*(?:(?:\[)?\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d{1,9})?(?:Z|[+-]\d{2}:?\d{2})?)?\]?\s+)?(?:\[([a-z]+)\]|([a-z]+)(?=[\s:]|$))/iu;
 
-function summarizeLog(text, filter = 'all') {
+function summarizeLog(text, filter = 'all', keyword = '') {
   const counts = { TRACE: 0, DEBUG: 0, INFO: 0, WARN: 0, ERROR: 0, FATAL: 0, UNKNOWN: 0 };
   if (filter !== 'all' && !Object.hasOwn(counts, filter)) throw Error('표시 수준을 다시 선택하세요.');
+  const phrase = keyword.trim();
+  if (phrase.length > 200) throw Error('검색어는 200자 이내로 입력하세요.');
+  const query = phrase.toLowerCase();
   const entries = [];
   let matches = 0;
   const lines = inputLines(text);
@@ -90,7 +93,7 @@ function summarizeLog(text, filter = 'all') {
     const prefix = logPrefix.exec(line);
     const level = logLevels.get((prefix?.[1] || prefix?.[2] || '').toUpperCase()) || 'UNKNOWN';
     counts[level]++;
-    if (filter !== 'all' && level !== filter) return;
+    if ((filter !== 'all' && level !== filter) || (query && !line.toLowerCase().includes(query))) return;
     matches++;
     if (entries.length < 200) entries.push({ number: index + 1, level, text: line });
   });
@@ -159,7 +162,7 @@ if (typeof document !== 'undefined') {
       return `${rows.length}개 이름 · 충돌 또는 오류 ${issues}개`;
     },
     logs() {
-      const log = summarizeLog(read('source'), read('level'));
+      const log = summarizeLog(read('source'), read('level'), read('keyword'));
       list.hidden = log.entries.length === 0;
       const nodes = log.entries.map(entry => {
         const li = document.createElement('li');
@@ -172,7 +175,8 @@ if (typeof document !== 'undefined') {
       });
       list.append(...nodes);
       const counts = Object.entries(log.counts).filter(([, count]) => count > 0).map(([label, count]) => `${label} ${count}개`).join(' · ');
-      return `${counts || '내용 없음'}\n선택 ${log.matches}줄 · 표시 ${log.entries.length}줄`;
+      return `전체 수준 ${counts || '내용 없음'}\n선택 ${log.matches}줄 · 표시 ${log.entries.length}줄`
+        + (log.matches === 0 ? '\n조건에 맞는 줄이 없습니다.' : '');
     },
     windows() {
       const info = decodeWindowsCode(read('source'), read('kind'));
