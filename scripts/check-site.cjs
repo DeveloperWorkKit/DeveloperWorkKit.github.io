@@ -205,6 +205,16 @@ test('KST timestamp independent of device timezone', () => {
     el('input-datetime').value='1970-01-01T09:00'; f.convertDateToTimestamp(); assert.equal(el('res-ms').innerText,0);
     el('input-ts').value='1000'; el('ts-unit').value='ms'; f.convertTimestampToDate(); assert.equal(el('res-iso').innerText,'1970-01-01T00:00:01.000Z');
 });
+test('TIME elapsed calculation validates dates, direction and leap days', () => {
+    const {elapsedBetween} = require('../time/elapsed.js');
+    assert.deepEqual(elapsedBetween('2026-12-05T23:55:00','2026-12-06T00:10:20'),
+        {seconds:920,days:0,hours:0,minutes:15,remainder:20});
+    assert.equal(elapsedBetween('2024-03-01T00:00','2024-02-28T00:00').seconds,-172800);
+    assert.equal(elapsedBetween('0099-01-01T00:00','0099-01-01T00:00').seconds,0);
+    assert.throws(()=>elapsedBetween('2026-02-29T00:00','2026-03-01T00:00'),/달력/);
+    assert.throws(()=>elapsedBetween('2026-02-28T24:00','2026-03-01T00:00'),/범위/);
+    assert.throws(()=>elapsedBetween('2026-02-28T00:00Z','2026-03-01T00:00'),/입력/);
+});
 test('Base64 Korean, emoji, BOM and invalid UTF-8', () => {
     const f=api('coder/index.html','        function utf8ToBase64','        function processConversion()','({utf8ToBase64,base64ToUtf8})',{TextEncoder,TextDecoder,atob,btoa});
     const s='\ufeff한글😀'; assert.equal(f.base64ToUtf8(f.utf8ToBase64(s)),s); assert.throws(()=>f.base64ToUtf8('/w=='));

@@ -132,7 +132,7 @@
         { name: 'Base64 & URL 변환기', tag: 'CODER', url: `${NAV_BASE}/coder/`, category: 'data', keywords: '인코딩 디코딩 encoding decoding uri html entity' },
         { name: '코드 뷰티파이어 & 뷰어', tag: 'BEAUTIFY', url: `${NAV_BASE}/beautify/`, category: 'data', keywords: 'html css javascript js powershell ps1 파워쉘 formatter 정렬 압축' },
         { name: 'JSON 포맷터 & 검사기', tag: 'JSON', url: `${NAV_BASE}/json/`, category: 'data', keywords: 'formatter validator json format parse 구문오류' },
-        { name: '타임스탬프 변환기', tag: 'TIME', url: `${NAV_BASE}/time/`, category: 'util', keywords: 'unix timestamp epoch kst utc 시간 날짜 date' },
+        { name: '타임스탬프 변환기', tag: 'TIME', url: `${NAV_BASE}/time/`, category: 'util', keywords: 'unix timestamp epoch kst utc 시간 날짜 date 시간차 소요 시간 elapsed duration' },
         { name: 'UUID & 해시 생성기', tag: 'HASH', url: `${NAV_BASE}/hash/`, category: 'util', keywords: 'sha256 sha512 md5 암호화 식별자 unique id' },
         { name: 'QR 코드 생성기', tag: 'QR', url: `${NAV_BASE}/qr/`, category: 'util', keywords: 'qr code 큐알코드 생성기 generator svg png' },
         { name: '크론탭 주기 생성기', tag: 'CRON', url: `${NAV_BASE}/cron/`, category: 'util', keywords: 'crontab linux 스케줄러 expression 정기작업' },

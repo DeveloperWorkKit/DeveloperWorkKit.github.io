@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>타임스탬프 변환기 (Unix Timestamp Converter) | DevWorKit</title>
-    <meta name="description" content="초 단위(10자리) 및 밀리초 단위(13자리) Unix 타임스탬프를 한국 표준시(KST), UTC, ISO 8601 날짜 형식으로 실시간 상호 변환합니다.">
+    <meta name="description" content="초 단위(10자리) 및 밀리초 단위(13자리) Unix 타임스탬프를 한국 표준시(KST), UTC, ISO 8601 날짜 형식으로 변환하고 두 시각의 차이를 계산합니다.">
     <link rel="stylesheet" href="../nav.css">
     <style>
         :root {
@@ -346,6 +346,8 @@
             font-weight: 700;
         }
 
+        #elapsed-form { margin-bottom: 24px; }
+
         .guide-nav-btn {
             background: #059669;
             color: #ffffff;
@@ -395,13 +397,13 @@
     <meta property="og:url" content="https://developerworkkit.github.io/time/">
     <meta property="og:site_name" content="DevWorKit">
     <meta property="og:title" content="타임스탬프 변환기 (Unix Timestamp Converter) | DevWorKit">
-    <meta property="og:description" content="초 단위(10자리) 및 밀리초 단위(13자리) Unix 타임스탬프를 한국 표준시(KST), UTC, ISO 8601 날짜 형식으로 실시간 상호 변환합니다.">
+    <meta property="og:description" content="초 단위(10자리) 및 밀리초 단위(13자리) Unix 타임스탬프를 한국 표준시(KST), UTC, ISO 8601 날짜 형식으로 변환하고 두 시각의 차이를 계산합니다.">
     <meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="타임스탬프 변환기 (Unix Timestamp Converter) | DevWorKit">
-    <meta name="twitter:description" content="초 단위(10자리) 및 밀리초 단위(13자리) Unix 타임스탬프를 한국 표준시(KST), UTC, ISO 8601 날짜 형식으로 실시간 상호 변환합니다.">
+    <meta name="twitter:description" content="초 단위(10자리) 및 밀리초 단위(13자리) Unix 타임스탬프를 한국 표준시(KST), UTC, ISO 8601 날짜 형식으로 변환하고 두 시각의 차이를 계산합니다.">
     <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 </head>
 
@@ -421,6 +423,7 @@
                     <li>상단 배너에서 실시간으로 흐르는 현재 Unix Timestamp(초/밀리초)를 확인할 수 있습니다.</li>
                     <li>좌측 창에 변환할 타임스탬프 정수를 입력하고 <b>[날짜로 변환 실행 ▶]</b>을 누르면 KST/UTC/ISO 포맷으로 출력됩니다.</li>
                     <li>우측 창에 특정 날짜/시간을 선택하고 <b>[타임스탬프로 변환 실행 ▶]</b>을 누르면 10자리(초)/13자리(밀리초) 정수가 생성됩니다.</li>
+                    <li>두 시각 사이의 기간은 <a href="#elapsed-form">날짜·시간 차이 계산</a>에서 확인합니다.</li>
                     <li>변환된 각 항목 우측의 <b>[복사]</b> 버튼을 누르면 클립보드에 해당 값이 즉시 저장됩니다.</li>
                 </ol>
             </div>
@@ -471,6 +474,21 @@
             </div>
         </div>
 
+        <form class="tool-panel" id="elapsed-form" aria-labelledby="elapsed-title">
+            <h2 class="panel-title" id="elapsed-title">날짜·시간 차이 계산</h2>
+            <p class="intro-desc">두 입력을 같은 고정 시간대의 시각으로 계산합니다. 서로 다른 시간대의 로그는 먼저 같은 기준으로 맞추세요.</p>
+            <div class="form-row">
+                <label for="elapsed-start">시작 시각</label>
+                <input type="datetime-local" id="elapsed-start" class="input-text" step="1" required>
+            </div>
+            <div class="form-row">
+                <label for="elapsed-end">종료 시각</label>
+                <input type="datetime-local" id="elapsed-end" class="input-text" step="1" required>
+            </div>
+            <button type="submit" class="btn-action">시간 차이 계산</button>
+            <p id="elapsed-result" role="status" aria-atomic="true"></p>
+        </form>
+
         <!-- [애드센스 승인용 고유 텍스트 & 실무 원리 가이드 영역] -->
         <article class="seo-article-box">
             <h2>Unix 타임스탬프의 아키텍처와 글로벌 시간 동기화 원리</h2>
@@ -489,7 +507,7 @@
             <h3>3. 자주 묻는 질문 (FAQ)</h3>
             <div class="faq-item">
                 <div class="faq-q">Q. 변환 과정에서 시간 정보가 외부 서버로 전송되나요?</div>
-                <div class="faq-a">A. 전혀 전송되지 않습니다. DevWorKit 타임스탬프 변환기는 100% 브라우저 내장 자바스크립트 Date 엔진으로 연산됩니다. 어떠한 시간 데이터나 IP 정보도 외부 서버로 전송되지 않으므로 사내 보안 로그도 안심하고 검증할 수 있습니다.</div>
+                <div class="faq-a">A. 입력한 시간 값은 브라우저에서 계산합니다. 페이지나 광고를 불러올 때 생기는 연결 정보의 범위는 <a href="/privacy/">개인정보처리방침</a>에서 확인할 수 있습니다.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-q">Q. 10자리인지 13자리인지 모를 때는 어떻게 입력해야 하나요?</div>
@@ -579,6 +597,7 @@
         };
     </script>
     <div id="dwk-footer"></div>
+    <script src="./elapsed.js"></script>
     <script src="../nav.js"></script>
 </body>
 

@@ -146,6 +146,16 @@ const server=http.createServer(async(req,res)=>{
    await page.locator('#source').fill('0200.0000.0001');
    await page.getByRole('button',{name:'주소 변환',exact:true}).click();
    assert.match(await page.locator('#output').inputValue(),/02:00:00:00:00:01/);
+   await go('/time/');
+   await page.locator('#elapsed-start').fill('2026-12-05T23:55');
+   await page.locator('#elapsed-end').fill('2026-12-06T00:10:20');
+   await page.getByRole('button',{name:'시간 차이 계산'}).click();
+   assert.match(await page.locator('#elapsed-result').innerText(),/15분 20초/);
+   await page.locator('#elapsed-end').fill('2026-12-05T23:54');
+   assert.equal(await page.locator('#elapsed-result').innerText(),'');
+   await page.getByRole('button',{name:'시간 차이 계산'}).click();
+   assert.match(await page.locator('#elapsed-result').innerText(),/빠름.*1분 0초/);
+   assert(await page.locator('#elapsed-form').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'elapsed form overflow');
    await go('/rename-preview/');
    await page.locator('#source').fill('REPORT.txt\nreport.txt');
    await page.getByRole('button',{name:'변경 미리보기',exact:true}).click();
