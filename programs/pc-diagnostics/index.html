@@ -41,7 +41,7 @@
 </header>
 <section class="ws-section" aria-labelledby="features">
   <h2 id="features">구현된 기능</h2>
-  <ul class="ws-feature-list"><li><strong>읽기 전용 검사</strong><p>CPU·RAM 표본, 프로세스, 디스크, 최근 이벤트를 수집합니다.</p></li>
+  <ul class="ws-feature-list"><li><strong>읽기 전용 검사</strong><p>CPU·RAM 표본, 프로세스, 디스크, 최근 이벤트를 수집합니다. 네트워크 어댑터, 로컬 주소, 게이트웨이와 DNS 설정도 외부 접속 없이 확인합니다.</p></li>
 <li><strong>우선 확인 사항</strong><p>주의와 미확인을 구분하고 근거·권장 조치 및 TXT·JSON 보고서를 제공합니다.</p></li>
 <li><strong>별도 유지보수 창</strong><p>실행 대상과 관리자 권한, 시스템 변경 여부를 확인한 후 개별 작업을 선택합니다.</p></li></ul>
 </section>
@@ -55,13 +55,13 @@
   </section>
   <section class="ws-card" aria-labelledby="validation">
     <h2 id="validation">개발 및 검증 상태</h2>
-    <p>0.3.1의 빠른·정밀 검사 및 보고서 저장은 실기기에서 확인했습니다. 0.4.0-dev의 Linux 회귀 검사 39개와 Windows x64 교차 빌드를 통과했습니다. 최신 화면, Windows 공급자 정확도와 유지보수 권한 동작은 실기기 검증 대기입니다.</p>
+    <p>0.3.1의 빠른·정밀 검사 및 보고서 저장은 실기기에서 확인했습니다. 0.4.0-dev의 Linux 회귀 검사 44개와 Windows x64 교차 빌드를 통과했습니다. 최신 화면, Windows 공급자 정확도와 유지보수 권한 동작은 실기기 검증 대기입니다.</p>
     <dl class="ws-spec"><dt>대상 환경</dt><dd>Windows 11 x64</dd><dt>공개 다운로드</dt><dd>제공 전</dd></dl>
   </section>
 </div>
 <section class="ws-note" aria-labelledby="changes">
   <h2 id="changes">제품 변경 이력</h2>
-  <p>0.4.0-dev에서 CPU·RAM 표본 그래프, 상태별 바로가기, 별도 유지보수와 공통 테마를 추가했습니다. CPU 표본 해석과 디스크·가상 메모리 수치의 검증도 보강했습니다.</p>
+  <p>0.4.0-dev에서 CPU·RAM 표본 그래프, 상태별 바로가기, 별도 유지보수와 공통 테마를 추가했습니다. CPU 표본 해석과 디스크·가상 메모리 수치 검증을 보강했습니다. 네트워크 공급자를 읽을 수 없으면 미확인으로 표시하며 인터넷 연결 여부는 별도로 확인해야 합니다.</p>
   <a href="/changelog/">사이트 전체 변경 이력</a>
 </section>
 </main>
