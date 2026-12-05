@@ -121,32 +121,45 @@
         document.head.appendChild(adScript);
     }
 
-    // 17개 전체 도구 데이터베이스
+    // 웹 도구 검색 및 메뉴 목록
     const NAV_BASE = ''; // Same-origin links also work in local and staging previews.
     const TOOLS_DATA = [
-        { name: '문자열 추출기', tag: 'STRGET', url: `${NAV_BASE}/strget/`, keywords: '정규식 이메일 전화번호 regex extract' },
-        { name: '글자수 & 바이트 계산기', tag: 'COUNTER', url: `${NAV_BASE}/counter/`, keywords: 'byte length 한글 euckr utf8' },
-        { name: '텍스트 & 코드 비교기', tag: 'STRCMP', url: `${NAV_BASE}/strcmp/`, keywords: 'diff 문자열 차이점 비교 대조 code compare' },
-        { name: '마크다운 실시간 에디터', tag: 'MARKDOWN', url: `${NAV_BASE}/markdown/`, keywords: 'latex mermaid katex checklist editor' },
-        { name: '폴더 구조 엑셀 변환기', tag: 'FSEE', url: `${NAV_BASE}/fsee/`, keywords: 'tree folder directory zip excel 스프레드시트' },
-        { name: 'Base64 & URL 변환기', tag: 'CODER', url: `${NAV_BASE}/coder/`, keywords: '인코딩 디코딩 encoding decoding uri html entity' },
-        { name: '코드 뷰티파이어 & 뷰어', tag: 'BEAUTIFY', url: `${NAV_BASE}/beautify/`, keywords: 'html css javascript js powershell ps1 파워쉘 formatter 정렬 압축' },
-        { name: 'JSON 포맷터 & 검사기', tag: 'JSON', url: `${NAV_BASE}/json/`, keywords: 'formatter validator json format parse 구문오류' },
-        { name: '타임스탬프 변환기', tag: 'TIME', url: `${NAV_BASE}/time/`, keywords: 'unix timestamp epoch kst utc 시간 날짜 date' },
-        { name: 'UUID & 해시 생성기', tag: 'HASH', url: `${NAV_BASE}/hash/`, keywords: 'sha256 sha512 md5 암호화 식별자 unique id' },
-        { name: 'QR 코드 생성기', tag: 'QR', url: `${NAV_BASE}/qr/`, keywords: 'qr code 큐알코드 생성기 generator svg png' },
-        { name: '크론탭 주기 생성기', tag: 'CRON', url: `${NAV_BASE}/cron/`, keywords: 'crontab linux 스케줄러 expression 정기작업' },
-        { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${NAV_BASE}/color/`, keywords: 'contrast wcag 명도대비 대비비 palette 색상표' },
-        {name:"SHA-256 목록 비교",tag:"SHA-256",url:"/checksum-compare/",keywords:"체크섬 무결성 목록 비교 sha256sum 백업 복사"},
-        {name:"CSV·TSV 변환",tag:"TABLE-CONVERT",url:"/table-convert/",keywords:"CSV TSV 표 변환 스프레드시트 탭 comma delimited"},
-        {name:"IPv4 서브넷 계산기",tag:"SUBNET",url:"/subnet/",keywords:"IPv4 CIDR subnet 네트워크 IP 서브넷 마스크 호스트"},
-        {name:"백업 시간·여유 공간 계산기",tag:"BACKUP-ESTIMATE",url:"/backup-estimate/",keywords:"백업 시간 저장 공간 전송 용량 GB GiB Mbps"},
-        {name:"목록 정리",tag:"LIST-CLEANUP",url:"/list-cleanup/",keywords:"목록 정리 중복 제거 빈 줄 정렬 trim deduplicate"},
-        {name:"MAC 주소 변환",tag:"MAC-ADDRESS",url:"/mac-address/",keywords:"MAC 주소 하드웨어 주소 변환 이더넷 network address"},
-        {name:"Windows 파일명 변경 미리보기",tag:"RENAME-PREVIEW",url:"/rename-preview/",keywords:"파일명 변경 미리보기 중복 예약어 rename windows collision"},
-        {name:"로그 수준 요약",tag:"LOG-REVIEW",url:"/log-review/",keywords:"로그 분석 log error warn debug trace fatal 정보 오류 장애"},
-        {name:"Windows 오류 코드 읽기",tag:"WINDOWS-ERROR",url:"/windows-error/",keywords:"Windows 오류 코드 Win32 HRESULT hex 0x80070005 access denied"},
+        { name: '문자열 추출기', tag: 'STRGET', url: `${NAV_BASE}/strget/`, category: 'text', keywords: '정규식 이메일 전화번호 regex extract' },
+        { name: '글자수 & 바이트 계산기', tag: 'COUNTER', url: `${NAV_BASE}/counter/`, category: 'text', keywords: 'byte length 한글 euckr utf8' },
+        { name: '텍스트 & 코드 비교기', tag: 'STRCMP', url: `${NAV_BASE}/strcmp/`, category: 'text', keywords: 'diff 문자열 차이점 비교 대조 code compare' },
+        { name: '마크다운 실시간 에디터', tag: 'MARKDOWN', url: `${NAV_BASE}/markdown/`, category: 'text', keywords: 'latex mermaid katex checklist editor' },
+        { name: '폴더 구조 엑셀 변환기', tag: 'FSEE', url: `${NAV_BASE}/fsee/`, category: 'data', keywords: 'tree folder directory zip excel 스프레드시트' },
+        { name: 'Base64 & URL 변환기', tag: 'CODER', url: `${NAV_BASE}/coder/`, category: 'data', keywords: '인코딩 디코딩 encoding decoding uri html entity' },
+        { name: '코드 뷰티파이어 & 뷰어', tag: 'BEAUTIFY', url: `${NAV_BASE}/beautify/`, category: 'data', keywords: 'html css javascript js powershell ps1 파워쉘 formatter 정렬 압축' },
+        { name: 'JSON 포맷터 & 검사기', tag: 'JSON', url: `${NAV_BASE}/json/`, category: 'data', keywords: 'formatter validator json format parse 구문오류' },
+        { name: '타임스탬프 변환기', tag: 'TIME', url: `${NAV_BASE}/time/`, category: 'util', keywords: 'unix timestamp epoch kst utc 시간 날짜 date' },
+        { name: 'UUID & 해시 생성기', tag: 'HASH', url: `${NAV_BASE}/hash/`, category: 'util', keywords: 'sha256 sha512 md5 암호화 식별자 unique id' },
+        { name: 'QR 코드 생성기', tag: 'QR', url: `${NAV_BASE}/qr/`, category: 'util', keywords: 'qr code 큐알코드 생성기 generator svg png' },
+        { name: '크론탭 주기 생성기', tag: 'CRON', url: `${NAV_BASE}/cron/`, category: 'util', keywords: 'crontab linux 스케줄러 expression 정기작업' },
+        { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${NAV_BASE}/color/`, category: 'util', keywords: 'contrast wcag 명도대비 대비비 palette 색상표' },
+        {name:"SHA-256 목록 비교",tag:"CHECKSUM-COMPARE",url:"/checksum-compare/", category: 'util',keywords:"SHA-256 체크섬 무결성 목록 비교 sha256sum 백업 복사"},
+        {name:"CSV·TSV 변환",tag:"TABLE-CONVERT",url:"/table-convert/", category: 'data',keywords:"CSV TSV 표 변환 스프레드시트 탭 comma delimited"},
+        {name:"IPv4 서브넷 계산기",tag:"SUBNET",url:"/subnet/", category: 'util',keywords:"IPv4 CIDR subnet 네트워크 IP 서브넷 마스크 호스트"},
+        {name:"백업 시간·여유 공간 계산기",tag:"BACKUP-ESTIMATE",url:"/backup-estimate/", category: 'util',keywords:"백업 시간 저장 공간 전송 용량 GB GiB Mbps"},
+        {name:"목록 정리",tag:"LIST-CLEANUP",url:"/list-cleanup/", category: 'text',keywords:"목록 정리 중복 제거 빈 줄 정렬 trim deduplicate"},
+        {name:"MAC 주소 변환",tag:"MAC-ADDRESS",url:"/mac-address/", category: 'util',keywords:"MAC 주소 하드웨어 주소 변환 이더넷 network address"},
+        {name:"Windows 파일명 변경 미리보기",tag:"RENAME-PREVIEW",url:"/rename-preview/", category: 'util',keywords:"파일명 변경 미리보기 중복 예약어 rename windows collision"},
+        {name:"로그 수준 요약",tag:"LOG-REVIEW",url:"/log-review/", category: 'data',keywords:"로그 분석 log error warn debug trace fatal 정보 오류 장애"},
+        {name:"Windows 오류 코드 읽기",tag:"WINDOWS-ERROR",url:"/windows-error/", category: 'util',keywords:"Windows 오류 코드 Win32 HRESULT hex 0x80070005 access denied"},
     ];
+
+    const toolCategories = [
+        { id: 'text', label: '텍스트 / 문서' },
+        { id: 'data', label: '개발 / 데이터' },
+        { id: 'util', label: '시스템 / 유틸리티' }
+    ];
+    const toolMenu = toolCategories.map(({id, label}) => {
+        const links = TOOLS_DATA.filter(tool => tool.category === id)
+            .map(tool => `<a href="${tool.url}">${tool.name} (${tool.tag})</a>`)
+            .join('');
+        return `<div class="nav-group-title">${label}</div>${links}`;
+    }).join('');
+    const badgeCategories = new Map(TOOLS_DATA.map(tool => [tool.tag, tool.category]));
 
     const navHTML = `
     <header class="dwk-global-nav">
@@ -160,20 +173,8 @@
                 <div class="nav-dropdown" id="dropdown-tools">
                     <button class="nav-dropbtn" aria-expanded="false" aria-controls="dropdown-tools-menu" onclick="toggleMobileNav(event, 'dropdown-tools')">웹 도구 ▾</button>
                     <div class="nav-dropdown-content nav-tools-menu" id="dropdown-tools-menu">
-                        <a href="/tools/">웹 도구 전체 보기 (17개)</a>
-                        <div class="nav-group-title">텍스트 / 문서</div><a href="${NAV_BASE}/strget/">문자열 추출기 (STRGET)</a>
-                        <a href="${NAV_BASE}/counter/">글자수 & 바이트 계산기 (COUNTER)</a>
-                        <a href="${NAV_BASE}/strcmp/">텍스트 & 코드 비교기 (STRCMP)</a>
-                        <a href="${NAV_BASE}/markdown/">마크다운 실시간 에디터 (MARKDOWN)</a>
-                        <div class="nav-group-title">개발 / 데이터</div><a href="${NAV_BASE}/fsee/">폴더 구조 엑셀 변환기 (FSEE)</a>
-                        <a href="${NAV_BASE}/coder/">Base64 & URL 변환기 (CODER)</a>
-                        <a href="${NAV_BASE}/beautify/">코드 뷰티파이어 & 뷰어 (BEAUTIFY)</a>
-                        <a href="${NAV_BASE}/json/">JSON 포맷터 & 검사기 (JSON)</a>
-                        <div class="nav-group-title">시스템 / 디자인</div><a href="${NAV_BASE}/time/">타임스탬프 변환기 (TIME)</a>
-                        <a href="${NAV_BASE}/hash/">UUID & 해시 생성기 (HASH)</a>
-                        <a href="${NAV_BASE}/qr/">QR 코드 생성기 (QR)</a>
-                        <a href="${NAV_BASE}/cron/">크론탭 주기 생성기 (CRON)</a>
-                        <a href="${NAV_BASE}/color/">웹 색상 스튜디오 (COLOR)</a>
+                        <a href="/tools/">웹 도구 전체 보기 (${TOOLS_DATA.length}개)</a>
+                        ${toolMenu}
                     </div>
                 </div>
                 <div class="nav-dropdown" id="dropdown-workspace">
@@ -259,12 +260,8 @@
 
     // 메인 허브 및 가이드 페이지 뱃지 색상 동기화
     function applyBadgeColors() {
-        const textTools = ['STRGET', 'COUNTER', 'STRCMP', 'MARKDOWN'];
-        const dataTools = ['FSEE', 'CODER', 'BEAUTIFY', 'JSON'];
-        const utilTools = ['TIME', 'HASH', 'QR', 'CRON', 'COLOR'];
-
         document.querySelectorAll('.card-badge, .logo-badge, .tool-badge, .badge').forEach(badge => {
-            const text = badge.innerText.trim().toUpperCase();
+            const category = badgeCategories.get(badge.textContent.trim().toUpperCase());
 
             badge.style.borderRadius = '4px';
             badge.style.fontWeight = '800';
@@ -272,15 +269,15 @@
             badge.style.fontSize = '11.5px';
             badge.style.letterSpacing = '-0.2px';
 
-            if (textTools.includes(text)) {
+            if (category === 'text') {
                 badge.style.backgroundColor = '#e0f2fe';
                 badge.style.color = '#0369a1';
                 badge.style.border = '1px solid #bae6fd';
-            } else if (dataTools.includes(text)) {
+            } else if (category === 'data') {
                 badge.style.backgroundColor = '#ede9fe';
                 badge.style.color = '#6d28d9';
                 badge.style.border = '1px solid #ddd6fe';
-            } else if (utilTools.includes(text)) {
+            } else if (category === 'util') {
                 badge.style.backgroundColor = '#ccfbf1';
                 badge.style.color = '#0f766e';
                 badge.style.border = '1px solid #99f6e4';

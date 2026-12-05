@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Win32와 HRESULT 오류 코드를 구분해 읽기 | DevWorKit</title>
+<meta name="description" content="로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/guide/windows-error-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Win32와 HRESULT 오류 코드를 구분해 읽기 | DevWorKit">
+<meta property="og:description" content="로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다.">
+<meta property="og:url" content="https://developerworkkit.github.io/guide/windows-error-guide.html">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Win32와 HRESULT 오류 코드를 구분해 읽기 | DevWorKit">
+<meta name="twitter:description" content="로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main ws-article">
+<header class="ws-intro">
+<span class="card-badge badge-cat-util tool-identifier">WINDOWS-ERROR</span>
+<h1>Win32와 HRESULT 오류 코드를 구분해 읽기</h1>
+<p>로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다.</p>
+</header>
+<article class="ws-card tool-guide">
+<h2>사용 순서</h2>
+<p>입력 예시 · HRESULT</p>
+<pre><code>0x80070005</code></pre>
+<ol>
+<li>로그에서 원래 숫자 표기와 함께 어떤 API나 앱이 남겼는지 확인합니다. 16진수는 <code>0x</code>를 붙여 입력합니다.</li>
+<li>예시는 HRESULT를 선택한 뒤 코드 확인을 누릅니다. 실패 여부, Facility 7, 대응 Win32 코드 5와 <code>ERROR_ACCESS_DENIED</code>가 표시됩니다.</li>
+<li>대표 코드 안내를 참고해 당시 사용 계정과 대상 파일·폴더의 접근 권한, 조직 정책을 확인합니다.</li>
+</ol>
+<h2>결과를 적용하기 전에</h2>
+<ul>
+<li>HRESULT의 부호 있는 표현으로 <code>-2147024891</code>을 입력해도 같은 값으로 해석됩니다.</li>
+<li>도구의 조회 목록에 없는 코드는 앱의 작업 로그와 Microsoft 공식 문서에서 맥락을 확인하세요. 오류 코드 하나로 장애 원인을 확정할 수는 없습니다.</li>
+</ul>
+<nav class="tool-guide-actions" aria-label="도구와 가이드 이동">
+<a class="tool-guide-link" href="/windows-error/">도구 열기 <span aria-hidden="true">→</span></a>
+<a href="/guide/">가이드 목록</a>
+</nav>
+</article>
+</main>
+<script src="/nav.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
 <main id="main-content" class="ws-main ws-article">
-<header class="ws-intro"><h1>복사 전후 백업 검증</h1><p>원본과 복사본을 같은 기준으로 조사하고 SHA-256 목록을 대조합니다.</p></header>
+<header class="ws-intro"><span class="card-badge badge-cat-util tool-identifier">CHECKSUM-COMPARE</span><h1>복사 전후 백업 검증</h1><p>원본과 복사본을 같은 기준으로 조사하고 SHA-256 목록을 대조합니다.</p></header>
 <article class="ws-card">
 <h2>두 목록 만들기</h2>
 <ol>
@@ -39,9 +39,15 @@
   }</pre>
 <h2>목록 파일 열기</h2>
 <p>PowerShell의 출력을 UTF-8 텍스트로 저장하면 SHA-256 비교기의 기준·비교 파일 선택으로 열 수 있습니다. Windows PowerShell 5.1에서 원본 목록을 저장할 때는 <code>| Out-File -Encoding utf8 -Width 32768 -NoClobber -LiteralPath '..\checksums-original.txt'</code>를 예제 끝에 붙입니다. 복사본에서는 다른 이름을 사용하세요. 두 목록을 검사 대상 폴더 밖에 저장하면 기존 목록이 다음 비교에 포함되는 일을 피할 수 있습니다.</p>
+<h2>합성 예제로 비교하기</h2>
+<p>도구의 <strong>합성 예시</strong>를 누르고 목록을 비교하세요. 기본 예시는 같은 경로·해시 1개, 비교 목록에서 누락된 경로 1개, 새로 추가된 경로 1개를 보여줍니다. 같은 경로의 해시 한 글자를 바꿔 다시 비교하면 변경 항목도 확인할 수 있습니다.</p>
 <h2>차이 해석</h2>
 <p><a href="/checksum-compare/">SHA-256 목록 비교</a>에서 기준과 복사본을 비교합니다. 변경은 같은 경로의 해시 차이, 누락은 기준에만 있는 경로, 추가는 복사본에만 있는 경로입니다. 파일을 이동하거나 이름을 바꾸면 누락과 추가로 표시됩니다.</p>
 <p>SHA-256 비교는 목록에 포함된 파일 내용을 다룹니다. 빈 폴더, ACL, 대체 데이터 스트림, 백업 출처와 복원 가능 여부는 별도로 검증하세요.</p>
+<nav class="tool-guide-actions" aria-label="도구와 가이드 이동">
+<a class="tool-guide-link" href="/checksum-compare/">도구 열기 <span aria-hidden="true">→</span></a>
+<a href="/guide/">가이드 목록</a>
+</nav>
 </article></main>
 <script src="/nav.js"></script>
 </body>

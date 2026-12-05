@@ -24,7 +24,9 @@
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
 <main id="main-content" class="ws-main ws-article">
-<header class="ws-intro"><h1>목록 정리</h1><p>목록에서 빈 줄과 중복을 제거하고 공백 정리와 정렬을 선택할 수 있습니다.</p></header>
+<header class="ws-intro">
+<span class="card-badge badge-cat-text tool-identifier">LIST-CLEANUP</span>
+<h1>목록 정리</h1><p>목록에서 빈 줄과 중복을 제거하고 공백 정리와 정렬을 선택할 수 있습니다.</p></header>
 <form class="ws-card calculator" id="text-utility" data-tool="cleanup">
 <label for="source">한 줄에 항목 하나</label><textarea id="source" rows="8" maxlength="250000" spellcheck="false" placeholder="PC-001"></textarea>
 <fieldset><legend>정리 방식</legend>
@@ -38,6 +40,12 @@
 <label for="output">정리된 목록</label><textarea id="output" rows="8" readonly spellcheck="false"></textarea>
 <p>중복은 대소문자를 구분합니다. 정렬을 선택하지 않으면 입력 순서가 유지됩니다.</p>
 </form>
+<section class="ws-card tool-help" aria-labelledby="tool-help-title">
+<h2 id="tool-help-title">목록 정리 사용법</h2>
+<p>한 줄에 하나씩 적은 장비명이나 항목에서 앞뒤 공백, 빈 줄, 완전히 같은 행을 원하는 방식으로 정리합니다.</p>
+<p>중복 비교는 대소문자를 구분합니다. 정렬을 끄면 남은 항목의 기존 순서가 유지됩니다.</p>
+<div class="tool-guide-actions"><a class="tool-guide-link" href="/guide/list-cleanup-guide.html">실무 가이드 바로가기 <span aria-hidden="true">→</span></a></div>
+</section>
 <p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
 </main>
 <script src="/nav.js"></script>

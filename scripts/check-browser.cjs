@@ -45,6 +45,8 @@ const server=http.createServer(async(req,res)=>{
    }
    await page.locator('#dropdown-tools button').click();
    assert.equal(await page.locator('#dropdown-tools-menu').isVisible(),true);
+   assert.equal(await page.locator('#dropdown-tools-menu a').count(),23);
+   assert.match(await page.locator('#dropdown-tools-menu a[href="/mac-address/"]').innerText(),/MAC-ADDRESS/);
    assert.equal(await page.locator('#dropdown-tools button').getAttribute('aria-expanded'),'true');
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#dropdown-tools-menu').isVisible(),false);
@@ -160,6 +162,24 @@ const server=http.createServer(async(req,res)=>{
    await go('/guide/windows-work-preflight.html');
    assert.equal(await page.locator('main h1').count(),1);
    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'guide overflow');
+   const guideRoutes = ['checksum-compare','table-convert','subnet','backup-estimate','list-cleanup',
+    'mac-address','rename-preview','log-review','windows-error'];
+   await go('/guide/');
+   await page.locator('#tool-search').fill('ＭＡＣ－ＡＤＤＲＥＳＳ');
+   assert.equal(await page.locator('main .tool-link:visible').count(),1);
+   assert.equal(await page.locator('main .tool-link:visible').getAttribute('href'),'mac-address-guide.html');
+   for(const route of guideRoutes){
+    const guide = route==='checksum-compare' ? 'backup-checksums.html' : route+'-guide.html';
+    await go('/'+route+'/');
+    const help = page.locator('.tool-help');
+    assert.equal(await page.locator('main header .tool-identifier').innerText(),route.toUpperCase());
+    assert(await help.locator('h2').isVisible(),route+' explanation');
+    await help.locator('.tool-guide-link').click();
+    assert.equal(new URL(page.url()).pathname,'/guide/'+guide);
+    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),route+' guide overflow');
+    await page.locator('main .tool-guide-link').click();
+    assert.equal(new URL(page.url()).pathname,'/'+route+'/');
+   }
    assert.deepEqual(errors,[],'Page errors');
    assert.deepEqual(outside,[],'New pages should not load remote resources in local preview');
    console.log('PASS integrated workspace, filters, navigation, theme, routes, preview isolation at '+width+'px');

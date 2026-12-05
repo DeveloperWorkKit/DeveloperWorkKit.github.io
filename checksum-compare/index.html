@@ -24,6 +24,8 @@
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
 <main id="main-content" class="ws-main ws-article">
 <header class="ws-intro">
+<span class="card-badge badge-cat-util tool-identifier">CHECKSUM-COMPARE</span>
+
 <h1>SHA-256 목록 비교</h1>
 <p>복사 전후 두 목록을 경로별로 대조합니다. 목록은 이 브라우저에서 처리합니다.</p>
 </header>
@@ -52,6 +54,12 @@
 <h3>내용 변경</h3><pre id="changed"></pre>
 <h3>비교 목록에서 누락</h3><pre id="missing"></pre>
 <h3>비교 목록에 추가</h3><pre id="added"></pre>
+</section>
+<section class="ws-card tool-help" aria-labelledby="tool-help-title">
+<h2 id="tool-help-title">SHA-256 목록 비교 사용법</h2>
+<p>백업이나 복사 작업을 마친 뒤 기준 목록과 복사본 목록의 경로와 SHA-256을 대조합니다.</p>
+<p>같은 경로에서 해시가 다르면 변경, 한쪽 목록에만 있으면 누락 또는 추가로 표시됩니다. 두 목록에서 경로의 대소문자와 구분자를 맞추세요.</p>
+<div class="tool-guide-actions"><a class="tool-guide-link" href="/guide/backup-checksums.html">실무 가이드 바로가기 <span aria-hidden="true">→</span></a></div>
 </section>
 <p><a href="/guide/backup-checksums.html">백업 파일의 비교 목록 준비하기</a></p>
 </main>

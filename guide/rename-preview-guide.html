@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko" class="workspace-site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 파일명을 일괄 변경하기 전에 충돌 확인하기 | DevWorKit</title>
+<meta name="description" content="확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다.">
+
+
+<link rel="canonical" href="https://developerworkkit.github.io/guide/rename-preview-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Windows 파일명을 일괄 변경하기 전에 충돌 확인하기 | DevWorKit">
+<meta property="og:description" content="확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다.">
+<meta property="og:url" content="https://developerworkkit.github.io/guide/rename-preview-guide.html">
+<meta property="og:image" content="https://developerworkkit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Windows 파일명을 일괄 변경하기 전에 충돌 확인하기 | DevWorKit">
+<meta name="twitter:description" content="확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다.">
+<meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="ws-main ws-article">
+<header class="ws-intro">
+<span class="card-badge badge-cat-util tool-identifier">RENAME-PREVIEW</span>
+<h1>Windows 파일명을 일괄 변경하기 전에 충돌 확인하기</h1>
+<p>확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다.</p>
+</header>
+<article class="ws-card tool-guide">
+<h2>사용 순서</h2>
+<p>입력 예시 · 같은 이름을 만들 수 있는 파일</p>
+<pre><code>report-draft.txt
+report.txt</code></pre>
+<ol>
+<li>한 줄에 파일 이름 하나를 넣고, 찾을 문자열에 <code>-draft</code>를 입력한 뒤 바꿀 문자열을 비웁니다.</li>
+<li>미리보기를 실행하면 <code>report-draft.txt</code>의 변경 결과가 기존 <code>report.txt</code>와 충돌합니다. 대상 파일 이름을 먼저 조정합니다.</li>
+<li>확장자는 마지막 점을 기준으로 유지됩니다. <code>archive.tar.gz</code>의 접미사를 수정하면 <code>.gz</code> 앞의 이름에 적용됩니다.</li>
+</ol>
+<h2>결과를 적용하기 전에</h2>
+<ul>
+<li>Windows의 예약 이름(<code>CON</code>, <code>NUL</code> 등), 금지 문자, 끝의 공백이나 점을 확인합니다.</li>
+<li>입력 목록 밖의 파일과 전체 경로 길이, 파일 시스템의 대소문자 처리 방식은 실제 폴더에서 추가로 확인하세요.</li>
+</ul>
+<nav class="tool-guide-actions" aria-label="도구와 가이드 이동">
+<a class="tool-guide-link" href="/rename-preview/">도구 열기 <span aria-hidden="true">→</span></a>
+<a href="/guide/">가이드 목록</a>
+</nav>
+</article>
+</main>
+<script src="/nav.js"></script>
+</body>
+</html>

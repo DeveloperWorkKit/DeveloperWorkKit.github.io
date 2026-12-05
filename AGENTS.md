@@ -9,6 +9,7 @@ DevWorKit의 무료 IT 실무 생산성 웹사이트. GitHub Pages 정적 HTML/C
 ## 호환성과 디자인
 - 기존 도구 13개 URL 및 기능 유지: /strget/, /counter/, /strcmp/, /markdown/, /fsee/, /coder/, /beautify/, /json/, /time/, /hash/, /qr/, /cron/, /color/. 기존 13개 guide 경로 유지.
 - 통합 구조: /tools/, /programs/, /programs/pc-diagnostics/, /programs/pc-migration/, /programs/image-builder/, /programs/windows-toolkit/, /automation/, /changelog/, /guide/, /about/, /privacy/. 새 /guide/pc-memory-guide.html 유지.
+- 운영 도구 22개는 화면과 탐색 메뉴에서 각 식별자를 사용한다. 도구 아래 사용법과 개별 가이드 링크, 가이드의 도구 복귀 링크를 함께 관리한다.
 - 웹 도구 접근을 우선한다. 메뉴, 검색·분류, 키보드/포커스, 모바일 레이아웃, 다크모드의 동작을 보존한다. 신규 페이지 workspace.css/js와 공통 nav.css/js를 확인하고 기존 도구 CSS에 영향을 최소화한다.
 - 기능에 맞는 실제 화면과 유용한 기술 문서를 제공한다. 예시 데이터·화면은 실제 결과와 구분하며 출시되지 않은 제품의 허위 다운로드·후기·검증을 만들지 않는다.
 - Google 검증 HTML, Naver 확인 메타, ads.txt, AdSense 설정을 보존한다. 미출시 상세 페이지 noindex와 로컬 개발 환경에서 광고 로딩 제한 유지. canonical/description/OG/sitemap 및 내부 경로를 일관되게 관리한다. 검색 색인/광고 승인 보장 금지.

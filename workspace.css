@@ -131,3 +131,11 @@ a.ws-card:hover,.tool-link:hover{border-color:var(--ws-accent);box-shadow:0 4px 
 .utility-log{max-height:24rem;overflow:auto;padding-inline-start:24px}
 .utility-log li{padding:8px 0;border-block-end:1px solid var(--ws-border);overflow-wrap:anywhere}
 .utility-log code{white-space:pre-wrap}
+
+.tool-identifier{display:inline-block;padding:3px 8px;border:1px solid var(--ws-border);border-radius:6px;background:var(--ws-soft);color:var(--ws-accent);font:700 .8rem/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.tool-help{margin-top:22px}
+.tool-guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.tool-guide-link{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--ws-accent);border-radius:8px;background:var(--ws-soft);color:var(--ws-accent);font-weight:700;text-decoration:none}
+.tool-guide-link:hover{text-decoration:underline}
+.tool-guide-link:focus-visible{outline:2px solid var(--ws-accent);outline-offset:3px}
+.tool-guide pre code{background:transparent;padding:0}

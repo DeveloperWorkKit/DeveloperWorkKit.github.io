@@ -24,7 +24,9 @@
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
 <main id="main-content" class="ws-main ws-article">
-<header class="ws-intro"><h1>로그 수준 요약</h1><p>일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.</p></header>
+<header class="ws-intro">
+<span class="card-badge badge-cat-data tool-identifier">LOG-REVIEW</span>
+<h1>로그 수준 요약</h1><p>일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.</p></header>
 <form class="ws-card calculator" id="text-utility" data-tool="logs">
 <label for="source">텍스트 로그</label><textarea id="source" rows="8" maxlength="250000" spellcheck="false" placeholder="2026-12-01T09:10:00Z [WARN] Demo warning"></textarea>
 <label for="level">결과에 표시할 수준</label><select id="level"><option value="all">전체</option><option>ERROR</option><option>WARN</option><option>FATAL</option><option>INFO</option><option>DEBUG</option><option>TRACE</option><option value="UNKNOWN">미분류</option></select>
@@ -33,6 +35,12 @@
 <ul id="results" class="utility-log" aria-label="일치한 로그 줄" hidden></ul>
 <p>줄 앞이나 ISO 시각 뒤에 있는 수준만 분류합니다. 스택 추적과 다른 로그 형식은 미분류로 남습니다. 선택 결과는 처음 200줄까지 표시합니다.</p>
 </form>
+<section class="ws-card tool-help" aria-labelledby="tool-help-title">
+<h2 id="tool-help-title">로그 수준 요약 사용법</h2>
+<p>일반 텍스트 로그를 ERROR, WARN, INFO 등 수준별로 세고, 고른 수준에 해당하는 줄의 원문을 확인합니다.</p>
+<p>줄 시작 또는 날짜·시각 뒤의 수준 표기를 읽습니다. 여러 줄짜리 오류의 후속 줄은 미분류로 보일 수 있으므로 원본 로그의 앞뒤를 확인하세요.</p>
+<div class="tool-guide-actions"><a class="tool-guide-link" href="/guide/log-review-guide.html">실무 가이드 바로가기 <span aria-hidden="true">→</span></a></div>
+</section>
 <p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
 </main>
 <script src="/nav.js"></script>

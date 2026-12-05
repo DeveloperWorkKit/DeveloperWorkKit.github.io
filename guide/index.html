@@ -283,13 +283,13 @@
         <div class="control-section">
             <div class="search-box-wrapper">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="tool-search" class="search-input" placeholder="필요한 가이드를 검색하세요 (예: JSON, Base64, 정규식, 글자수...)" oninput="filterTools()">
+                <input type="search" id="tool-search" class="search-input" aria-label="가이드 검색" placeholder="필요한 가이드를 검색하세요 (예: JSON, Base64, 정규식, 글자수...)" oninput="filterTools()">
             </div>
             <div class="filter-chip-group">
                 <button class="filter-chip active" onclick="setCategory('all', this)">전체보기</button>
                 <button class="filter-chip" onclick="setCategory('text', this)">텍스트 / 문서</button>
                 <button class="filter-chip" onclick="setCategory('data', this)">개발 / 데이터</button>
-                <button class="filter-chip" onclick="setCategory('util', this)">시스템 / 디자인</button>
+                <button class="filter-chip" onclick="setCategory('util', this)">시스템 / 유틸리티</button>
             </div>
         </div>
     </section>
@@ -400,11 +400,82 @@
                 </div>
             </a>
 
+            <a href="backup-checksums.html" class="tool-link" data-category="util" data-keywords="SHA-256 목록 비교 checksum-compare UTF-8로 저장한 기준 목록과 복사본 목록을 대조하고, 변경·누락·추가를 해석합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">CHECKSUM-COMPARE</span>
+                    <h3>복사 전후 백업 검증</h3>
+                    <p>UTF-8로 저장한 기준 목록과 복사본 목록을 대조하고, 변경·누락·추가를 해석합니다.</p>
+                </div>
+            </a>
+
+            <a href="table-convert-guide.html" class="tool-link" data-category="data" data-keywords="CSV·TSV 변환 table-convert 쉼표가 포함된 셀을 보존하고 스프레드시트 수식 보호 옵션과 오류 표시를 확인합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-data">TABLE-CONVERT</span>
+                    <h3>CSV와 TSV 사이에서 표 데이터 옮기기</h3>
+                    <p>쉼표가 포함된 셀을 보존하고 스프레드시트 수식 보호 옵션과 오류 표시를 확인합니다.</p>
+                </div>
+            </a>
+
+            <a href="subnet-guide.html" class="tool-link" data-category="util" data-keywords="IPv4 서브넷 계산기 subnet CIDR 표기를 입력해 마스크, 네트워크 주소, 호스트 범위를 확인하고 /31과 /32를 구분합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">SUBNET</span>
+                    <h3>IPv4 서브넷과 사용 가능한 주소 범위 읽기</h3>
+                    <p>CIDR 표기를 입력해 마스크, 네트워크 주소, 호스트 범위를 확인하고 /31과 /32를 구분합니다.</p>
+                </div>
+            </a>
+
+            <a href="backup-estimate-guide.html" class="tool-link" data-category="util" data-keywords="백업 시간·여유 공간 계산기 backup-estimate 용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">BACKUP-ESTIMATE</span>
+                    <h3>실측 속도로 백업 시간과 여유 공간 계산하기</h3>
+                    <p>용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다.</p>
+                </div>
+            </a>
+
+            <a href="list-cleanup-guide.html" class="tool-link" data-category="text" data-keywords="목록 정리 list-cleanup 각 정리 옵션이 결과에 미치는 영향을 확인하고 입력·출력 건수를 대조합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-text">LIST-CLEANUP</span>
+                    <h3>장비·업무 목록에서 중복과 빈 줄 정리하기</h3>
+                    <p>각 정리 옵션이 결과에 미치는 영향을 확인하고 입력·출력 건수를 대조합니다.</p>
+                </div>
+            </a>
+
+            <a href="mac-address-guide.html" class="tool-link" data-category="util" data-keywords="MAC 주소 변환 mac-address 48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">MAC-ADDRESS</span>
+                    <h3>MAC 주소 표기를 맞춰 장비 목록 대조하기</h3>
+                    <p>48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다.</p>
+                </div>
+            </a>
+
+            <a href="rename-preview-guide.html" class="tool-link" data-category="util" data-keywords="Windows 파일명 변경 미리보기 rename-preview 확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">RENAME-PREVIEW</span>
+                    <h3>Windows 파일명을 일괄 변경하기 전에 충돌 확인하기</h3>
+                    <p>확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다.</p>
+                </div>
+            </a>
+
+            <a href="log-review-guide.html" class="tool-link" data-category="data" data-keywords="로그 수준 요약 log-review 심각도별로 로그를 좁혀 살펴보고 미분류 줄과 원본 문맥을 확인합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-data">LOG-REVIEW</span>
+                    <h3>텍스트 로그에서 경고와 오류 줄 찾기</h3>
+                    <p>심각도별로 로그를 좁혀 살펴보고 미분류 줄과 원본 문맥을 확인합니다.</p>
+                </div>
+            </a>
+
+            <a href="windows-error-guide.html" class="tool-link" data-category="util" data-keywords="Windows 오류 코드 읽기 windows-error 로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">WINDOWS-ERROR</span>
+                    <h3>Win32와 HRESULT 오류 코드를 구분해 읽기</h3>
+                    <p>로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다.</p>
+                </div>
+            </a>
+
             <a href="pc-memory-guide.html" class="tool-link" data-category="util" data-keywords="Windows 메모리 RAM 가상메모리 페이지 파일 pagefile commit 디스크 진단 PC"><div class="tool-card"><span class="card-badge badge-cat-util">WINDOWS</span><h3>Windows 메모리 부족과 페이지 파일 진단</h3><p>가용 RAM, 시스템 커밋, 디스크 활동을 함께 확인하고 느려지는 원인을 좁히는 방법.</p></div></a>
             <div id="no-result-msg">검색된 가이드가 없습니다. 다른 키워드로 검색해 보세요.</div>
         </div>
-    <section class="ws-note"><h2>복사 전후 백업 검증</h2><p>기준 목록과 복사본의 SHA-256을 대조하여 내용 변경, 누락 및 추가를 확인합니다.</p><a href="/guide/backup-checksums.html">사용 방법 확인 →</a>
-</section><section class="ws-note"><h2>PC 교체 전 파일명·장비 목록·오류 점검</h2><p>목록과 이름 충돌을 확인한 뒤 작업 로그와 Windows 오류 코드를 대조합니다.</p><a href="/guide/windows-work-preflight.html">점검 절차 확인 →</a></section></main>
+    <section class="ws-note"><h2>PC 교체 전 파일명·장비 목록·오류 점검</h2><p>목록과 이름 충돌을 확인한 뒤 작업 로그와 Windows 오류 코드를 대조합니다.</p><a href="/guide/windows-work-preflight.html">점검 절차 확인 →</a></section></main>
 
     <script>
         let currentCategory = 'all';
@@ -417,18 +488,17 @@
         }
 
         function filterTools() {
-            const query = document.getElementById('tool-search').value.trim().toLowerCase();
+            const normalize = value => value.normalize('NFKC').trim().toLowerCase();
+            const query = normalize(document.getElementById('tool-search').value);
             const cards = document.querySelectorAll('.tool-link');
             let visibleCount = 0;
 
             cards.forEach(card => {
                 const cardCat = card.getAttribute('data-category');
-                const keywords = card.getAttribute('data-keywords').toLowerCase();
-                const cardTitle = card.querySelector('h3').innerText.toLowerCase();
-                const cardDesc = card.querySelector('p').innerText.toLowerCase();
+                const text = normalize(card.textContent + ' ' + card.dataset.keywords);
 
                 const matchesCat = (currentCategory === 'all' || cardCat === currentCategory);
-                const matchesSearch = query === '' || keywords.includes(query) || cardTitle.includes(query) || cardDesc.includes(query);
+                const matchesSearch = query === '' || text.includes(query);
 
                 if (matchesCat && matchesSearch) {
                     card.style.display = 'flex';

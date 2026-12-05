@@ -68,6 +68,29 @@ test('all 13 tools, guides and Google/AdSense files', () => {
     assert(read('index.html').includes('ca-pub-3823705730142714'));
     assert(read('index.html').includes('naver-site-verification'));
 });
+test('all new tools have consistent identifiers and reciprocal guide links', () => {
+    const routes = ['checksum-compare','table-convert','subnet','backup-estimate','list-cleanup',
+        'mac-address','rename-preview','log-review','windows-error'];
+    const guideIndex = read('guide/index.html');
+    const sitemap = read('sitemap.xml');
+    for (const route of routes) {
+        const tag = route.toUpperCase();
+        const guide = route === 'checksum-compare' ? 'backup-checksums.html' : route + '-guide.html';
+        const tool = read(route + '/index.html');
+        const doc = read('guide/' + guide);
+        assert(tool.includes('tool-identifier">' + tag + '</span>'), route + ' identifier');
+        assert(tool.indexOf('class="ws-card tool-help"') > tool.indexOf('</form>'), route + ' help after tool');
+        assert(tool.includes('class="tool-guide-link" href="/guide/' + guide + '"'), route + ' guide button');
+        assert(doc.includes('class="tool-guide-link" href="/' + route + '/"'), route + ' return link');
+        assert(doc.includes('tool-identifier">' + tag + '</span>'), guide + ' identifier');
+        assert(guideIndex.includes('href="' + guide + '" class="tool-link"'), guide + ' guide catalog');
+        assert(sitemap.includes('<loc>' + host + '/guide/' + guide + '</loc>'), guide + ' sitemap');
+        for (const catalog of ['index.html', 'tools/index.html']) {
+            const card = read(catalog).split('href="/' + route + '/" class="tool-link"')[1]?.split('</a>')[0] || '';
+            assert(card.includes('>' + tag + '</span>'), route + ' badge in ' + catalog);
+        }
+    }
+});
 test('SHA-256 lists distinguish changed, missing, added and reject duplicate or malformed paths', () => {
     const { compareChecksums } = require('../checksum-compare/compare.js');
     const a = 'a'.repeat(64), b = 'b'.repeat(64);
