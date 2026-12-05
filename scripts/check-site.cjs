@@ -69,12 +69,18 @@ test('all 13 tools, guides and Google/AdSense files', () => {
     assert(read('index.html').includes('naver-site-verification'));
 });
 test('all new tools have consistent identifiers and reciprocal guide links', () => {
-    const routes = ['checksum-compare','table-convert','subnet','backup-estimate','list-cleanup',
-        'mac-address','rename-preview','log-review','windows-error'];
+    const tags = {
+        'checksum-compare': 'CHKSUM', 'table-convert': 'CSVTSV', subnet: 'SUBNET',
+        'backup-estimate': 'BKTIME', 'list-cleanup': 'CLEAN', 'mac-address': 'MAC',
+        'rename-preview': 'RENAME', 'log-review': 'LOGSUM', 'windows-error': 'WINERR'
+    };
     const guideIndex = read('guide/index.html');
     const sitemap = read('sitemap.xml');
-    for (const route of routes) {
-        const tag = route.toUpperCase();
+    const menu = read('nav.js');
+    assert.equal(new Set(Object.values(tags)).size, Object.keys(tags).length);
+    for (const [route, tag] of Object.entries(tags)) {
+        assert.match(tag, /^[A-Z]{3,6}$/);
+        assert(menu.includes('tag:"' + tag + '",url:"/' + route + '/"'), route + ' menu identifier');
         const guide = route === 'checksum-compare' ? 'backup-checksums.html' : route + '-guide.html';
         const tool = read(route + '/index.html');
         const doc = read('guide/' + guide);
@@ -83,7 +89,8 @@ test('all new tools have consistent identifiers and reciprocal guide links', () 
         assert(tool.includes('class="tool-guide-link" href="/guide/' + guide + '"'), route + ' guide button');
         assert(doc.includes('class="tool-guide-link" href="/' + route + '/"'), route + ' return link');
         assert(doc.includes('tool-identifier">' + tag + '</span>'), guide + ' identifier');
-        assert(guideIndex.includes('href="' + guide + '" class="tool-link"'), guide + ' guide catalog');
+        const guideCard = guideIndex.split('href="' + guide + '" class="tool-link"')[1]?.split('</a>')[0] || '';
+        assert(guideCard.includes('>' + tag + '</span>'), guide + ' badge in guide catalog');
         assert(sitemap.includes('<loc>' + host + '/guide/' + guide + '</loc>'), guide + ' sitemap');
         for (const catalog of ['index.html', 'tools/index.html']) {
             const card = read(catalog).split('href="/' + route + '/" class="tool-link"')[1]?.split('</a>')[0] || '';

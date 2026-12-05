@@ -137,15 +137,15 @@
         { name: 'QR 코드 생성기', tag: 'QR', url: `${NAV_BASE}/qr/`, category: 'util', keywords: 'qr code 큐알코드 생성기 generator svg png' },
         { name: '크론탭 주기 생성기', tag: 'CRON', url: `${NAV_BASE}/cron/`, category: 'util', keywords: 'crontab linux 스케줄러 expression 정기작업' },
         { name: '웹 색상 스튜디오', tag: 'COLOR', url: `${NAV_BASE}/color/`, category: 'util', keywords: 'contrast wcag 명도대비 대비비 palette 색상표' },
-        {name:"SHA-256 목록 비교",tag:"CHECKSUM-COMPARE",url:"/checksum-compare/", category: 'util',keywords:"SHA-256 체크섬 무결성 목록 비교 sha256sum 백업 복사"},
-        {name:"CSV·TSV 변환",tag:"TABLE-CONVERT",url:"/table-convert/", category: 'data',keywords:"CSV TSV 표 변환 스프레드시트 탭 comma delimited"},
+        {name:"SHA-256 목록 비교",tag:"CHKSUM",url:"/checksum-compare/", category: 'util',keywords:"checksum-compare SHA-256 체크섬 무결성 목록 비교 sha256sum 백업 복사"},
+        {name:"CSV·TSV 변환",tag:"CSVTSV",url:"/table-convert/", category: 'data',keywords:"table-convert CSV TSV 표 변환 스프레드시트 탭 comma delimited"},
         {name:"IPv4 서브넷 계산기",tag:"SUBNET",url:"/subnet/", category: 'util',keywords:"IPv4 CIDR subnet 네트워크 IP 서브넷 마스크 호스트"},
-        {name:"백업 시간·여유 공간 계산기",tag:"BACKUP-ESTIMATE",url:"/backup-estimate/", category: 'util',keywords:"백업 시간 저장 공간 전송 용량 GB GiB Mbps"},
-        {name:"목록 정리",tag:"LIST-CLEANUP",url:"/list-cleanup/", category: 'text',keywords:"목록 정리 중복 제거 빈 줄 정렬 trim deduplicate"},
-        {name:"MAC 주소 변환",tag:"MAC-ADDRESS",url:"/mac-address/", category: 'util',keywords:"MAC 주소 하드웨어 주소 변환 이더넷 network address"},
-        {name:"Windows 파일명 변경 미리보기",tag:"RENAME-PREVIEW",url:"/rename-preview/", category: 'util',keywords:"파일명 변경 미리보기 중복 예약어 rename windows collision"},
-        {name:"로그 수준 요약",tag:"LOG-REVIEW",url:"/log-review/", category: 'data',keywords:"로그 분석 log error warn debug trace fatal 정보 오류 장애"},
-        {name:"Windows 오류 코드 읽기",tag:"WINDOWS-ERROR",url:"/windows-error/", category: 'util',keywords:"Windows 오류 코드 Win32 HRESULT hex 0x80070005 access denied"},
+        {name:"백업 시간·여유 공간 계산기",tag:"BKTIME",url:"/backup-estimate/", category: 'util',keywords:"backup-estimate 백업 시간 저장 공간 전송 용량 GB GiB Mbps"},
+        {name:"목록 정리",tag:"CLEAN",url:"/list-cleanup/", category: 'text',keywords:"list-cleanup 목록 정리 중복 제거 빈 줄 정렬 trim deduplicate"},
+        {name:"MAC 주소 변환",tag:"MAC",url:"/mac-address/", category: 'util',keywords:"mac-address MAC 주소 하드웨어 주소 변환 이더넷 network address"},
+        {name:"Windows 파일명 변경 미리보기",tag:"RENAME",url:"/rename-preview/", category: 'util',keywords:"rename-preview 파일명 변경 미리보기 중복 예약어 rename windows collision"},
+        {name:"로그 수준 요약",tag:"LOGSUM",url:"/log-review/", category: 'data',keywords:"log-review 로그 분석 log error warn debug trace fatal 정보 오류 장애"},
+        {name:"Windows 오류 코드 읽기",tag:"WINERR",url:"/windows-error/", category: 'util',keywords:"windows-error Windows 오류 코드 Win32 HRESULT hex 0x80070005 access denied"},
     ];
 
     const toolCategories = [

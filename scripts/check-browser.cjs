@@ -46,7 +46,7 @@ const server=http.createServer(async(req,res)=>{
    await page.locator('#dropdown-tools button').click();
    assert.equal(await page.locator('#dropdown-tools-menu').isVisible(),true);
    assert.equal(await page.locator('#dropdown-tools-menu a').count(),23);
-   assert.match(await page.locator('#dropdown-tools-menu a[href="/mac-address/"]').innerText(),/MAC-ADDRESS/);
+   assert.match(await page.locator('#dropdown-tools-menu a[href="/mac-address/"]').innerText(),/\(MAC\)$/);
    assert.equal(await page.locator('#dropdown-tools button').getAttribute('aria-expanded'),'true');
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#dropdown-tools-menu').isVisible(),false);
@@ -64,6 +64,10 @@ const server=http.createServer(async(req,res)=>{
    for(const href of hrefs){const r=await context.request.get(origin+href);assert.equal(r.status(),200,href);}
    await page.locator('#gnb-search-input').fill('JSON');
    assert.equal(await page.locator('#gnb-search-results a[href="/json/"]').isVisible(),true);
+   await page.locator('#gnb-search-input').fill('WINERR');
+   assert.equal(await page.locator('#gnb-search-results a[href="/windows-error/"]').isVisible(),true);
+   await page.locator('#gnb-search-input').fill('WINDOWS-ERROR');
+   assert.equal(await page.locator('#gnb-search-results a[href="/windows-error/"]').isVisible(),true);
    await page.locator('#gnb-search-input').fill('PC 교체');
    assert.equal(await page.locator('#gnb-search-results a[href="/programs/pc-migration/"]').isVisible(),true);
    await page.keyboard.press('Escape');
@@ -165,17 +169,19 @@ const server=http.createServer(async(req,res)=>{
    const guideRoutes = ['checksum-compare','table-convert','subnet','backup-estimate','list-cleanup',
     'mac-address','rename-preview','log-review','windows-error'];
    await go('/guide/');
-   await page.locator('#tool-search').fill('ＭＡＣ－ＡＤＤＲＥＳＳ');
+   await page.locator('#tool-search').fill('ＭＡＣ');
    assert.equal(await page.locator('main .tool-link:visible').count(),1);
    assert.equal(await page.locator('main .tool-link:visible').getAttribute('href'),'mac-address-guide.html');
    for(const route of guideRoutes){
     const guide = route==='checksum-compare' ? 'backup-checksums.html' : route+'-guide.html';
     await go('/'+route+'/');
     const help = page.locator('.tool-help');
-    assert.equal(await page.locator('main header .tool-identifier').innerText(),route.toUpperCase());
+    const tag = await page.locator('main header .tool-identifier').innerText();
+    assert.match(tag,/^[A-Z]{3,6}$/,route+' identifier');
     assert(await help.locator('h2').isVisible(),route+' explanation');
     await help.locator('.tool-guide-link').click();
     assert.equal(new URL(page.url()).pathname,'/guide/'+guide);
+    assert.equal(await page.locator('main header .tool-identifier').innerText(),tag);
     assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),route+' guide overflow');
     await page.locator('main .tool-guide-link').click();
     assert.equal(new URL(page.url()).pathname,'/'+route+'/');
