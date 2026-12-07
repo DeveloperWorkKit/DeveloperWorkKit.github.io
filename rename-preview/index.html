@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" class="workspace-site">
+<html lang="ko" class="workspace-site dwk-tool" data-tool-theme="util">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,14 +20,25 @@
 <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 <link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/tool-page.css">
 </head>
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
-<main id="main-content" class="ws-main ws-article">
-<header class="ws-intro">
-<span class="card-badge badge-cat-util tool-identifier">RENAME</span>
-<h1>Windows 파일명 변경 미리보기</h1><p>파일 이름에 글자를 추가하거나 바꾼 뒤 Windows 예약 이름과 목록 내 충돌을 확인합니다.</p></header>
-<form class="ws-card calculator" id="text-utility" data-tool="rename">
+<main id="main-content" class="ws-main ws-article page-wrapper">
+<header class="intro-section">
+<div class="intro-header-row"><span class="tool-tag-badge tool-identifier">RENAME</span><h1 class="intro-title">Windows 파일명 변경 미리보기</h1></div>
+<p class="intro-desc">파일 이름에 글자를 추가하거나 바꾼 뒤 Windows 예약 이름과 목록 내 충돌을 확인합니다.</p>
+<div class="guide-box"><strong>사용 방법</strong>
+<ol class="guide-list">
+    <li>현재 폴더의 이름만 <b>한 줄에 파일 이름 하나</b>씩 입력합니다.</li>
+    <li><b>앞에 추가</b>, <b>끝에 추가</b> 또는 <b>바꿀 문자열</b>을 입력하고 <b>변경 미리보기</b>를 누릅니다.</li>
+    <li>결과에서 예약 이름, 중복, 대소문자 변경을 확인합니다.</li>
+</ol>
+</div>
+</header>
+<form class="calculator tool-split-form" data-tool-workbench id="text-utility" data-tool="rename">
+<div class="tool-split">
+<div class="tool-pane tool-panel">
 <label for="source">한 줄에 파일 이름 하나</label><textarea id="source" rows="6" maxlength="250000" spellcheck="false" placeholder="현황.txt"></textarea>
 <fieldset><legend>확장자 앞에 적용할 규칙</legend>
 <label for="prefix">이름 앞에 추가</label><input id="prefix" maxlength="255">
@@ -35,20 +46,39 @@
 <label for="find">찾을 문자열</label><input id="find" maxlength="255">
 <label for="replacement">바꿀 문자열</label><input id="replacement" maxlength="255">
 </fieldset>
-<div class="ws-filters"><button type="submit">변경 미리보기</button></div>
-<pre id="answer" class="checksum-status" role="status"></pre>
+<div class="ws-filters"><button type="submit" class="tool-primary">변경 미리보기</button><button type="button" data-load-example>예시 불러오기</button><button type="reset">지우기</button></div>
+</div>
+<div class="tool-pane tool-panel">
 <label for="output">이름별 검토 결과</label><textarea id="output" rows="8" readonly spellcheck="false"></textarea>
+<div class="ws-filters"><button type="button" data-copy-output>결과 복사</button></div>
+<p data-tool-feedback role="status" class="checksum-status"></p>
 <p>실제 파일에는 접근하지 않습니다. 작업 전에 대상 폴더 전체 이름을 넣어 목록 밖의 충돌도 확인하세요. 대소문자만 바뀌는 이름은 따로 표시됩니다.</p>
+</div>
+</div>
+<pre id="answer" class="checksum-status" role="status"></pre>
+<template data-tool-sample>현황.txt
+작업 목록.csv
+점검.txt</template>
 </form>
-<section class="ws-card tool-help" aria-labelledby="tool-help-title">
+<article class="ws-card tool-help seo-article-box" aria-labelledby="tool-help-title">
 <h2 id="tool-help-title">Windows 파일명 변경 미리보기 사용법</h2>
 <p>파일명에 접두사나 접미사를 붙이거나 문구를 바꿨을 때, 변경 후의 이름과 Windows에서 충돌할 가능성을 확인합니다.</p>
-<p>폴더 경로 없이 이름만 입력하세요. 대소문자만 바뀌는 사례는 따로 표시되며, 실제 파일에서 이름을 변경하는 작업은 별도로 수행합니다.</p>
-<div class="tool-guide-actions"><a class="tool-guide-link" href="/guide/rename-preview-guide.html">실무 가이드 바로가기 <span aria-hidden="true">→</span></a></div>
-</section>
+<h3>지원 범위와 옵션</h3>
+<p>폴더 경로 없이 이름만 입력하세요. 대소문자만 바뀌는 사례는 따로 표시되며, 실제 파일에서 이름을 변경하는 작업은 별도로 수행합니다. 한 번에 파일명 2,000개까지 확인합니다.</p>
+<h3>업무 활용 예시</h3>
+<p>일괄 접두사로 2026_을 넣기 전에 현재 폴더 전체 이름을 붙여넣고, 비슷한 이름이 같은 결과로 바뀌는지 확인하세요.</p>
+<h3>자주 묻는 질문</h3>
+<div class="faq-item"><strong class="faq-q">여기서 실제 이름도 바뀌나요?</strong><p class="faq-a">결과는 입력한 텍스트의 미리보기입니다. 실제 파일 시스템은 열거나 변경하지 않습니다.</p></div>
+<div class="faq-item"><strong class="faq-q">목록에 없는 이름과 충돌하는지는 어떻게 보나요?</strong><p class="faq-a">비교는 입력한 목록을 기준으로 합니다. 대상 폴더에 있는 이름을 모두 포함하고 실제 작업 전 다시 확인하세요.</p></div>
+<div class="guide-nav-banner">
+<span class="guide-nav-text">Windows 예약 이름과 일괄 변경 전 충돌 점검법을 확인하세요.</span>
+<a class="tool-guide-link guide-nav-btn" href="/guide/rename-preview-guide.html">실무 가이드 보기 <span aria-hidden="true">→</span></a>
+</div>
+</article>
 <p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
 </main>
 <script src="/nav.js"></script>
 <script src="/work-text-tools.js"></script>
+<script src="/tool-workbench.js"></script>
 </body>
 </html>

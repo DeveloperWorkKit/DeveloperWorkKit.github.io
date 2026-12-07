@@ -14,7 +14,11 @@ on:
       - 'changelog/**'
       - 'nav.js'
       - 'nav.css'
+      - 'tool-page.css'
+      - 'tool-workbench.js'
+      - '**/index.html'
       - 'scripts/check-browser.cjs'
+      - 'scripts/check-tool-design.cjs'
       - '.github/workflows/browser-validation.yml'
   workflow_dispatch:
 permissions:

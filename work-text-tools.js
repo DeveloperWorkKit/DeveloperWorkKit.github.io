@@ -159,6 +159,7 @@ if (typeof document !== 'undefined') {
         ['prefix', 'suffix', 'find', 'replacement'].map(id => [id, read(id)])));
       output.value = rows.map(row => `${row.state} · ${row.source}${row.target ? ' → ' + row.target : ''}`).join('\n');
       const issues = rows.filter(row => row.state.includes('오류') || row.state.includes('충돌')).length;
+      if (issues) answer.dataset.state = 'warning';
       return `${rows.length}개 이름 · 충돌 또는 오류 ${issues}개`;
     },
     logs() {
@@ -180,6 +181,7 @@ if (typeof document !== 'undefined') {
     },
     windows() {
       const info = decodeWindowsCode(read('source'), read('kind'));
+      answer.dataset.state = 'info';
       const lines = [`16진수 ${info.hex} · 부호 없는 10진수 ${info.unsigned}`];
       if (info.facility !== null) lines.push(`부호 있는 10진수 ${info.signed} · HRESULT ${info.failure ? '실패' : '성공'} · Facility ${info.facility}`);
       if (info.mappedWin32 !== null) lines.push(`Win32 ${info.mappedWin32}`);
@@ -190,6 +192,7 @@ if (typeof document !== 'undefined') {
 
   function clear() {
     answer.textContent = '';
+    delete answer.dataset.state;
     if (output) output.value = '';
     if (list) { list.replaceChildren(); list.hidden = true; }
   }
@@ -197,8 +200,13 @@ if (typeof document !== 'undefined') {
   form.addEventListener('submit', event => {
     event.preventDefault();
     clear();
-    try { answer.textContent = render[form.dataset.tool](); }
-    catch (error) { answer.textContent = error.message; }
+    try {
+      answer.textContent = render[form.dataset.tool]();
+      answer.dataset.state ||= 'success';
+    } catch (error) {
+      answer.textContent = error.message;
+      answer.dataset.state = 'error';
+    }
   });
   form.addEventListener('input', clear);
 }

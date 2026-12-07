@@ -108,32 +108,7 @@ a.ws-card:hover,.tool-link:hover{border-color:var(--ws-accent);box-shadow:0 4px 
 @media(max-width:850px){.ws-home-intro{align-items:start;flex-direction:column;gap:16px}.ws-product-hero{grid-template-columns:1fr}}
 @media(max-width:620px){.ws-feature-list,.ws-product-info{grid-template-columns:1fr}.ws-home-links{gap:6px}.ws-home-links a{font-size:14px}}
 
-.checksum-inputs{margin:14px 0}
-.checksum-source{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
-.checksum-source input{display:block;width:100%;min-width:0;max-width:100%;font:inherit}
-.checksum-source .checksum-status:empty{display:none}
-.checksum-inputs label{display:grid;gap:5px;min-width:0;font-weight:650}
-.checksum-inputs textarea{width:100%;padding:10px;resize:vertical;color:var(--ws-ink);background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:7px;font:14px/1.5 monospace}
-.checksum-inputs textarea:focus-visible{outline:3px solid #1684cf;outline-offset:2px}
-.ws-card .checksum-status{font-size:15px;font-weight:650;margin:8px 0 0}
-#comparison{margin-top:14px}
-
-.calculator{display:grid;gap:10px}
-.calculator label{font-weight:650}
-.calculator textarea,.calculator input:not([type="checkbox"]),.calculator select{width:100%;min-width:0;padding:9px;font:inherit;color:var(--ws-ink);background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:7px}
-.calculator textarea{font-family:monospace;resize:vertical}
-.calculator textarea:focus-visible,.calculator select:focus-visible{outline:3px solid #1684cf;outline-offset:2px}
-.calculator pre:empty{display:none}
-.calc-units{display:grid;grid-template-columns:minmax(0,2fr) minmax(80px,1fr);gap:8px}
-.calculator fieldset{display:grid;gap:8px;min-width:0;margin:0;padding:12px;border:1px solid var(--ws-border);border-radius:7px}
-.calculator legend{font-weight:650;padding:0 4px}
-.calculator :is(input,button):focus-visible{outline:3px solid #1684cf;outline-offset:2px}
-.utility-log{max-height:24rem;overflow:auto;padding-inline-start:24px}
-.utility-log li{padding:8px 0;border-block-end:1px solid var(--ws-border);overflow-wrap:anywhere}
-.utility-log code{white-space:pre-wrap}
-
 .tool-identifier{display:inline-block;padding:3px 8px;border:1px solid var(--ws-border);border-radius:6px;background:var(--ws-soft);color:var(--ws-accent);font:700 .8rem/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
-.tool-help{margin-top:22px}
 .tool-guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
 .tool-guide-link{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--ws-accent);border-radius:8px;background:var(--ws-soft);color:var(--ws-accent);font-weight:700;text-decoration:none}
 .tool-guide-link:hover{text-decoration:underline}

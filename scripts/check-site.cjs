@@ -85,8 +85,8 @@ test('all new tools have consistent identifiers and reciprocal guide links', () 
         const tool = read(route + '/index.html');
         const doc = read('guide/' + guide);
         assert(tool.includes('tool-identifier">' + tag + '</span>'), route + ' identifier');
-        assert(tool.indexOf('class="ws-card tool-help"') > tool.indexOf('</form>'), route + ' help after tool');
-        assert(tool.includes('class="tool-guide-link" href="/guide/' + guide + '"'), route + ' guide button');
+        assert(tool.indexOf('class="ws-card tool-help seo-article-box"') > tool.indexOf('</form>'), route + ' help after tool');
+        assert(tool.includes('class="tool-guide-link guide-nav-btn" href="/guide/' + guide + '"'), route + ' guide button');
         assert(doc.includes('class="tool-guide-link" href="/' + route + '/"'), route + ' return link');
         assert(doc.includes('tool-identifier">' + tag + '</span>'), guide + ' identifier');
         const guideCard = guideIndex.split('href="' + guide + '" class="tool-link"')[1]?.split('</a>')[0] || '';

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="dwk-tool" data-tool-theme="util">
 
 <head>
     <meta charset="UTF-8">
@@ -465,6 +465,7 @@
     <meta name="twitter:title" content="크론탭 주기 생성기 &amp; 한글 해석기 (Crontab Generator) | DevWorKit">
     <meta name="twitter:description" content="리눅스 crontab 스케줄러 표현식을 실시간 자연어 한국어로 해석하고 5개 필드 클릭 설정과 향후 실행 시각 예측을 지원합니다.">
     <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
+    <link rel="stylesheet" href="/tool-page.css">
 </head>
 
 <body>
@@ -478,13 +479,12 @@
             <p class="intro-desc">리눅스 및 유닉스 계열 crontab 스케줄러 표현식을 직관적으로 설정하고, 실시간 자연어 한글 번역 및 향후 5회 예상 실행 시각을 미리 계산합니다.</p>
 
             <div class="guide-box">
-                <strong>크론탭(Cron) 주요 문법 안내:</strong>
-                <ul class="guide-list">
-                    <li><b>* (모든 값)</b>: 해당 시간 단위마다 항상 실행 (예: <code>*</code>)</li>
-                    <li><b>*/N (주기 단위)</b>: N 단위마다 반복 실행 (예: <code>*/10</code> = 10분/10시간마다)</li>
-                    <li><b>A,B,C (목록 지정)</b>: 특정 시간에만 실행 (예: <code>1,15,30</code> = 1일, 15일, 30일)</li>
-                    <li><b>A-B (범위 지정)</b>: 특정 범위 동안 실행 (예: <code>9-18</code> = 9시~18시)</li>
-                </ul>
+                <strong>사용 방법</strong>
+                <ol class="guide-list">
+                    <li>분·시·일·월·요일 값을 입력합니다. <b>*</b>는 모든 값, <b>*/N</b>은 N 단위 주기입니다.</li>
+                    <li>여러 값을 고를 때는 <b>1,15,30</b>처럼 쉼표를 쓰고, 한 범위를 지정할 때는 <b>9-18</b>처럼 하이픈을 씁니다.</li>
+                    <li>한글 해석과 예상 실행 시각을 확인한 뒤 완성된 표현식을 복사합니다.</li>
+                </ol>
             </div>
         </div>
 

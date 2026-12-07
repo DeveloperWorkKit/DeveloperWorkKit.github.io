@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" class="workspace-site">
+<html lang="ko" class="workspace-site dwk-tool" data-tool-theme="util">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,27 +20,45 @@
 <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 <link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/tool-page.css">
 </head>
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
-<main id="main-content" class="ws-main ws-article">
-<header class="ws-intro">
-<span class="card-badge badge-cat-util tool-identifier">WINERR</span>
-<h1>Windows 오류 코드 읽기</h1><p>Win32와 HRESULT 오류 코드를 변환하고 대표 코드의 확인 항목을 찾습니다.</p></header>
-<form class="ws-card calculator" id="text-utility" data-tool="windows">
+<main id="main-content" class="ws-main ws-article page-wrapper">
+<header class="intro-section">
+<div class="intro-header-row"><span class="tool-tag-badge tool-identifier">WINERR</span><h1 class="intro-title">Windows 오류 코드 읽기</h1></div>
+<p class="intro-desc">Win32와 HRESULT 오류 코드를 변환하고 대표 코드의 확인 항목을 찾습니다.</p>
+<div class="guide-box"><strong>사용 방법</strong>
+<ol class="guide-list">
+    <li>오류를 기록한 프로그램에서 <b>Win32</b>인지 <b>HRESULT</b>인지 확인합니다.</li>
+    <li><b>Windows 오류 코드</b>를 입력하고 <b>코드 형식</b>을 고릅니다.</li>
+    <li><b>코드 확인</b>을 눌러 변환 결과와 내장 점검 항목을 확인하고 공식 자료와 대조합니다.</li>
+</ol>
+</div>
+</header>
+<form class="ws-card tool-panel calculator" id="text-utility" data-tool="windows">
 <label for="source">Windows 오류 코드</label><input id="source" maxlength="16" placeholder="0x80070005" spellcheck="false" required>
 <label for="kind">코드 형식</label><select id="kind"><option value="win32">Win32</option><option value="hresult">HRESULT</option></select>
-<div class="ws-filters"><button type="submit">코드 확인</button></div>
+<div class="ws-filters"><button type="submit" class="tool-primary">코드 확인</button></div>
 <pre id="answer" class="checksum-status" role="status"></pre>
 <p>오류를 기록한 프로그램에서 코드 형식을 확인하세요. 동일한 숫자도 Win32와 HRESULT에서 해석이 다를 수 있습니다.</p>
 <p><a href="https://learn.microsoft.com/windows/win32/debug/system-error-codes">Microsoft Win32 오류 코드</a> · <a href="https://learn.microsoft.com/windows/win32/seccrypto/common-hresult-values">Microsoft HRESULT 값</a></p>
 </form>
-<section class="ws-card tool-help" aria-labelledby="tool-help-title">
+<article class="ws-card tool-help seo-article-box" aria-labelledby="tool-help-title">
 <h2 id="tool-help-title">Windows 오류 코드 읽기 사용법</h2>
 <p>Win32 코드와 HRESULT의 10진수·16진수 표현을 확인하고, 자주 쓰는 Win32 코드에 맞는 점검 항목을 찾습니다.</p>
+<h3>지원 범위와 옵션</h3>
 <p>코드 형식은 로그를 기록한 앱의 문서로 확인하세요. 숫자가 같아도 Win32와 HRESULT 해석은 다릅니다.</p>
-<div class="tool-guide-actions"><a class="tool-guide-link" href="/guide/windows-error-guide.html">실무 가이드 바로가기 <span aria-hidden="true">→</span></a></div>
-</section>
+<h3>업무 활용 예시</h3>
+<p>설치 로그에 0x80070005가 HRESULT로 기록됐다면 해당 형식을 선택하고 연결된 Win32 코드와 접근 권한 점검 항목을 확인하세요.</p>
+<h3>자주 묻는 질문</h3>
+<div class="faq-item"><strong class="faq-q">코드만 보고 오류 원인을 확정할 수 있나요?</strong><p class="faq-a">코드는 첫 점검 방향을 제공합니다. 오류가 난 작업과 당시 로그, 접근 대상의 상태도 확인하세요.</p></div>
+<div class="faq-item"><strong class="faq-q">내장 설명이 없는 코드는 어떻게 확인하나요?</strong><p class="faq-a">표시된 16진수 또는 10진수 값을 복사해 아래 Microsoft 공식 문서에서 코드 형식에 맞춰 검색하세요.</p></div>
+<div class="guide-nav-banner">
+<span class="guide-nav-text">Win32와 HRESULT를 구분하고 오류 코드를 확인하는 예제를 확인하세요.</span>
+<a class="tool-guide-link guide-nav-btn" href="/guide/windows-error-guide.html">실무 가이드 보기 <span aria-hidden="true">→</span></a>
+</div>
+</article>
 <p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
 </main>
 <script src="/nav.js"></script>

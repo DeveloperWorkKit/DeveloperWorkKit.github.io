@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" class="workspace-site">
+<html lang="ko" class="workspace-site dwk-tool" data-tool-theme="data">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,28 +20,46 @@
 <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 <link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/tool-page.css">
 </head>
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
-<main id="main-content" class="ws-main ws-article">
-<header class="ws-intro">
-<span class="card-badge badge-cat-data tool-identifier">LOGSUM</span>
-<h1>로그 수준 요약</h1><p>일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.</p></header>
-<form class="ws-card calculator" id="text-utility" data-tool="logs">
+<main id="main-content" class="ws-main ws-article page-wrapper">
+<header class="intro-section">
+<div class="intro-header-row"><span class="tool-tag-badge tool-identifier">LOGSUM</span><h1 class="intro-title">로그 수준 요약</h1></div>
+<p class="intro-desc">일반 텍스트 로그의 수준을 세고 해당 원문 줄을 골라 확인합니다.</p>
+<div class="guide-box"><strong>사용 방법</strong>
+<ol class="guide-list">
+    <li>확인할 로그를 <b>텍스트 로그</b>에 붙여넣습니다.</li>
+    <li><b>결과에 표시할 수준</b>을 고르고 필요한 경우 <b>찾을 문구</b>를 입력합니다.</li>
+    <li><b>로그 분석</b>을 누르고 전체 수준 집계와 선택한 원문 줄의 번호를 확인합니다.</li>
+</ol>
+</div>
+</header>
+<form class="ws-card tool-panel calculator" id="text-utility" data-tool="logs">
 <label for="source">텍스트 로그</label><textarea id="source" rows="8" maxlength="250000" spellcheck="false" placeholder="2026-12-01T09:10:00Z [WARN] Demo warning"></textarea>
 <label for="level">결과에 표시할 수준</label><select id="level"><option value="all">전체</option><option>ERROR</option><option>WARN</option><option>FATAL</option><option>INFO</option><option>DEBUG</option><option>TRACE</option><option value="UNKNOWN">미분류</option></select>
 <label for="keyword">찾을 문구 (선택)</label><input id="keyword" maxlength="200" spellcheck="false" placeholder="예: Copy cancelled">
-<div class="ws-filters"><button type="submit">로그 분석</button></div>
+<div class="ws-filters"><button type="submit" class="tool-primary">로그 분석</button></div>
 <pre id="answer" class="checksum-status" role="status"></pre>
-<ul id="results" class="utility-log" aria-label="일치한 로그 줄" hidden></ul>
+<ul id="results" class="utility-log" aria-label="일치한 로그 줄" tabindex="0" hidden></ul>
 <p>줄 앞이나 ISO 시각 뒤에 있는 수준만 분류합니다. 스택 추적과 다른 로그 형식은 미분류로 남습니다. 찾을 문구는 대소문자를 구분하지 않고 입력한 글자 그대로 찾습니다. 수준별 집계는 전체 로그를 기준으로 하며, 선택 결과는 처음 200줄까지 표시합니다.</p>
 </form>
-<section class="ws-card tool-help" aria-labelledby="tool-help-title">
+<article class="ws-card tool-help seo-article-box" aria-labelledby="tool-help-title">
 <h2 id="tool-help-title">로그 수준 요약 사용법</h2>
 <p>일반 텍스트 로그를 ERROR, WARN, INFO 등 수준별로 세고, 고른 수준에 해당하는 줄의 원문을 확인합니다.</p>
-<p>줄 시작 또는 날짜·시각 뒤의 수준 표기를 읽습니다. 여러 줄짜리 오류의 후속 줄은 미분류로 보일 수 있으므로 원본 로그의 앞뒤를 확인하세요.</p>
-<div class="tool-guide-actions"><a class="tool-guide-link" href="/guide/log-review-guide.html">실무 가이드 바로가기 <span aria-hidden="true">→</span></a></div>
-</section>
+<h3>지원 범위와 옵션</h3>
+<p>줄 시작 또는 날짜·시각 뒤의 수준 표기를 읽습니다. 여러 줄짜리 오류의 후속 줄은 미분류로 보일 수 있으므로 원본 로그의 앞뒤를 확인하세요. 일치 건수는 전체에서 집계하고 원문은 최대 200줄을 표시합니다.</p>
+<h3>업무 활용 예시</h3>
+<p>백업 로그에서 WARN만 고른 뒤 Copy cancelled처럼 반복되는 문구를 검색하세요. 원본에서 같은 줄 번호 주변을 읽으면 앞뒤 상황을 확인하기 쉽습니다.</p>
+<h3>자주 묻는 질문</h3>
+<div class="faq-item"><strong class="faq-q">찾을 문구에 정규식을 쓸 수 있나요?</strong><p class="faq-a">입력한 문자를 그대로 비교합니다. 영문 대소문자는 구분하지 않습니다.</p></div>
+<div class="faq-item"><strong class="faq-q">여러 줄로 이어지는 오류는 어떻게 집계하나요?</strong><p class="faq-a">줄 단위로 분류합니다. 수준 표시가 없는 후속 줄은 미분류로 남을 수 있으니 원본의 앞뒤를 확인하세요.</p></div>
+<div class="guide-nav-banner">
+<span class="guide-nav-text">수준 집계가 끝난 로그에서 원인을 좁히는 순서를 확인하세요.</span>
+<a class="tool-guide-link guide-nav-btn" href="/guide/log-review-guide.html">실무 가이드 보기 <span aria-hidden="true">→</span></a>
+</div>
+</article>
 <p><a href="/guide/windows-work-preflight.html">관련 실무 가이드</a> · <a href="/tools/">전체 웹 도구</a></p>
 </main>
 <script src="/nav.js"></script>

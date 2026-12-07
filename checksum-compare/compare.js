@@ -57,6 +57,7 @@ if (typeof document !== 'undefined') {
   function clearResult() {
     output.hidden = true;
     status.textContent = '';
+    delete status.dataset.state;
   }
   function clearLoading(id) {
     loading.delete(id);
@@ -71,7 +72,7 @@ if (typeof document !== 'undefined') {
     }
     get('reference').value = example[0] + '\t문서/안내.txt\n' + example[1] + '\t문서/보관.txt';
     get('observed').value = example[0] + '\t문서/안내.txt\n' + example[1] + '\t문서/추가.txt';
-    output.hidden = true;
+    clearResult();
     status.textContent = '합성 예시를 입력했습니다. 목록 비교를 선택하세요.';
   });
   for (const id of inputs) {
@@ -92,13 +93,18 @@ if (typeof document !== 'undefined') {
       clearResult();
       const fileStatus = get(id + '-file-status');
       fileStatus.textContent = '목록 파일을 읽는 중입니다.';
+      delete fileStatus.dataset.state;
       try {
         const text = await readChecksumFile(file);
         if (generation !== generations.get(id)) return;
         get(id).value = text;
         fileStatus.textContent = '목록을 불러왔습니다.';
+        fileStatus.dataset.state = 'success';
       } catch (error) {
-        if (generation === generations.get(id)) fileStatus.textContent = error.message + ' 이전 입력값을 유지했습니다.';
+        if (generation === generations.get(id)) {
+          fileStatus.textContent = error.message + ' 이전 입력값을 유지했습니다.';
+          fileStatus.dataset.state = 'error';
+        }
       } finally {
         if (generation === generations.get(id)) {
           picker.value = '';
@@ -114,6 +120,7 @@ if (typeof document !== 'undefined') {
     try {
       const result = compareChecksums(get('reference').value, get('observed').value);
       status.textContent = `일치 ${result.same}개 · 변경 ${result.changed.length}개 · 누락 ${result.missing.length}개 · 추가 ${result.added.length}개`;
+      status.dataset.state = result.changed.length || result.missing.length || result.added.length ? 'warning' : 'success';
       for (const key of ['changed', 'missing', 'added']) {
         const paths = result[key];
         get(key).textContent = paths.length
@@ -123,6 +130,7 @@ if (typeof document !== 'undefined') {
       output.hidden = false;
     } catch (error) {
       status.textContent = error.message;
+      status.dataset.state = 'error';
     }
   });
 }

@@ -1,0 +1,161 @@
+/* STRCMP geometry. Older pages retain their tool-specific colors and editors. */
+.dwk-tool body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.dwk-tool .page-wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto 40px;
+    padding: 0 20px;
+    min-width: 0;
+}
+
+.dwk-tool .intro-section { margin: 0 0 25px; }
+.dwk-tool .intro-header-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.dwk-tool .intro-title { min-width: 0; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.dwk-tool .tool-tag-badge { display: inline-block; flex: none; padding: 4px 8px; border-radius: 6px; font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.35; letter-spacing: -.2px; white-space: nowrap; }
+.dwk-tool .intro-desc { margin: 0 0 16px; font-size: 14.5px; line-height: 1.6; }
+.dwk-tool :is(.intro-title, .intro-desc, .guide-list) { word-break: keep-all; overflow-wrap: anywhere; }
+.dwk-tool .guide-box { border-radius: 10px; padding: 18px 22px; font-size: 13.5px; line-height: 1.6; }
+.dwk-tool .guide-list { margin: 0; padding-inline-start: 18px; }
+.dwk-tool .guide-list li { margin-bottom: 5px; }
+.dwk-tool .guide-list li:last-child { margin-bottom: 0; }
+
+.dwk-tool .seo-article-box { margin-top: 48px; padding: 36px 40px; border-radius: 12px; line-height: 1.8; }
+.dwk-tool .seo-article-box h2 { margin: 0 0 16px; padding-bottom: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.4px; }
+.dwk-tool .seo-article-box h3 { margin: 24px 0 8px; font-size: 16px; font-weight: 700; }
+.dwk-tool .seo-article-box p { margin: 0 0 14px; font-size: 14.5px; }
+.dwk-tool .faq-item { margin-top: 16px; padding: 14px 18px; border-radius: 8px; }
+.dwk-tool .faq-item .faq-a { margin: 0; font-size: 14px; line-height: 1.6; }
+.dwk-tool .guide-nav-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; padding: 16px 20px; border-radius: 8px; }
+.dwk-tool .guide-nav-btn { box-sizing: border-box; flex: none; padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 700; text-align: center; }
+
+/* Category accents come from STRCMP, JSON and CRON. FSEE and COLOR keep their own functional colors. */
+.dwk-tool[data-tool-theme="text"] {
+    --tool-accent: #0284c7; --tool-accent-hover: #0369a1;
+    --tool-badge: #e0f2fe; --tool-tint: #f0f9ff; --tool-tint-border: #bae6fd;
+}
+.dwk-tool[data-tool-theme="data"] {
+    --tool-accent: #7c3aed; --tool-accent-hover: #6d28d9;
+    --tool-badge: #ede9fe; --tool-tint: #f5f3ff; --tool-tint-border: #ddd6fe;
+}
+.dwk-tool[data-tool-theme="util"] {
+    --tool-accent: #059669; --tool-accent-hover: #047857;
+    --tool-badge: #ecfdf5; --tool-tint: #ecfdf5; --tool-tint-border: #a7f3d0;
+}
+.workspace-site.dwk-tool[data-tool-theme="util"] {
+    --tool-badge: #ccfbf1; --tool-badge-ink: #0f766e; --tool-badge-border: #99f6e4;
+}
+
+/* Shared component colors for workbenches with explicit light and dark surfaces. */
+html.workspace-site.dwk-tool {
+    --ws-bg: #fff; --ws-surface: #fff; --ws-ink: #1e293b; --ws-muted: #475569;
+    --ws-border: #e2e8f0; --ws-soft: #f8fafc; --ws-accent: var(--tool-accent-hover);
+    --tool-heading: #0f172a; --tool-control-border: #94a3b8;
+    --tool-focus: var(--tool-accent-hover); --tool-action: var(--tool-accent-hover);
+    --tool-error: #991b1b; --tool-error-bg: #fef2f2; --tool-error-border: #fca5a5;
+    --tool-ok: #166534; --tool-ok-bg: #f0fdf4; --tool-ok-border: #86efac;
+    --tool-warning: #92400e; --tool-warning-bg: #fffbeb; --tool-warning-border: #fcd34d;
+}
+html.workspace-site.dwk-tool.dark-theme {
+    --ws-bg: #101924; --ws-surface: #1b2837; --ws-ink: #e4edf7; --ws-muted: #aabed1;
+    --ws-border: #34465c; --ws-soft: #172332; --ws-accent: var(--tool-tint-border);
+    --tool-heading: #e4edf7; --tool-control-border: #71879d;
+    --tool-focus: var(--tool-tint-border);
+    --tool-badge: color-mix(in srgb, var(--tool-accent) 22%, var(--ws-surface));
+    --tool-badge-ink: var(--tool-badge-border, var(--tool-tint-border));
+    --tool-tint: color-mix(in srgb, var(--tool-accent) 14%, var(--ws-surface));
+    --tool-error: #fecaca; --tool-error-bg: #39262b; --tool-error-border: #a65b65;
+    --tool-ok: #bbf7d0; --tool-ok-bg: #1b342c; --tool-ok-border: #497658;
+    --tool-warning: #fde68a; --tool-warning-bg: #382e20; --tool-warning-border: #a17d4a;
+}
+
+.workspace-site.dwk-tool .intro-title { color: var(--tool-heading); }
+.workspace-site.dwk-tool .intro-desc { color: var(--ws-muted); }
+.workspace-site.dwk-tool .tool-tag-badge { background: var(--tool-badge); color: var(--tool-badge-ink, var(--ws-accent)); border: 1px solid var(--tool-badge-border, var(--tool-tint-border)); }
+.workspace-site.dwk-tool :is(.guide-box, .faq-item) { background: var(--ws-soft); color: var(--ws-ink); border: 1px solid var(--ws-border); }
+.workspace-site.dwk-tool .guide-box > strong { display: block; margin-bottom: 8px; color: var(--tool-heading); font-size: 14px; }
+.workspace-site.dwk-tool .guide-list li { font-size: inherit; line-height: inherit; }
+.workspace-site.dwk-tool :is(.tool-panel, .tool-help) {
+    background: var(--ws-surface);
+    border: 1px solid var(--ws-border);
+    box-shadow: 0 2px 4px rgb(0 0 0 / .02);
+    min-width: 0;
+}
+.workspace-site.dwk-tool .tool-panel { padding: 18px; border-radius: 10px; }
+.workspace-site.dwk-tool .tool-panel > :first-child { margin-top: 0; }
+.workspace-site.dwk-tool .tool-panel > :last-child { margin-bottom: 0; }
+.workspace-site.dwk-tool .page-wrapper > .tool-panel + .tool-panel { margin-top: 16px; }
+.workspace-site.dwk-tool .tool-help { color: var(--ws-ink); }
+.workspace-site.dwk-tool .tool-help h2 { color: var(--tool-heading); border-bottom: 2px solid var(--ws-border); }
+.workspace-site.dwk-tool .tool-help h3, .workspace-site.dwk-tool .faq-q { color: var(--tool-heading); }
+.workspace-site.dwk-tool .tool-help p { color: inherit; }
+.workspace-site.dwk-tool .faq-q { display: block; margin-bottom: 6px; font-size: 14.5px; }
+.workspace-site.dwk-tool .guide-nav-banner { background: var(--tool-tint); border: 1px solid var(--ws-border); }
+.workspace-site.dwk-tool:not(.dark-theme) .guide-nav-banner { border-color: var(--tool-tint-border); }
+.workspace-site.dwk-tool .guide-nav-text { font-size: 14px; color: var(--ws-accent); font-weight: 700; }
+
+.workspace-site.dwk-tool .page-wrapper :is(.tool-primary, .guide-nav-btn) {
+    background: var(--tool-action); color: #fff; border: 1px solid transparent;
+    font-weight: 700; text-decoration: none;
+}
+.workspace-site.dwk-tool .page-wrapper :is(.tool-primary, .guide-nav-btn):hover { background: color-mix(in srgb, var(--tool-action) 82%, #000); }
+.workspace-site.dwk-tool .page-wrapper :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--tool-focus); outline-offset: 3px; }
+.workspace-site.dwk-tool .ws-filters button { min-height: 36px; border-radius: 6px; }
+html.workspace-site.dwk-tool.dark-theme .ws-filters button { font-weight: 650 !important; letter-spacing: normal !important; }
+.workspace-site.dwk-tool .ws-filters button:not(.tool-primary):hover { background: var(--tool-tint); border-color: var(--ws-accent); }
+.workspace-site.dwk-tool .ws-filters button:active { box-shadow: inset 0 0 0 1px currentColor; }
+.workspace-site.dwk-tool input[type="checkbox"] { accent-color: var(--tool-action); }
+.workspace-site.dwk-tool :is(.calculator, .checksum-source) :is(textarea, input:not([type="checkbox"]), select) { border-color: var(--tool-control-border); }
+.workspace-site.dwk-tool textarea { max-width: 100%; line-height: 1.5; }
+.workspace-site.dwk-tool textarea[readonly] { background: var(--ws-soft); }
+.workspace-site.dwk-tool .page-wrapper :is(input, textarea)::placeholder { color: var(--ws-muted); opacity: 1; }
+.workspace-site.dwk-tool label { overflow-wrap: anywhere; }
+.workspace-site.dwk-tool .checksum-status:not(:empty) { padding: 10px 12px; border: 1px solid var(--ws-border); border-radius: 7px; background: var(--ws-soft); color: var(--ws-ink); }
+.workspace-site.dwk-tool .checksum-status[data-state="error"] { color: var(--tool-error); background: var(--tool-error-bg); border-color: var(--tool-error-border); }
+.workspace-site.dwk-tool .checksum-status[data-state="success"] { color: var(--tool-ok); background: var(--tool-ok-bg); border-color: var(--tool-ok-border); }
+.workspace-site.dwk-tool .checksum-status[data-state="warning"] { color: var(--tool-warning); background: var(--tool-warning-bg); border-color: var(--tool-warning-border); }
+.workspace-site.dwk-tool .checksum-status:empty { display: none; }
+.workspace-site.dwk-tool .utility-log { overscroll-behavior: contain; }
+.workspace-site.dwk-tool .utility-log:focus-visible { outline: 2px solid var(--tool-focus); outline-offset: 3px; }
+
+.checksum-inputs{margin:14px 0}
+.checksum-source{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+.checksum-source input{display:block;width:100%;min-width:0;max-width:100%;font:inherit}
+.checksum-source .checksum-status:empty{display:none}
+.checksum-inputs label{display:grid;gap:5px;min-width:0;font-weight:650}
+.checksum-inputs textarea{width:100%;padding:10px;resize:vertical;color:var(--ws-ink);background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:7px;font:14px/1.5 monospace}
+.checksum-inputs textarea:focus-visible{outline:3px solid var(--tool-focus);outline-offset:2px}
+.ws-card .checksum-status{font-size:15px;font-weight:650;margin:8px 0 0}
+#comparison{margin-top:14px}
+
+.calculator{display:grid;gap:10px}
+.calculator label{font-weight:650}
+.calculator textarea,.calculator input:not([type="checkbox"]),.calculator select{width:100%;min-width:0;padding:9px;font:inherit;color:var(--ws-ink);background:var(--ws-bg);border:1px solid var(--ws-border);border-radius:7px}
+.calculator textarea{font-family:monospace;resize:vertical}
+.calculator textarea:focus-visible,.calculator select:focus-visible{outline:3px solid var(--tool-focus);outline-offset:2px}
+.calculator pre:empty{display:none}
+.calc-units{display:grid;grid-template-columns:minmax(0,2fr) minmax(80px,1fr);gap:8px}
+.calculator fieldset{display:grid;gap:8px;min-width:0;margin:0;padding:12px;border:1px solid var(--ws-border);border-radius:7px}
+.calculator legend{font-weight:650;padding:0 4px}
+.calculator :is(input,button):focus-visible{outline:3px solid var(--tool-focus);outline-offset:2px}
+.utility-log{max-height:24rem;overflow:auto;padding-inline-start:24px}
+.utility-log li{padding:8px 0;border-block-end:1px solid var(--ws-border);overflow-wrap:anywhere}
+.utility-log code{white-space:pre-wrap}
+
+.tool-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.tool-pane { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; min-width: 0; }
+.tool-pane > label:first-child { font-size: 13.5px; font-weight: 700; }
+.tool-pane textarea { min-height: 190px; }
+.tool-pane .tool-note { margin: 0; }
+.tool-split-form { display: grid; gap: 10px; }
+.tool-split-form .checksum-status { margin: 0; }
+
+@media (max-width: 900px) { .tool-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+    .dwk-tool .seo-article-box { padding: 22px 18px; }
+    .dwk-tool .guide-nav-banner { flex-direction: column; align-items: stretch; }
+    .dwk-tool .guide-nav-btn { width: 100%; white-space: normal; }
+}

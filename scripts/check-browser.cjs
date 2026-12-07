@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const http=require('node:http');
 const fs=require('node:fs/promises');
 const path=require('node:path');
+const checkToolDesign=require('./check-tool-design.cjs');
 const root=path.resolve('_site');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png'};
 const server=http.createServer(async(req,res)=>{
@@ -131,6 +132,15 @@ const server=http.createServer(async(req,res)=>{
    await page.getByRole('button',{name:'변환',exact:true}).click();
    assert.equal(await page.locator('#converted').inputValue(),'file\tsize\ntest,1\t20');
    assert.match(await page.locator('#answer').innerText(),/2행 × 2열/);
+   await page.locator('#mode').selectOption('tsv');
+   await page.getByRole('button',{name:'예시 불러오기'}).click();
+   assert.match(await page.locator('#source').inputValue(),/파일명\t바이트/);
+   await page.getByRole('button',{name:'변환',exact:true}).press('Enter');
+   assert.match(await page.locator('#converted').inputValue(),/"보고서,최종\.txt",2048/);
+   await page.locator('#source').fill('"unfinished');
+   await page.locator('#mode').selectOption('csv');
+   await page.getByRole('button',{name:'변환',exact:true}).click();
+   assert.equal(await page.locator('#answer').getAttribute('data-state'),'error');
    await go('/subnet/');
    await page.getByRole('button',{name:'계산',exact:true}).click();
    assert.match(await page.locator('#answer').innerText(),/192\.0\.2\.0\/24/);
@@ -142,6 +152,16 @@ const server=http.createServer(async(req,res)=>{
    await page.locator('#source').fill(' A \nA\n\nB');
    await page.getByRole('button',{name:'목록 정리',exact:true}).click();
    assert.equal(await page.locator('#output').inputValue(),'A\nB');
+   await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+   await page.getByRole('button',{name:'결과 복사'}).click();
+   await page.waitForFunction(()=>document.querySelector('[data-tool-feedback]').dataset.state==='success');
+   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'A\nB');
+   await page.getByRole('button',{name:'지우기',exact:true}).click();
+   assert.equal(await page.locator('#source').inputValue(),'');
+   assert.equal(await page.locator('#output').inputValue(),'');
+   assert.equal(await page.locator('#answer').innerText(),'');
+   await page.getByRole('button',{name:'예시 불러오기'}).press('Enter');
+   assert.equal(await page.locator('#source').evaluate(el=>el===document.activeElement),true);
    await go('/mac-address/');
    await page.locator('#source').fill('0200.0000.0001');
    await page.getByRole('button',{name:'주소 변환',exact:true}).click();
@@ -208,5 +228,6 @@ const server=http.createServer(async(req,res)=>{
    console.log('PASS integrated workspace, filters, navigation, theme, routes, preview isolation at '+width+'px');
    await context.close();
   }
+  await checkToolDesign(browser, origin);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

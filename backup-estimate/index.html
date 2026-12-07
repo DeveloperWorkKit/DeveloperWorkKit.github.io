@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" class="workspace-site">
+<html lang="ko" class="workspace-site dwk-tool" data-tool-theme="util">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,27 +20,45 @@
 <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 <link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/tool-page.css">
 </head>
 <body>
 <noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
-<main id="main-content" class="ws-main ws-article">
-<header class="ws-intro">
-<span class="card-badge badge-cat-util tool-identifier">BKTIME</span>
-<h1>백업 시간·여유 공간 계산기</h1><p>데이터 용량과 실효 속도로 복사 시간과 필요한 저장 공간을 예상합니다.</p></header>
-<form class="ws-card calculator" id="calculator" data-tool="backup">
+<main id="main-content" class="ws-main ws-article page-wrapper">
+<header class="intro-section">
+<div class="intro-header-row"><span class="tool-tag-badge tool-identifier">BKTIME</span><h1 class="intro-title">백업 시간·여유 공간 계산기</h1></div>
+<p class="intro-desc">데이터 용량과 실효 속도로 복사 시간과 필요한 저장 공간을 예상합니다.</p>
+<div class="guide-box"><strong>사용 방법</strong>
+<ol class="guide-list">
+    <li><b>데이터 용량</b>과 GB 또는 GiB 단위를 입력합니다.</li>
+    <li><b>측정한 전송 속도</b>와 속도 단위를 고르고 <b>추가 여유 공간 (%)</b>을 입력합니다.</li>
+    <li><b>계산</b>을 눌러 예상 전송 시간과 여유 공간을 포함한 크기를 확인합니다.</li>
+</ol>
+</div>
+</header>
+<form class="ws-card tool-panel calculator" id="calculator" data-tool="backup">
 <label for="amount">데이터 용량</label><div class="calc-units"><input id="amount" type="number" value="200" min="0.000001" max="1000000" step="any" required><select id="unit" aria-label="용량 단위"><option>GB</option><option>GiB</option><option>TB</option><option>TiB</option><option>MB</option><option>MiB</option></select></div>
 <label for="speed">측정한 전송 속도</label><div class="calc-units"><input id="speed" type="number" value="75" min="0.000001" max="1000000" step="any" required><select id="speed-unit" aria-label="전송 속도 단위"><option>MB/s</option><option>MiB/s</option><option>Mbit/s</option></select></div>
 <label for="reserve">추가 여유 공간 (%)</label><input id="reserve" type="number" value="20" min="0" max="100" step="any" required>
-<div class="ws-filters"><button type="submit">계산</button></div>
+<div class="ws-filters"><button type="submit" class="tool-primary">계산</button></div>
 <pre id="answer" role="status" class="checksum-status"></pre>
 <p>작은 파일이 많거나 검증·암호화가 포함되면 시간이 늘어날 수 있습니다. 실측 속도를 사용해 예상치를 다시 계산하세요.</p>
 </form>
-<section class="ws-card tool-help" aria-labelledby="tool-help-title">
+<article class="ws-card tool-help seo-article-box" aria-labelledby="tool-help-title">
 <h2 id="tool-help-title">백업 시간·여유 공간 계산기 사용법</h2>
 <p>백업할 용량과 측정한 전송 속도로 복사 시간을 예상하고, 추가 여유율을 포함한 대상 공간을 GiB로 확인합니다.</p>
+<h3>지원 범위와 옵션</h3>
 <p>파일을 읽고 쓰는 실효 속도로 계산하세요. 작은 파일, 검증, 압축, 암호화에 걸리는 시간은 작업에 따라 달라집니다.</p>
-<div class="tool-guide-actions"><a class="tool-guide-link" href="/guide/backup-estimate-guide.html">실무 가이드 바로가기 <span aria-hidden="true">→</span></a></div>
-</section>
+<h3>업무 활용 예시</h3>
+<p>PC 교체 작업 전에 실제로 샘플 폴더를 옮겨 속도를 재고, 같은 단위로 전체 데이터의 시간을 계산하세요. 결과를 작업 가능 시간과 대상 드라이브의 남은 공간에 대조하세요.</p>
+<h3>자주 묻는 질문</h3>
+<div class="faq-item"><strong class="faq-q">네트워크 장비에 적힌 최대 속도를 써도 되나요?</strong><p class="faq-a">실제 작업에서 측정한 속도가 더 적합합니다. 작은 파일, 암호화, 파일 검증 등은 추정 시간과 실제 시간의 차이를 만들 수 있습니다.</p></div>
+<div class="faq-item"><strong class="faq-q">GB와 GiB가 다른가요?</strong><p class="faq-a">GB는 10진, GiB는 2진 용량 단위입니다. 원본 화면에 표시되는 단위를 맞춰 입력하세요.</p></div>
+<div class="guide-nav-banner">
+<span class="guide-nav-text">전송 속도를 측정하고 백업 시간에 여유를 두는 예제를 확인하세요.</span>
+<a class="tool-guide-link guide-nav-btn" href="/guide/backup-estimate-guide.html">실무 가이드 보기 <span aria-hidden="true">→</span></a>
+</div>
+</article>
 <p><a href="/automation/#prepare-copy">복사 작업 준비 방법</a> · <a href="/tools/">전체 웹 도구</a></p>
 </main>
 <script src="/nav.js"></script>

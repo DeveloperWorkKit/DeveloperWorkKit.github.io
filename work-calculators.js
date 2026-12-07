@@ -96,11 +96,18 @@ if (typeof document !== 'undefined') {
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (byId('converted')) byId('converted').value = '';
-    try { byId('answer').textContent = render[form.dataset.tool](); }
-    catch (error) { byId('answer').textContent = error.message; }
+    const answer = byId('answer');
+    try {
+      answer.textContent = render[form.dataset.tool]();
+      answer.dataset.state = 'success';
+    } catch (error) {
+      answer.textContent = error.message;
+      answer.dataset.state = 'error';
+    }
   });
   form.addEventListener('input', () => {
     byId('answer').textContent = '';
+    delete byId('answer').dataset.state;
     if (byId('converted')) byId('converted').value = '';
   });
 }
