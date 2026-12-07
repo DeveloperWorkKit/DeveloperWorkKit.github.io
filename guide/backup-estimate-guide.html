@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" class="workspace-site">
+<html lang="ko" class="dwk-guide" data-tool-theme="util">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,36 +18,44 @@
 <meta name="twitter:description" content="용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다.">
 <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 <link rel="stylesheet" href="/nav.css">
-<link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/tool-page.css">
+<link rel="stylesheet" href="/guide-article.css">
 </head>
 <body>
-<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
-<main id="main-content" class="ws-main ws-article">
-<header class="ws-intro">
-<span class="card-badge badge-cat-util tool-identifier">BKTIME</span>
-<h1>실측 속도로 백업 시간과 여유 공간 계산하기</h1>
-<p>용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다.</p>
+<noscript><nav aria-label="공통 메뉴"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="article-container">
+<a href="/guide/" class="back-link">← 가이드 목록으로 돌아가기</a>
+<article class="article-card">
+<header>
+<span class="article-badge tool-identifier">BKTIME</span>
+<h1 class="article-title">실측 속도로 백업 시간과 여유 공간 계산하기</h1>
+<p class="article-lead">용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다.</p>
 </header>
-<article class="ws-card tool-guide">
-<h2>사용 순서</h2>
+<section class="article-section">
+<h2>1. 사용 순서</h2>
 <p>입력 예시 · 용량, 실효 속도, 여유율</p>
-<pre><code>200 GB · 75 MB/s · 20%</code></pre>
+<pre class="code-block" tabindex="0"><code>200 GB · 75 MB/s · 20%</code></pre>
 <ol>
 <li>사용할 원본과 대상에서 대표 파일 묶음을 복사해 실제 속도를 측정합니다. 작은 파일이 많으면 비슷한 구성으로 시험합니다.</li>
 <li>단위를 선택합니다. <code>MB/s</code>는 초당 메가바이트이고 <code>Mbit/s</code>는 초당 메가비트입니다. <code>GiB</code>는 1,024 MiB입니다.</li>
 <li>예시 조건에서는 전송에 약 44분 27초가 걸리고, 여유율을 포함해 약 223.52 GiB의 공간이 필요합니다.</li>
 </ol>
-<h2>결과를 적용하기 전에</h2>
+<p>예시 불러오기는 64 GiB, 32 MiB/s, 여유율 25%를 채웁니다. 계산하면 약 34분 8초와 80 GiB가 표시됩니다.</p>
+</section>
+<section class="article-section">
+<h2>2. 결과를 적용하기 전에</h2>
 <ul>
 <li>여유 공간 비율은 용량에 반영됩니다. 백업 검증, 암호화, 재시도 시간은 일정에 따로 잡으세요.</li>
 <li>대상 볼륨의 남은 공간 전체를 사용할 수 있는지는 디스크 할당량과 작업 중 생기는 임시 파일까지 고려해 확인하세요.</li>
 </ul>
-<nav class="tool-guide-actions" aria-label="도구와 가이드 이동">
-<a class="tool-guide-link" href="/backup-estimate/">도구 열기 <span aria-hidden="true">→</span></a>
-<a href="/guide/">가이드 목록</a>
-</nav>
+</section>
+<div class="tool-banner">
+<span class="tool-banner-text">가이드의 예시를 실무에 적용해 보세요.</span>
+<a class="tool-guide-link tool-banner-btn" href="/backup-estimate/">도구로 이동 <span aria-hidden="true">→</span></a>
+</div>
 </article>
 </main>
+<div id="dwk-footer"></div>
 <script src="/nav.js"></script>
 </body>
 </html>

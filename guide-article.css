@@ -1,0 +1,34 @@
+/* Article pattern from the original STRCMP guide. */
+.dwk-guide body {
+    margin: 0;
+    background: #f8fafc;
+    color: #334155;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.dwk-guide .article-container { max-width: 860px; margin: 40px auto 80px; padding: 0 20px; }
+.dwk-guide .back-link { display: inline-block; margin-bottom: 20px; color: #64748b; text-decoration: none; font-size: 14px; font-weight: 600; }
+.dwk-guide .back-link:hover, .dwk-guide .article-section a { color: var(--tool-accent-hover); }
+.dwk-guide .article-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 40px 48px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / .05); overflow-wrap: anywhere; }
+.dwk-guide .article-badge { display: inline-block; margin-bottom: 16px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--tool-tint-border); font-size: 11.5px; font-weight: 800; letter-spacing: -.2px; color: var(--tool-accent-hover); background: var(--tool-badge); }
+.dwk-guide .article-title { margin: 0 0 24px; color: #0f172a; border-bottom: 2px solid #f1f5f9; padding-bottom: 20px; font-size: 26px; font-weight: 800; line-height: 1.35; letter-spacing: -.5px; }
+.dwk-guide .article-lead, .dwk-guide .article-section :is(p, ul, ol) { margin: 0 0 14px; color: #475569; font-size: 14.5px; line-height: 1.85; }
+.dwk-guide .article-section { margin-bottom: 36px; }
+.dwk-guide .article-section h2 { margin: 0 0 14px; color: #1e293b; font-size: 19px; font-weight: 700; }
+.dwk-guide .article-section h3 { margin: 20px 0 8px; color: #0f172a; font-size: 16px; font-weight: 700; }
+.dwk-guide .article-section :is(ul, ol) { margin: 8px 0 16px; padding-inline-start: 20px; }
+.dwk-guide .article-section li { margin-bottom: 6px; }
+.dwk-guide .code-block { margin: 16px 0; padding: 18px 20px; border-radius: 8px; overflow: auto; background: #0f172a; color: #f8fafc; font: 13px/1.6 Consolas, Monaco, "Courier New", monospace; white-space: pre; }
+.dwk-guide .table-wrap { overflow-x: auto; }
+.dwk-guide .table-wrap table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+.dwk-guide .table-wrap :is(th, td) { border: 1px solid #cbd5e1; padding: 10px 14px; text-align: left; }
+.dwk-guide .table-wrap th { background: #f1f5f9; }
+.dwk-guide .tool-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 36px; padding: 18px 20px; border: 1px solid var(--tool-tint-border); border-radius: 8px; background: var(--tool-tint); }
+.dwk-guide .tool-banner-text { font-size: 14px; font-weight: 700; color: var(--tool-accent-hover); }
+.dwk-guide .tool-banner-btn { flex: none; padding: 8px 18px; border-radius: 6px; background: var(--tool-accent-hover); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center; }
+.dwk-guide .tool-banner-btn:hover { background: color-mix(in srgb, var(--tool-accent-hover) 82%, black); }
+.dwk-guide a:focus-visible, .dwk-guide :is(pre,.table-wrap):focus-visible { outline: 2px solid var(--tool-accent); outline-offset: 3px; }
+@media (max-width: 640px) {
+    .dwk-guide .article-card { padding: 24px 20px; }
+    .dwk-guide .article-title { font-size: 22px; }
+    .dwk-guide .tool-banner { flex-direction: column; align-items: stretch; }
+}

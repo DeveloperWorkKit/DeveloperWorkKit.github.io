@@ -453,6 +453,7 @@
                     <select id="ts-unit" class="input-text"><option value="auto">자동 (자리수 추정)</option><option value="s">초 (s)</option><option value="ms">밀리초 (ms)</option></select>
                 </div>
                 <button class="btn-action" onclick="convertTimestampToDate()">날짜로 변환 실행 ▶</button>
+                <button type="button" class="btn-example" data-example-fields="{&quot;input-ts&quot;:&quot;1704067200&quot;,&quot;ts-unit&quot;:&quot;s&quot;}">예시 불러오기</button>
                 <div class="result-box" id="ts-result-box">
                     <div class="result-item"><span>한국 표준시 (KST):</span> <strong id="res-kst">-</strong> <button class="btn-copy-mini" onclick="copyVal('res-kst')">복사</button></div>
                     <div class="result-item"><span>협정 세계시 (UTC):</span> <strong id="res-utc">-</strong> <button class="btn-copy-mini" onclick="copyVal('res-utc')">복사</button></div>
@@ -468,6 +469,7 @@
                     <input type="datetime-local" id="input-datetime" class="input-text">
                 </div>
                 <button class="btn-action" onclick="convertDateToTimestamp()">타임스탬프로 변환 실행 ▶</button>
+                <button type="button" class="btn-example" data-example-fields="{&quot;input-datetime&quot;:&quot;2024-01-01T09:00&quot;}">예시 불러오기</button>
                 <div class="result-box" id="date-result-box">
                     <div class="result-item"><span>초 (Seconds - 10자리):</span> <strong id="res-sec">-</strong> <button class="btn-copy-mini" onclick="copyVal('res-sec')">복사</button></div>
                     <div class="result-item"><span>밀리초 (ms - 13자리):</span> <strong id="res-ms">-</strong> <button class="btn-copy-mini" onclick="copyVal('res-ms')">복사</button></div>
@@ -487,6 +489,7 @@
                 <input type="datetime-local" id="elapsed-end" class="input-text" step="1" required>
             </div>
             <button type="submit" class="btn-action">시간 차이 계산</button>
+            <button type="button" class="btn-example" data-example-fields="{&quot;elapsed-start&quot;:&quot;2026-12-06T23:45&quot;,&quot;elapsed-end&quot;:&quot;2026-12-07T00:15&quot;}">예시 불러오기</button>
             <p id="elapsed-result" role="status" aria-atomic="true"></p>
         </form>
 
@@ -589,6 +592,16 @@
             navigator.clipboard.writeText(text).then(() => alert('클립보드에 복사되었습니다: ' + text));
         }
 
+        for (const [inputId, outputIds] of [
+            ['input-ts', ['res-kst', 'res-utc', 'res-iso']],
+            ['ts-unit', ['res-kst', 'res-utc', 'res-iso']],
+            ['input-datetime', ['res-sec', 'res-ms']]
+        ]) {
+            document.getElementById(inputId).addEventListener('input', () => {
+                for (const id of outputIds) document.getElementById(id).textContent = '-';
+            });
+        }
+
         window.onload = () => {
             const now = new Date();
             document.getElementById('input-datetime').value = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 16);
@@ -600,6 +613,7 @@
     <div id="dwk-footer"></div>
     <script src="./elapsed.js"></script>
     <script src="../nav.js"></script>
+<script src="/tool-examples.js"></script>
 </body>
 
 </html>

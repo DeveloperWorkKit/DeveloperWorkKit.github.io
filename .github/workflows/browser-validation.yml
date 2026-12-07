@@ -16,9 +16,14 @@ on:
       - 'nav.css'
       - 'tool-page.css'
       - 'tool-workbench.js'
+      - 'tool-examples.js'
+      - 'catalog-grid.css'
+      - 'guide-article.css'
+      - 'guide/**'
       - '**/index.html'
       - 'scripts/check-browser.cjs'
       - 'scripts/check-tool-design.cjs'
+      - 'scripts/check-catalog-examples.cjs'
       - '.github/workflows/browser-validation.yml'
   workflow_dispatch:
 permissions:

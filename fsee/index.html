@@ -508,6 +508,12 @@
                 </div>
                 <input type="file" id="all-file-input" multiple>
                 <input type="file" id="pure-folder-input" webkitdirectory directory multiple>
+                <button type="button" class="btn-example" id="fsee-example" aria-expanded="false" aria-controls="fsee-example-preview">예시 불러오기</button>
+                <div id="fsee-example-preview" hidden>
+                    <p>예시 파일 세 개와 이름이 있는 빈 폴더 한 개를 엑셀로 만들어 볼 수 있습니다.</p>
+                    <pre id="fsee-example-paths"></pre>
+                    <button type="button" class="btn-example" id="fsee-export-example">예시 엑셀 내려받기</button>
+                </div>
                 <div id="status">선택 대기중</div>
             </div>
 
@@ -576,6 +582,18 @@
             pureFolderInput = document.getElementById('pure-folder-input');
         const btnFolderPicker = document.getElementById('btn-folder-picker'),
             customModal = document.getElementById('custom-modal');
+
+        const samplePaths = ['작업 예시/문서/안내.txt', '작업 예시/문서/점검표.csv', '작업 예시/참고/목록.txt', '작업 예시/보관/'];
+        const exampleButton = document.getElementById('fsee-example');
+        exampleButton.addEventListener('click', () => {
+            document.getElementById('fsee-example-paths').textContent = samplePaths.join('\n');
+            document.getElementById('fsee-example-preview').hidden = false;
+            exampleButton.setAttribute('aria-expanded', 'true');
+        });
+        document.getElementById('fsee-export-example').addEventListener('click', () => {
+            const rows = samplePaths.map(path => ({ path: path.replace(/\/$/, ''), isDir: path.endsWith('/') }));
+            processAndDownloadExcel(rows, '폴더구조_예시.xlsx');
+        });
 
         clickZone.addEventListener('click', () => customModal.classList.add('active'));
         document.getElementById('modal-select-folder').addEventListener('click', () => {

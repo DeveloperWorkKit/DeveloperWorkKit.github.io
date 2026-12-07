@@ -39,7 +39,7 @@
 <form class="ws-card tool-panel calculator" id="text-utility" data-tool="windows">
 <label for="source">Windows 오류 코드</label><input id="source" maxlength="16" placeholder="0x80070005" spellcheck="false" required>
 <label for="kind">코드 형식</label><select id="kind"><option value="win32">Win32</option><option value="hresult">HRESULT</option></select>
-<div class="ws-filters"><button type="submit" class="tool-primary">코드 확인</button></div>
+<div class="ws-filters"><button type="submit" class="tool-primary">코드 확인</button><button type="button" data-example-fields="{&quot;source&quot;:&quot;0x80070005&quot;,&quot;kind&quot;:&quot;hresult&quot;}">예시 불러오기</button></div>
 <pre id="answer" class="checksum-status" role="status"></pre>
 <p>오류를 기록한 프로그램에서 코드 형식을 확인하세요. 동일한 숫자도 Win32와 HRESULT에서 해석이 다를 수 있습니다.</p>
 <p><a href="https://learn.microsoft.com/windows/win32/debug/system-error-codes">Microsoft Win32 오류 코드</a> · <a href="https://learn.microsoft.com/windows/win32/seccrypto/common-hresult-values">Microsoft HRESULT 값</a></p>
@@ -63,5 +63,6 @@
 </main>
 <script src="/nav.js"></script>
 <script src="/work-text-tools.js"></script>
+<script src="/tool-examples.js"></script>
 </body>
 </html>

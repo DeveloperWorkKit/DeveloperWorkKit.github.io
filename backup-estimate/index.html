@@ -40,7 +40,7 @@
 <label for="amount">데이터 용량</label><div class="calc-units"><input id="amount" type="number" value="200" min="0.000001" max="1000000" step="any" required><select id="unit" aria-label="용량 단위"><option>GB</option><option>GiB</option><option>TB</option><option>TiB</option><option>MB</option><option>MiB</option></select></div>
 <label for="speed">측정한 전송 속도</label><div class="calc-units"><input id="speed" type="number" value="75" min="0.000001" max="1000000" step="any" required><select id="speed-unit" aria-label="전송 속도 단위"><option>MB/s</option><option>MiB/s</option><option>Mbit/s</option></select></div>
 <label for="reserve">추가 여유 공간 (%)</label><input id="reserve" type="number" value="20" min="0" max="100" step="any" required>
-<div class="ws-filters"><button type="submit" class="tool-primary">계산</button></div>
+<div class="ws-filters"><button type="submit" class="tool-primary">계산</button><button type="button" data-example-fields="{&quot;amount&quot;:&quot;64&quot;,&quot;unit&quot;:&quot;GiB&quot;,&quot;speed&quot;:&quot;32&quot;,&quot;speed-unit&quot;:&quot;MiB/s&quot;,&quot;reserve&quot;:&quot;25&quot;}">예시 불러오기</button></div>
 <pre id="answer" role="status" class="checksum-status"></pre>
 <p>작은 파일이 많거나 검증·암호화가 포함되면 시간이 늘어날 수 있습니다. 실측 속도를 사용해 예상치를 다시 계산하세요.</p>
 </form>
@@ -63,5 +63,6 @@
 </main>
 <script src="/nav.js"></script>
 <script src="/work-calculators.js"></script>
+<script src="/tool-examples.js"></script>
 </body>
 </html>

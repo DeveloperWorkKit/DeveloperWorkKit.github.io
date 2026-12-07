@@ -5,6 +5,7 @@ const http=require('node:http');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const checkToolDesign=require('./check-tool-design.cjs');
+const checkCatalogExamples=require('./check-catalog-examples.cjs');
 const root=path.resolve('_site');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png'};
 const server=http.createServer(async(req,res)=>{
@@ -76,7 +77,7 @@ const server=http.createServer(async(req,res)=>{
    for(const p of ['/','/tools/','/programs/','/automation/','/changelog/','/programs/pc-diagnostics/','/programs/pc-migration/','/programs/image-builder/','/programs/windows-toolkit/','/guide/pc-memory-guide.html']){
     await go(p);
     assert.equal(await page.locator('main h1').count(),1);
-    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'main overflow '+p);
+    assert(await page.locator('main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'main overflow '+p);
     assert(await page.locator('.nav-right').evaluate(e=>e.getBoundingClientRect().right<=window.innerWidth+1),'nav overflow '+p);
     if(p.startsWith('/programs/')&&p!='/programs/'){
      assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
@@ -202,7 +203,7 @@ const server=http.createServer(async(req,res)=>{
    assert.match(await page.locator('#answer').innerText(),/ERROR_ACCESS_DENIED/);
    await go('/guide/windows-work-preflight.html');
    assert.equal(await page.locator('main h1').count(),1);
-   assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'guide overflow');
+   assert(await page.locator('.article-container').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'guide overflow');
    const guideRoutes = ['checksum-compare','table-convert','subnet','backup-estimate','list-cleanup',
     'mac-address','rename-preview','log-review','windows-error'];
    await go('/guide/');
@@ -219,7 +220,7 @@ const server=http.createServer(async(req,res)=>{
     await help.locator('.tool-guide-link').click();
     assert.equal(new URL(page.url()).pathname,'/guide/'+guide);
     assert.equal(await page.locator('main header .tool-identifier').innerText(),tag);
-    assert(await page.locator('.ws-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),route+' guide overflow');
+    assert(await page.locator('.article-container').evaluate(e=>e.scrollWidth<=e.clientWidth+2),route+' guide overflow');
     await page.locator('main .tool-guide-link').click();
     assert.equal(new URL(page.url()).pathname,'/'+route+'/');
    }
@@ -228,6 +229,7 @@ const server=http.createServer(async(req,res)=>{
    console.log('PASS integrated workspace, filters, navigation, theme, routes, preview isolation at '+width+'px');
    await context.close();
   }
+  await checkCatalogExamples(browser, origin);
   await checkToolDesign(browser, origin);
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

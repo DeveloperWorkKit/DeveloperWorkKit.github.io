@@ -40,7 +40,7 @@
 <label for="source">텍스트 로그</label><textarea id="source" rows="8" maxlength="250000" spellcheck="false" placeholder="2026-12-01T09:10:00Z [WARN] Demo warning"></textarea>
 <label for="level">결과에 표시할 수준</label><select id="level"><option value="all">전체</option><option>ERROR</option><option>WARN</option><option>FATAL</option><option>INFO</option><option>DEBUG</option><option>TRACE</option><option value="UNKNOWN">미분류</option></select>
 <label for="keyword">찾을 문구 (선택)</label><input id="keyword" maxlength="200" spellcheck="false" placeholder="예: Copy cancelled">
-<div class="ws-filters"><button type="submit" class="tool-primary">로그 분석</button></div>
+<div class="ws-filters"><button type="submit" class="tool-primary">로그 분석</button><button type="button" data-example-fields="{&quot;source&quot;:&quot;2026-12-07T09:00:00Z [INFO] Backup started\n2026-12-07T09:10:00Z [WARN] Copy cancelled\n2026-12-07T09:12:00Z [ERROR] Retry required&quot;,&quot;level&quot;:&quot;WARN&quot;,&quot;keyword&quot;:&quot;Copy cancelled&quot;}">예시 불러오기</button></div>
 <pre id="answer" class="checksum-status" role="status"></pre>
 <ul id="results" class="utility-log" aria-label="일치한 로그 줄" tabindex="0" hidden></ul>
 <p>줄 앞이나 ISO 시각 뒤에 있는 수준만 분류합니다. 스택 추적과 다른 로그 형식은 미분류로 남습니다. 찾을 문구는 대소문자를 구분하지 않고 입력한 글자 그대로 찾습니다. 수준별 집계는 전체 로그를 기준으로 하며, 선택 결과는 처음 200줄까지 표시합니다.</p>
@@ -64,5 +64,6 @@
 </main>
 <script src="/nav.js"></script>
 <script src="/work-text-tools.js"></script>
+<script src="/tool-examples.js"></script>
 </body>
 </html>

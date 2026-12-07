@@ -682,7 +682,7 @@
             <div class="guide-box">
                 <strong>문자열 추출기 사용 방법 안내:</strong>
                 <ol class="guide-list">
-                    <li>우측 본문 입력창에 비정형 텍스트를 입력하거나 <b>[샘플 불러오기]</b>를 클릭하여 테스트 데이터를 로드합니다.</li>
+                    <li>우측 본문 입력창에 비정형 텍스트를 입력하거나 <b>[예시 불러오기]</b>를 클릭하여 테스트 데이터를 로드합니다.</li>
                     <li>좌측 프리셋 영역에서 <b>[이메일 매칭], [전화번호], [숫자]</b> 등 원하는 정규식 추출 버튼을 클릭합니다.</li>
                     <li>본문에서 실시간 형광펜 강조 결과를 확인하고, 하단의 <b>[엑셀/CSV용 표 형태로 복사]</b>를 눌러 클립보드에 저장합니다.</li>
                     <li>특수한 패턴이 필요한 경우 <b>[사용자 지정 패턴 입력]</b>을 선택하여 정규식을 직접 입력하고 브라우저에 저장할 수 있습니다.</li>
@@ -741,7 +741,7 @@
                     <div class="display-header">
                         <span style="font-size: 14px; font-weight: 700; color: #0f172a;">본문 텍스트 데이터 입력</span>
                         <div style="display: flex; gap: 6px;">
-                            <button class="btn-mini-action" onclick="loadSampleText()">샘플 불러오기</button>
+                            <button class="btn-mini-action" onclick="loadSampleText()">예시 불러오기</button>
                             <button class="btn-mini-action" onclick="clearInputText()">초기화</button>
                         </div>
                     </div>
@@ -753,7 +753,7 @@
 
                     <div class="text-area-container">
                         <div class="backdrop" id="backdrop-view"></div>
-                        <textarea id="test-text-input" class="test-textarea" placeholder="여기에 대량의 문서나 로그 텍스트를 붙여넣거나, [샘플 불러오기]를 눌러 실시간 파싱을 테스트해 보세요." onscroll="syncScroll()"></textarea>
+                        <textarea id="test-text-input" class="test-textarea" placeholder="여기에 대량의 문서나 로그 텍스트를 붙여넣거나, [예시 불러오기]를 눌러 실시간 파싱을 테스트해 보세요." onscroll="syncScroll()"></textarea>
                     </div>
 
                     <div class="bottom-action-zone">

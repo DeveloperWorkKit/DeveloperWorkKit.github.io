@@ -38,7 +38,7 @@
 </header>
 <form class="ws-card tool-panel calculator" id="text-utility" data-tool="mac">
 <label for="source">48비트 MAC 주소</label><input id="source" maxlength="24" placeholder="02:00:00:00:00:01" spellcheck="false" required>
-<div class="ws-filters"><button type="submit" class="tool-primary">주소 변환</button></div>
+<div class="ws-filters"><button type="submit" class="tool-primary">주소 변환</button><button type="button" data-example-fields="{&quot;source&quot;:&quot;02-14-2A-0B-00-7F&quot;}">예시 불러오기</button></div>
 <pre id="answer" class="checksum-status" role="status"></pre>
 <label for="output">콜론 · 하이픈 · 점 · 붙여쓰기 순서</label><textarea id="output" rows="4" readonly spellcheck="false"></textarea>
 <p>장비 목록을 대조할 때 표기 형식을 맞추는 데 사용합니다. 주소 비트로 제조사나 장비 소유자를 판단할 수는 없습니다.</p>
@@ -62,5 +62,6 @@
 </main>
 <script src="/nav.js"></script>
 <script src="/work-text-tools.js"></script>
+<script src="/tool-examples.js"></script>
 </body>
 </html>

@@ -143,20 +143,10 @@
             flex: 1;
         }
 
-        .card-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 24px;
-            width: 100%;
-        }
-
         .tool-link {
             text-decoration: none;
             color: inherit;
             display: flex;
-            flex: 0 0 calc((100% - 48px) / 3);
-            max-width: calc((100% - 48px) / 3);
             box-sizing: border-box;
             transition: all 0.2s ease;
         }
@@ -165,19 +155,9 @@
             .hero-title {
                 font-size: 32px;
             }
-
-            .tool-link {
-                flex: 0 0 calc((100% - 24px) / 2);
-                max-width: calc((100% - 24px) / 2);
-            }
         }
 
         @media (max-width: 640px) {
-            .tool-link {
-                flex: 0 0 100%;
-                max-width: 100%;
-            }
-
             .hero-section {
                 padding: 60px 16px 24px 16px;
             }
@@ -271,6 +251,7 @@
     <meta name="twitter:description" content="개발자와 직장인을 위한 웹 도구 활용법 및 실무 데이터 처리 가이드">
     <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
     <link rel="stylesheet" href="/nav.css">
+    <link rel="stylesheet" href="/catalog-grid.css">
 </head>
 
 <body>
@@ -295,7 +276,7 @@
     </section>
 
     <main class="hub-container">
-        <div class="card-grid" id="card-grid">
+        <div class="catalog-grid" id="card-grid">
             <a href="strget-guide.html" class="tool-link" data-category="text" data-keywords="문자열 추출기 strget 정규식 이메일 전화번호 regex extract 가이드 guide">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">STRGET</span>
@@ -303,7 +284,6 @@
                     <p>비정형 텍스트 뭉치에서 원하는 패턴의 문자열만 정규식으로 정확히 파싱하는 실전 패턴을 설명합니다.</p>
                 </div>
             </a>
-
             <a href="counter-guide.html" class="tool-link" data-category="text" data-keywords="글자수 바이트 계산기 counter byte length 한글 euckr utf8 가이드 guide">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">COUNTER</span>
@@ -311,7 +291,6 @@
                     <p>EUC-KR과 UTF-8의 한글 바이트 차이, 공백·줄바꿈 처리 기준, 제출 전 체크리스트를 정리합니다.</p>
                 </div>
             </a>
-
             <a href="strcmp-guide.html" class="tool-link" data-category="text" data-keywords="텍스트 코드 비교기 strcmp diff 문자열 차이점 비교 대조 code compare 가이드 guide">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">STRCMP</span>
@@ -319,7 +298,6 @@
                     <p>LCS 기반 Diff 원리와 라인·단어 단위 비교의 차이, 공백·줄바꿈으로 생기는 가짜 차이를 정리합니다.</p>
                 </div>
             </a>
-
             <a href="markdown-guide.html" class="tool-link" data-category="text" data-keywords="마크다운 실시간 에디터 markdown editor latex mermaid katex checklist 가이드 guide">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">MARKDOWN</span>
@@ -327,111 +305,6 @@
                     <p>기본 서식, 체크리스트, 표(Table)부터 LaTeX 수학 수식과 Mermaid 다이어그램까지 마크다운 실전 활용법을 총정리합니다.</p>
                 </div>
             </a>
-
-            <a href="fsee-guide.html" class="tool-link" data-category="data" data-keywords="폴더 구조 엑셀 변환기 fsee tree folder directory zip excel 스프레드시트 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-data">FSEE</span>
-                    <h3>폴더 구조를 엑셀 트리 문서로 변환하는 원리와 실무 활용 가이드</h3>
-                    <p>디렉터리 트리 평탄화 원리와 ZIP 구조 읽기, 인수인계·감사 자료용 엑셀 문서화 팁을 설명합니다.</p>
-                </div>
-            </a>
-
-            <a href="coder-guide.html" class="tool-link" data-category="data" data-keywords="base64 url 변환기 coder 인코딩 디코딩 encoding decoding uri html entity 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-data">CODER</span>
-                    <h3>Base64 인코딩 원리와 실무 한글 깨짐 해결법</h3>
-                    <p>Base64의 내부 동작 원리와 웹 통신 중 발생하는 UTF-8 한글 깨짐 문제의 원인 및 해결 코드를 정리합니다.</p>
-                </div>
-            </a>
-
-            <a href="beautify-guide.html" class="tool-link" data-category="data" data-keywords="코드 뷰티파이어 뷰어 beautify html css javascript js formatter 정렬 압축 minify 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-data">BEAUTIFY</span>
-                    <h3>코드 뷰티파이어의 동작 원리와 들여쓰기 표준 가이드</h3>
-                    <p>엉킨 소스코드를 정돈하는 토큰 기반·AST 기반 포맷터의 원리와 HTML/JS/PowerShell 들여쓰기 표준 규칙을 정리합니다.</p>
-                </div>
-            </a>
-
-            <a href="json-guide.html" class="tool-link" data-category="data" data-keywords="json 포맷터 검사기 json formatter validator json format parse 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-data">JSON</span>
-                    <h3>JSON 유효성 검사와 구조적 데이터 파싱 팁</h3>
-                    <p>대용량 JSON 트러블슈팅과 구문 오류(Syntax Error)를 빠르게 진단하는 실무 노하우를 알아봅니다.</p>
-                </div>
-            </a>
-
-            <a href="time-guide.html" class="tool-link" data-category="util" data-keywords="타임스탬프 변환기 time unix timestamp epoch kst utc 시간 날짜 date 시간차 소요 시간 elapsed duration 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">TIME</span>
-                    <h3>Unix Epoch Timestamp 개념과 시간대 변환 가이드</h3>
-                    <p>10자리 초와 13자리 밀리초의 차이점, 그리고 KST/UTC 시간대 상호 변환 시 주의사항을 정리합니다.</p>
-                </div>
-            </a>
-
-            <a href="hash-guide.html" class="tool-link" data-category="util" data-keywords="uuid 해시 생성기 hash sha256 sha512 md5 암호화 식별자 unique id 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">HASH</span>
-                    <h3>단방향 암호화 해시(SHA-256)와 UUID v4 원리 정리</h3>
-                    <p>데이터 무결성 검증을 위한 SHA-256 해시 알고리즘과 고유 식별자 생성을 위한 UUID v4 원리를 설명합니다.</p>
-                </div>
-            </a>
-
-            <a href="qr-guide.html" class="tool-link" data-category="util" data-keywords="qr 코드 생성기 qr qrcode 큐알코드 생성기 generator vector svg png 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">QR</span>
-                    <h3>QR 코드 생성 원리와 오류 정정 레벨, 인쇄 품질 실무 가이드</h3>
-                    <p>오류 정정 레벨(L/M/Q/H)과 로고 삽입, 데이터 용량, 인쇄 크기·여백 기준을 정리합니다.</p>
-                </div>
-            </a>
-
-            <a href="cron-guide.html" class="tool-link" data-category="util" data-keywords="크론탭 주기 생성기 cron crontab linux 스케줄러 스케줄링 정기작업 expression 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">CRON</span>
-                    <h3>리눅스 크론탭 문법 완벽 정복과 실무 스케줄러 가이드</h3>
-                    <p>5개 필드(분 시 일 월 요일)의 동작 규칙과 특수 문자(*, /, -, ,) 활용법, 실무 에러 방어 팁을 정리합니다.</p>
-                </div>
-            </a>
-
-            <a href="color-guide.html" class="tool-link" data-category="util" data-keywords="웹 색상 스튜디오 ui 가독성 color contrast wcag 명도대비 대비비 palette 색상표 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">COLOR</span>
-                    <h3>웹 접근성(WCAG 2.1) 명도 대비비 기준과 실무 UI 배색 가이드</h3>
-                    <p>W3C WCAG 2.1 AA/AAA 기준 명도 대비비 계산 공식과 주 텍스트, 본문, 배경색 3채널의 실무 배색 원리를 정리합니다.</p>
-                </div>
-            </a>
-
-            <a href="backup-checksums.html" class="tool-link" data-category="util" data-keywords="SHA-256 목록 비교 checksum-compare UTF-8로 저장한 기준 목록과 복사본 목록을 대조하고, 변경·누락·추가를 해석합니다. 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">CHKSUM</span>
-                    <h3>복사 전후 백업 검증</h3>
-                    <p>UTF-8로 저장한 기준 목록과 복사본 목록을 대조하고, 변경·누락·추가를 해석합니다.</p>
-                </div>
-            </a>
-
-            <a href="table-convert-guide.html" class="tool-link" data-category="data" data-keywords="CSV·TSV 변환 table-convert 쉼표가 포함된 셀을 보존하고 스프레드시트 수식 보호 옵션과 오류 표시를 확인합니다. 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-data">CSVTSV</span>
-                    <h3>CSV와 TSV 사이에서 표 데이터 옮기기</h3>
-                    <p>쉼표가 포함된 셀을 보존하고 스프레드시트 수식 보호 옵션과 오류 표시를 확인합니다.</p>
-                </div>
-            </a>
-
-            <a href="subnet-guide.html" class="tool-link" data-category="util" data-keywords="IPv4 서브넷 계산기 subnet CIDR 표기를 입력해 마스크, 네트워크 주소, 호스트 범위를 확인하고 /31과 /32를 구분합니다. 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">SUBNET</span>
-                    <h3>IPv4 서브넷과 사용 가능한 주소 범위 읽기</h3>
-                    <p>CIDR 표기를 입력해 마스크, 네트워크 주소, 호스트 범위를 확인하고 /31과 /32를 구분합니다.</p>
-                </div>
-            </a>
-
-            <a href="backup-estimate-guide.html" class="tool-link" data-category="util" data-keywords="백업 시간·여유 공간 계산기 backup-estimate 용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다. 가이드 guide">
-                <div class="tool-card">
-                    <span class="card-badge badge-cat-util">BKTIME</span>
-                    <h3>실측 속도로 백업 시간과 여유 공간 계산하기</h3>
-                    <p>용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다.</p>
-                </div>
-            </a>
-
             <a href="list-cleanup-guide.html" class="tool-link" data-category="text" data-keywords="목록 정리 list-cleanup 각 정리 옵션이 결과에 미치는 영향을 확인하고 입력·출력 건수를 대조합니다. 가이드 guide">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-text">CLEAN</span>
@@ -439,23 +312,41 @@
                     <p>각 정리 옵션이 결과에 미치는 영향을 확인하고 입력·출력 건수를 대조합니다.</p>
                 </div>
             </a>
-
-            <a href="mac-address-guide.html" class="tool-link" data-category="util" data-keywords="MAC 주소 변환 mac-address 48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다. 가이드 guide">
+            <a href="fsee-guide.html" class="tool-link" data-category="data" data-keywords="폴더 구조 엑셀 변환기 fsee tree folder directory zip excel 스프레드시트 가이드 guide">
                 <div class="tool-card">
-                    <span class="card-badge badge-cat-util">MAC</span>
-                    <h3>MAC 주소 표기를 맞춰 장비 목록 대조하기</h3>
-                    <p>48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다.</p>
+                    <span class="card-badge badge-cat-data">FSEE</span>
+                    <h3>폴더 구조를 엑셀 트리 문서로 변환하는 원리와 실무 활용 가이드</h3>
+                    <p>디렉터리 트리 평탄화 원리와 ZIP 구조 읽기, 인수인계·감사 자료용 엑셀 문서화 팁을 설명합니다.</p>
                 </div>
             </a>
-
-            <a href="rename-preview-guide.html" class="tool-link" data-category="util" data-keywords="Windows 파일명 변경 미리보기 rename-preview 확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다. 가이드 guide">
+            <a href="coder-guide.html" class="tool-link" data-category="data" data-keywords="base64 url 변환기 coder 인코딩 디코딩 encoding decoding uri html entity 가이드 guide">
                 <div class="tool-card">
-                    <span class="card-badge badge-cat-util">RENAME</span>
-                    <h3>Windows 파일명을 일괄 변경하기 전에 충돌 확인하기</h3>
-                    <p>확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다.</p>
+                    <span class="card-badge badge-cat-data">CODER</span>
+                    <h3>Base64 인코딩 원리와 실무 한글 깨짐 해결법</h3>
+                    <p>Base64의 내부 동작 원리와 웹 통신 중 발생하는 UTF-8 한글 깨짐 문제의 원인 및 해결 코드를 정리합니다.</p>
                 </div>
             </a>
-
+            <a href="beautify-guide.html" class="tool-link" data-category="data" data-keywords="코드 뷰티파이어 뷰어 beautify html css javascript js formatter 정렬 압축 minify 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-data">BEAUTIFY</span>
+                    <h3>코드 뷰티파이어의 동작 원리와 들여쓰기 표준 가이드</h3>
+                    <p>엉킨 소스코드를 정돈하는 토큰 기반·AST 기반 포맷터의 원리와 HTML/JS/PowerShell 들여쓰기 표준 규칙을 정리합니다.</p>
+                </div>
+            </a>
+            <a href="json-guide.html" class="tool-link" data-category="data" data-keywords="json 포맷터 검사기 json formatter validator json format parse 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-data">JSON</span>
+                    <h3>JSON 유효성 검사와 구조적 데이터 파싱 팁</h3>
+                    <p>대용량 JSON 트러블슈팅과 구문 오류(Syntax Error)를 빠르게 진단하는 실무 노하우를 알아봅니다.</p>
+                </div>
+            </a>
+            <a href="table-convert-guide.html" class="tool-link" data-category="data" data-keywords="CSV·TSV 변환 table-convert 쉼표가 포함된 셀을 보존하고 스프레드시트 수식 보호 옵션과 오류 표시를 확인합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-data">CSVTSV</span>
+                    <h3>CSV와 TSV 사이에서 표 데이터 옮기기</h3>
+                    <p>쉼표가 포함된 셀을 보존하고 스프레드시트 수식 보호 옵션과 오류 표시를 확인합니다.</p>
+                </div>
+            </a>
             <a href="log-review-guide.html" class="tool-link" data-category="data" data-keywords="로그 수준 요약 log-review 심각도별로 로그를 좁혀 살펴보고 미분류 줄과 원본 문맥을 확인합니다. 가이드 guide">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-data">LOGSUM</span>
@@ -463,7 +354,76 @@
                     <p>심각도별로 로그를 좁혀 살펴보고 미분류 줄과 원본 문맥을 확인합니다.</p>
                 </div>
             </a>
-
+            <a href="time-guide.html" class="tool-link" data-category="util" data-keywords="타임스탬프 변환기 time unix timestamp epoch kst utc 시간 날짜 date 시간차 소요 시간 elapsed duration 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">TIME</span>
+                    <h3>Unix Epoch Timestamp 개념과 시간대 변환 가이드</h3>
+                    <p>10자리 초와 13자리 밀리초의 차이점, 그리고 KST/UTC 시간대 상호 변환 시 주의사항을 정리합니다.</p>
+                </div>
+            </a>
+            <a href="hash-guide.html" class="tool-link" data-category="util" data-keywords="uuid 해시 생성기 hash sha256 sha512 md5 암호화 식별자 unique id 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">HASH</span>
+                    <h3>단방향 암호화 해시(SHA-256)와 UUID v4 원리 정리</h3>
+                    <p>데이터 무결성 검증을 위한 SHA-256 해시 알고리즘과 고유 식별자 생성을 위한 UUID v4 원리를 설명합니다.</p>
+                </div>
+            </a>
+            <a href="qr-guide.html" class="tool-link" data-category="util" data-keywords="qr 코드 생성기 qr qrcode 큐알코드 생성기 generator vector svg png 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">QR</span>
+                    <h3>QR 코드 생성 원리와 오류 정정 레벨, 인쇄 품질 실무 가이드</h3>
+                    <p>오류 정정 레벨(L/M/Q/H)과 로고 삽입, 데이터 용량, 인쇄 크기·여백 기준을 정리합니다.</p>
+                </div>
+            </a>
+            <a href="cron-guide.html" class="tool-link" data-category="util" data-keywords="크론탭 주기 생성기 cron crontab linux 스케줄러 스케줄링 정기작업 expression 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">CRON</span>
+                    <h3>리눅스 크론탭 문법 완벽 정복과 실무 스케줄러 가이드</h3>
+                    <p>5개 필드(분 시 일 월 요일)의 동작 규칙과 특수 문자(*, /, -, ,) 활용법, 실무 에러 방어 팁을 정리합니다.</p>
+                </div>
+            </a>
+            <a href="color-guide.html" class="tool-link" data-category="util" data-keywords="웹 색상 스튜디오 ui 가독성 color contrast wcag 명도대비 대비비 palette 색상표 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">COLOR</span>
+                    <h3>웹 접근성(WCAG 2.1) 명도 대비비 기준과 실무 UI 배색 가이드</h3>
+                    <p>W3C WCAG 2.1 AA/AAA 기준 명도 대비비 계산 공식과 주 텍스트, 본문, 배경색 3채널의 실무 배색 원리를 정리합니다.</p>
+                </div>
+            </a>
+            <a href="backup-checksums.html" class="tool-link" data-category="util" data-keywords="SHA-256 목록 비교 checksum-compare UTF-8로 저장한 기준 목록과 복사본 목록을 대조하고, 변경·누락·추가를 해석합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">CHKSUM</span>
+                    <h3>복사 전후 백업 검증</h3>
+                    <p>UTF-8로 저장한 기준 목록과 복사본 목록을 대조하고, 변경·누락·추가를 해석합니다.</p>
+                </div>
+            </a>
+            <a href="subnet-guide.html" class="tool-link" data-category="util" data-keywords="IPv4 서브넷 계산기 subnet CIDR 표기를 입력해 마스크, 네트워크 주소, 호스트 범위를 확인하고 /31과 /32를 구분합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">SUBNET</span>
+                    <h3>IPv4 서브넷과 사용 가능한 주소 범위 읽기</h3>
+                    <p>CIDR 표기를 입력해 마스크, 네트워크 주소, 호스트 범위를 확인하고 /31과 /32를 구분합니다.</p>
+                </div>
+            </a>
+            <a href="backup-estimate-guide.html" class="tool-link" data-category="util" data-keywords="백업 시간·여유 공간 계산기 backup-estimate 용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">BKTIME</span>
+                    <h3>실측 속도로 백업 시간과 여유 공간 계산하기</h3>
+                    <p>용량과 전송 속도의 단위를 맞춰 복사 시간을 예상하고 필요한 디스크 공간을 확인합니다.</p>
+                </div>
+            </a>
+            <a href="mac-address-guide.html" class="tool-link" data-category="util" data-keywords="MAC 주소 변환 mac-address 48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">MAC</span>
+                    <h3>MAC 주소 표기를 맞춰 장비 목록 대조하기</h3>
+                    <p>48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다.</p>
+                </div>
+            </a>
+            <a href="rename-preview-guide.html" class="tool-link" data-category="util" data-keywords="Windows 파일명 변경 미리보기 rename-preview 확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다. 가이드 guide">
+                <div class="tool-card">
+                    <span class="card-badge badge-cat-util">RENAME</span>
+                    <h3>Windows 파일명을 일괄 변경하기 전에 충돌 확인하기</h3>
+                    <p>확장자 앞에 적용할 수정 규칙을 작성하고 예약 이름, 대소문자 차이 및 충돌을 점검합니다.</p>
+                </div>
+            </a>
             <a href="windows-error-guide.html" class="tool-link" data-category="util" data-keywords="Windows 오류 코드 읽기 windows-error 로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다. 가이드 guide">
                 <div class="tool-card">
                     <span class="card-badge badge-cat-util">WINERR</span>
@@ -471,7 +431,6 @@
                     <p>로그의 오류 코드를 변환하고 대표 사례로 Win32 대응 값과 확인할 항목을 찾습니다.</p>
                 </div>
             </a>
-
             <a href="pc-memory-guide.html" class="tool-link" data-category="util" data-keywords="Windows 메모리 RAM 가상메모리 페이지 파일 pagefile commit 디스크 진단 PC"><div class="tool-card"><span class="card-badge badge-cat-util">WINDOWS</span><h3>Windows 메모리 부족과 페이지 파일 진단</h3><p>가용 RAM, 시스템 커밋, 디스크 활동을 함께 확인하고 느려지는 원인을 좁히는 방법.</p></div></a>
             <div id="no-result-msg">검색된 가이드가 없습니다. 다른 키워드로 검색해 보세요.</div>
         </div>

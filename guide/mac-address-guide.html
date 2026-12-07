@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" class="workspace-site">
+<html lang="ko" class="dwk-guide" data-tool-theme="util">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,36 +18,44 @@
 <meta name="twitter:description" content="48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다.">
 <meta name="twitter:image" content="https://developerworkkit.github.io/og-image.png">
 <link rel="stylesheet" href="/nav.css">
-<link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/tool-page.css">
+<link rel="stylesheet" href="/guide-article.css">
 </head>
 <body>
-<noscript><nav class="ws-fallback"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
-<main id="main-content" class="ws-main ws-article">
-<header class="ws-intro">
-<span class="card-badge badge-cat-util tool-identifier">MAC</span>
-<h1>MAC 주소 표기를 맞춰 장비 목록 대조하기</h1>
-<p>48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다.</p>
+<noscript><nav aria-label="공통 메뉴"><a href="/">홈</a> · <a href="/tools/">웹 도구</a> · <a href="/programs/">프로그램</a> · <a href="/automation/">업무 자동화</a> · <a href="/guide/">가이드</a></nav></noscript>
+<main id="main-content" class="article-container">
+<a href="/guide/" class="back-link">← 가이드 목록으로 돌아가기</a>
+<article class="article-card">
+<header>
+<span class="article-badge tool-identifier">MAC</span>
+<h1 class="article-title">MAC 주소 표기를 맞춰 장비 목록 대조하기</h1>
+<p class="article-lead">48비트 MAC 주소의 네 가지 표기와 개별·그룹 주소, 로컬 관리 비트를 읽는 방법입니다.</p>
 </header>
-<article class="ws-card tool-guide">
-<h2>사용 순서</h2>
+<section class="article-section">
+<h2>1. 사용 순서</h2>
 <p>입력 예시 · 가상 장비 주소</p>
-<pre><code>02-00-00-00-00-01</code></pre>
+<pre class="code-block" tabindex="0"><code>02-00-00-00-00-01</code></pre>
 <ol>
 <li>장비 화면에서 16진수 12자리를 복사해 주소 변환을 누릅니다. 콜론, 하이픈, 점, 붙여쓰기를 지원합니다.</li>
 <li>예시 결과에서 <code>02:00:00:00:00:01</code>과 <code>0200.0000.0001</code>은 같은 주소입니다. 목록이 사용하는 형식을 선택해 복사하세요.</li>
 <li>예시는 개별 주소이며 로컬 관리 비트가 1입니다. 해당 비트는 주소의 종류를 읽는 단서입니다.</li>
 </ol>
-<h2>결과를 적용하기 전에</h2>
+<p>예시 불러오기로 02-14-2A-0B-00-7F를 채운 뒤 주소 변환을 누르면 콜론, 하이픈, 점, 붙여쓰기 결과를 대조할 수 있습니다.</p>
+</section>
+<section class="article-section">
+<h2>2. 결과를 적용하기 전에</h2>
 <ul>
 <li>무선 네트워크의 임의 하드웨어 주소 기능 때문에 연결마다 값이 다를 수 있습니다. 장비 ID나 일련번호 등 승인된 다른 항목도 대조하세요.</li>
 <li>이 도구는 주소 형식을 바꿉니다. 제조사 조회나 실제 네트워크 연결 상태 확인은 별도의 작업입니다.</li>
 </ul>
-<nav class="tool-guide-actions" aria-label="도구와 가이드 이동">
-<a class="tool-guide-link" href="/mac-address/">도구 열기 <span aria-hidden="true">→</span></a>
-<a href="/guide/">가이드 목록</a>
-</nav>
+</section>
+<div class="tool-banner">
+<span class="tool-banner-text">가이드의 예시를 실무에 적용해 보세요.</span>
+<a class="tool-guide-link tool-banner-btn" href="/mac-address/">도구로 이동 <span aria-hidden="true">→</span></a>
+</div>
 </article>
 </main>
+<div id="dwk-footer"></div>
 <script src="/nav.js"></script>
 </body>
 </html>

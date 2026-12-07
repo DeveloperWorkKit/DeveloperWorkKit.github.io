@@ -1,0 +1,13 @@
+/* Home, tools and guides share the same columns, including filtered results. */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+@media (max-width: 720px) {
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+    .catalog-grid { grid-template-columns: minmax(0, 1fr); }
+}

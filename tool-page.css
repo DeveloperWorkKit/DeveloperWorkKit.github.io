@@ -33,15 +33,15 @@
 .dwk-tool .guide-nav-btn { box-sizing: border-box; flex: none; padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 700; text-align: center; }
 
 /* Category accents come from STRCMP, JSON and CRON. FSEE and COLOR keep their own functional colors. */
-.dwk-tool[data-tool-theme="text"] {
+:is(.dwk-tool, .dwk-guide)[data-tool-theme="text"] {
     --tool-accent: #0284c7; --tool-accent-hover: #0369a1;
     --tool-badge: #e0f2fe; --tool-tint: #f0f9ff; --tool-tint-border: #bae6fd;
 }
-.dwk-tool[data-tool-theme="data"] {
+:is(.dwk-tool, .dwk-guide)[data-tool-theme="data"] {
     --tool-accent: #7c3aed; --tool-accent-hover: #6d28d9;
     --tool-badge: #ede9fe; --tool-tint: #f5f3ff; --tool-tint-border: #ddd6fe;
 }
-.dwk-tool[data-tool-theme="util"] {
+:is(.dwk-tool, .dwk-guide)[data-tool-theme="util"] {
     --tool-accent: #059669; --tool-accent-hover: #047857;
     --tool-badge: #ecfdf5; --tool-tint: #ecfdf5; --tool-tint-border: #a7f3d0;
 }
@@ -159,3 +159,20 @@ html.workspace-site.dwk-tool.dark-theme .ws-filters button { font-weight: 650 !i
     .dwk-tool .guide-nav-banner { flex-direction: column; align-items: stretch; }
     .dwk-tool .guide-nav-btn { width: 100%; white-space: normal; }
 }
+
+.dwk-tool .btn-example {
+    margin-block: 8px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--tool-accent-hover);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.dwk-tool .btn-example:hover { background: var(--tool-tint); }
+.dwk-tool .btn-example:focus-visible { outline: 2px solid var(--tool-accent); outline-offset: 3px; }
+.dwk-tool #fsee-example-preview { margin-inline: auto; max-width: 420px; text-align: left; }
+.dwk-tool #fsee-example-paths { white-space: pre-wrap; overflow-wrap: anywhere; }
